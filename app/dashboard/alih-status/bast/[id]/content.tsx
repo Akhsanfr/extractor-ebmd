@@ -1,6 +1,6 @@
 "use client"
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert } from "@heroui/react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, Button, toast } from "@heroui/react";
 import AlihStatusBAST from "./bast";
 import { actionGetListBASTWithDetail } from "@/action/alih-status/bast/action.read";
 import {
@@ -17,6 +17,8 @@ import DetailData from "../../_component/data";
 import AlihStatusTrackingTimeline from "../../_component/tracking";
 import { PreviewBerkas } from "@/component/berkas/previewBerkas";
 import { AlihStatusTrackingSourceType } from "@/enum/alihStatus";
+import { actionEditIsDoneAlihStatusBAST } from "@/action/alih-status/bast/action.update";
+import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
 
 
 export default function Content({ bastId }: { bastId: number }) {
@@ -31,14 +33,47 @@ export default function Content({ bastId }: { bastId: number }) {
     })
     const queryClient = useQueryClient()
 
+    const setIsDone = useMutation({
+        mutationFn: async (isDone: boolean) => {
+            const res = await actionEditIsDoneAlihStatusBAST(bastId, isDone);
+            if (!res.success) {
+                throw new Error(
+                    typeof res.error === "string" ? res.error : "Gagal mengubah status data",
+                );
+            }
+            return isDone;
+        },
+        onSuccess: (isDone) => {
+            queryClient.setQueryData(
+                queryKey,
+                (old: AlihStatusBASTContract.SelectWithDetailDTO | undefined) =>
+                    old ? { ...old, bast: { ...old.bast, isDone } } : old,
+            );
+            // opsional, agar sinkron dengan server:
+            // queryClient.invalidateQueries({ queryKey });
+        },
+        onError: (error) => {
+            toast.danger(error.message || "Gagal mengubah status data");
+        },
+    });
+
+    const isDone = !!query.data?.bast.isDone;
+
     return <>
-        <Alert status={query.data?.bast.isDone ? "accent" : "warning"}>
+        <Alert status={isDone ? "accent" : "warning"}>
             <Alert.Indicator />
             <Alert.Content>
                 <Alert.Title>
-                    BAST {query.data?.bast.isDone ? "telah selesai" : "belum selesai"}
+                    BAST {isDone ? "telah selesai" : "belum selesai"}
                 </Alert.Title>
             </Alert.Content>
+            <Button
+                size="sm"
+                isPending={setIsDone.isPending}
+                onPress={() => setIsDone.mutate(!isDone)}
+            >
+                {isDone ? "Batalkan Selesai" : "Set Sudah Selesai"}
+            </Button>
         </Alert>
         <div className="flex gap-4">
             <div className="flex flex-col gap-4">

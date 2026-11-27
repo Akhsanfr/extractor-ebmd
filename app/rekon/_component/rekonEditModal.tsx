@@ -44,7 +44,7 @@ export default function RekonEditModal({
     const [realisasiValue, setRealisasiValue] = useState(() => nominalToInput(target.realisasiAnggaran ?? 0));
     const [inputBmdValue, setInputBmdValue] = useState(() => nominalToInput(target.inputBMD));
     const [keterangan, setKeterangan] = useState(() => target.keterangan ?? "");
-    const [tanggalRekon, setTanggalRekon] = useState(() => target.tanggalRekon ?? "");
+    const [tanggalRekon, setTanggalRekon] = useState(() => target.tanggalRekon ?? null);
     const clearFieldError = (name: keyof FieldErrors) => {
         setFieldErrors((prev) => (prev[name] ? { ...prev, [name]: undefined } : prev));
     };
@@ -94,8 +94,6 @@ export default function RekonEditModal({
             setFieldErrors(errors);
             return;
         }
-
-        console.log(realisasiAnggaran, inputBMD);
 
         const parsed = RekonContract.edit.safeParse({
             id: target.id,

@@ -1,45 +1,88 @@
 "use client";
 
-import { memo, useMemo } from "react";
+import { memo, useEffect, useMemo } from "react";
 import { Button } from "@heroui/react";
-import { AlihStatusDataContract } from "@/action/alih-status/data/contract"; // sesuaikan path bila berbeda
+import { useQuery } from "@tanstack/react-query";
+import { actionGetListPairPerangkatDaerahByPersetujuanBupati } from "@/action/alih-status/data/action.read"; // sesuaikan path bila berbeda
+import Loading from "@/component/loading";
 
-type PerangkatDaerahPair = {
+export type PerangkatDaerahPair = {
     perangkatDaerahAsal: string;
     perangkatDaerahTujuan: string;
 };
 
+export const isSamePair = (
+    a: PerangkatDaerahPair | null | undefined,
+    b: PerangkatDaerahPair | null | undefined,
+) =>
+    !!a &&
+    !!b &&
+    a.perangkatDaerahAsal === b.perangkatDaerahAsal &&
+    a.perangkatDaerahTujuan === b.perangkatDaerahTujuan;
+
 export default memo(function PilihPerangkatDaerahAsal({
-    data,
+    persetujuanBupatiIds,
     selected,
     onSelect,
 }: {
-    data: AlihStatusDataContract.SelectDTO[];
+    persetujuanBupatiIds: number[];
     selected: PerangkatDaerahPair | null;
     onSelect: (pair: PerangkatDaerahPair) => void;
 }) {
-    // ambil daftar unik pasangan (Perangkat Daerah Asal, Perangkat Daerah
-    // Tujuan) dari data yang dipilih pada step sebelumnya — dedup berdasarkan
-    // pasangan, bukan hanya asal saja
+    const query = useQuery({
+        queryKey: [
+            "alih-status",
+            "bast",
+            "pair-perangkat-daerah",
+            [...persetujuanBupatiIds].sort((a, b) => a - b),
+        ],
+        queryFn: async () => {
+            const res = await actionGetListPairPerangkatDaerahByPersetujuanBupati(
+                persetujuanBupatiIds,
+            );
+            if (!res.success) throw res.error;
+            return res.data;
+        },
+        enabled: persetujuanBupatiIds.length > 0,
+        refetchOnMount: "always",
+    });
+
+    // kolom di contract nullable -> buang pasangan yang tidak lengkap
     const options = useMemo(() => {
-        const map = new Map<string, PerangkatDaerahPair>();
-        for (const row of data) {
+        const result: PerangkatDaerahPair[] = [];
+        for (const row of query.data ?? []) {
             if (!row.perangkatDaerahAsal || !row.perangkatDaerahTujuan) continue;
-            const key = `${row.perangkatDaerahAsal}|||${row.perangkatDaerahTujuan}`;
-            if (!map.has(key)) {
-                map.set(key, {
-                    perangkatDaerahAsal: row.perangkatDaerahAsal,
-                    perangkatDaerahTujuan: row.perangkatDaerahTujuan,
-                });
-            }
+            result.push({
+                perangkatDaerahAsal: row.perangkatDaerahAsal,
+                perangkatDaerahTujuan: row.perangkatDaerahTujuan,
+            });
         }
-        return Array.from(map.values());
-    }, [data]);
+        return result;
+    }, [query.data]);
+
+    // hanya satu pasangan -> pilih otomatis, tanpa pindah step
+    // (user tetap menekan "Selanjutnya" dan tetap bisa mundur)
+    useEffect(() => {
+        if (options.length === 1 && !selected) {
+            onSelect(options[0]);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [options, selected]);
+
+    if (query.isLoading) return <Loading />;
+
+    if (query.isError) {
+        return (
+            <p className="text-danger text-sm">
+                Gagal memuat pasangan Perangkat Daerah: {(query.error as Error)?.message}
+            </p>
+        );
+    }
 
     if (options.length === 0) {
         return (
             <p className="text-muted-foreground text-sm">
-                Tidak ditemukan pasangan Perangkat Daerah Asal/Tujuan pada data yang dipilih.
+                Tidak ditemukan pasangan Perangkat Daerah Asal/Tujuan pada permohonan yang dipilih.
             </p>
         );
     }
@@ -47,19 +90,17 @@ export default memo(function PilihPerangkatDaerahAsal({
     return (
         <div className="flex flex-col gap-2">
             <p className="text-sm text-muted-foreground">
-                Data yang dipilih berasal dari beberapa pasangan Perangkat Daerah Asal - Tujuan. Pilih salah satu:
+                {options.length > 1
+                    ? "Permohonan yang dipilih memiliki beberapa pasangan Perangkat Daerah Asal - Tujuan. Pilih salah satu:"
+                    : "Pasangan Perangkat Daerah Asal - Tujuan:"}
             </p>
             {options.map((option) => {
-                const isSelected =
-                    selected?.perangkatDaerahAsal === option.perangkatDaerahAsal &&
-                    selected?.perangkatDaerahTujuan === option.perangkatDaerahTujuan;
                 const key = `${option.perangkatDaerahAsal}|||${option.perangkatDaerahTujuan}`;
-
                 return (
                     <Button
                         key={key}
                         type="button"
-                        variant={isSelected ? "primary" : "outline"}
+                        variant={isSamePair(selected, option) ? "primary" : "outline"}
                         className="justify-start"
                         onPress={() => onSelect(option)}
                     >

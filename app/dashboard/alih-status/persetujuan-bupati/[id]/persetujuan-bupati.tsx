@@ -37,7 +37,7 @@ export default function AlihStatusPersetujuanBupati({ query, queryKey }: { query
             if (!query.data) throw new Error("Data belum tersedia")
             generatePersetujuanBupati(query.data)
         } catch (error: any) {
-            toast.danger("Gagal mencetak draft dokumen Permohonan Penghapusan", {
+            toast.danger("Gagal mencetak draft dokumen Persetujuan Bupati", {
                 description: error.message
             });
         }

@@ -10,10 +10,13 @@ import { $year } from "@/state/year.store";
 import { actionGetListAlihStatusPersetujuanBupatiForAvailableBAST } from "@/action/alih-status/persetujuan-bupati/action.read";
 import { AlihStatusPersetujuanBupatiContract } from "@/action/alih-status/persetujuan-bupati/contract";
 
-
-export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodins: AlihStatusPersetujuanBupatiContract.SelectDTO[]) => void }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "persetujuan-bupati"];
+export default memo(function ListAvailableNodin({
+    onChange,
+}: {
+    onChange: (Nodins: AlihStatusPersetujuanBupatiContract.SelectDTO[]) => void;
+}) {
     const tahun = useStore($year);
+    const QUERY_KEY = ["alih-status", "data", "available", "persetujuan-bupati", tahun];
 
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -32,20 +35,18 @@ export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodin
         refetchOnMount: "always",
     });
 
-    const data = query.data ?? [];
+    // referensi stabil selama query.data tidak berubah
+    const data = useMemo(() => query.data ?? [], [query.data]);
 
-    // normalisasi selectedKeys -> array id (number)
     const selectedIds = useMemo(() => {
         if (selectedKeys === "all") return data.map((row) => row.id);
         return Array.from(selectedKeys, (key) => Number(key));
     }, [selectedKeys, data]);
 
-    // kirim hasil checked ke parent setiap kali seleksi berubah
+    // kirim hasil checked ke parent setiap kali seleksi berubah,
+    // termasuk saat kosong supaya parent ikut ter-reset
     useEffect(() => {
-        if (selectedIds.length === 0) {
-            return;
-        }
-        onChange(query.data?.filter((row) => selectedIds.includes(row.id)) ?? []);
+        onChange(data.filter((row) => selectedIds.includes(row.id)));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedIds]);
 
@@ -76,15 +77,9 @@ export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodin
                         <Table.Column isRowHeader id="id">
                             ID
                         </Table.Column>
-                        <Table.Column id="Nomor Surat">
-                            Nomor Surat
-                        </Table.Column>
-                        <Table.Column id="Tanggal Surat">
-                            Tanggal Surat
-                        </Table.Column>
-                        <Table.Column id="Hal Surat">
-                            Hal Surat
-                        </Table.Column>
+                        <Table.Column id="Nomor Surat">Nomor Surat</Table.Column>
+                        <Table.Column id="Tanggal Surat">Tanggal Surat</Table.Column>
+                        <Table.Column id="Hal Surat">Hal Surat</Table.Column>
                     </Table.Header>
                     <Table.Body>
                         {data.map((item) => (
@@ -101,9 +96,7 @@ export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodin
                                         </Checkbox.Content>
                                     </Checkbox>
                                 </Table.Cell>
-                                <Table.Cell className="font-medium">
-                                    # {item.id}
-                                </Table.Cell>
+                                <Table.Cell className="font-medium"># {item.id}</Table.Cell>
                                 <Table.Cell>{item.suratNomor}</Table.Cell>
                                 <Table.Cell>{item.suratTanggal}</Table.Cell>
                                 <Table.Cell>{item.suratHal}</Table.Cell>

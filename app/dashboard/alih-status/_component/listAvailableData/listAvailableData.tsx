@@ -22,14 +22,29 @@ const EMPTY_DATA: AlihStatusDataContract.SelectDTO[] = [];
 export default memo(function ListAvailableData({
     column,
     values,
+    perangkatDaerahAsal,
+    perangkatDaerahTujuan,
     onChange,
 }: {
     column: keyof AlihStatusDataContract.QueryDTO;
     values: number[];
+    // opsional: tahap lain yang tidak mengirim props ini tidak terpengaruh
+    perangkatDaerahAsal?: string;
+    perangkatDaerahTujuan?: string;
     onChange: (data: AlihStatusDataContract.SelectDTO[]) => void;
 }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "persetujuan-bupati", column];
     const tahun = useStore($year);
+
+    // `values` wajib masuk key supaya cache tidak tercampur antar pilihan
+    // permohonan (sebelumnya semua pilihan berbagi satu cache)
+    const QUERY_KEY = [
+        "alih-status",
+        "data",
+        "available",
+        "persetujuan-bupati",
+        column,
+        [...values].sort((a, b) => a - b),
+    ];
 
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -58,7 +73,17 @@ export default memo(function ListAvailableData({
         refetchOnMount: "always",
     });
 
-    const data = query.data ?? EMPTY_DATA;
+    const rows = query.data ?? EMPTY_DATA;
+
+    // filter pasangan Perangkat Daerah (hanya aktif kalau props dikirim)
+    const data = useMemo(() => {
+        if (!perangkatDaerahAsal && !perangkatDaerahTujuan) return rows;
+        return rows.filter(
+            (r) =>
+                (!perangkatDaerahAsal || r.perangkatDaerahAsal === perangkatDaerahAsal) &&
+                (!perangkatDaerahTujuan || r.perangkatDaerahTujuan === perangkatDaerahTujuan),
+        );
+    }, [rows, perangkatDaerahAsal, perangkatDaerahTujuan]);
 
     // normalisasi selectedKeys -> array id (number)
     const selectedIds = useMemo(() => {
@@ -78,10 +103,11 @@ export default memo(function ListAvailableData({
         onChangeRef.current(selectedData);
     }, [selectedData]);
 
-    // reset seleksi kalau BAPenelitian berganti (data lama sudah tidak relevan)
+    // reset seleksi kalau permohonan atau pasangan berganti
+    // (data lama sudah tidak relevan)
     useEffect(() => {
         setSelectedKeys(new Set());
-    }, [values]);
+    }, [values, perangkatDaerahAsal, perangkatDaerahTujuan]);
 
     if (query.isLoading) {
         return (

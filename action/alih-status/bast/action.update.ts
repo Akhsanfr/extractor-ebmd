@@ -21,6 +21,24 @@ export async function actionEditAlihStatusBAST(
             message: "Persetujuan BAST alih status berhasil diperbarui.",
         };
     } catch (err) {
-        return handleActionError(err, "actionEditAlihStatusPersetujuanBAST");
+        return handleActionError(err, "actionEditAlihStatusBAST");
+    }
+}
+export async function actionEditIsDoneAlihStatusBAST(
+    bastId: number,
+    isDone: boolean
+): Promise<ActionResponse<undefined>> {
+
+    try {
+        const session = await auth.api.getSession({ headers: await headers() });
+        if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+        await AlihStatusBASTService.setIsDone(bastId, isDone, session.user.id)
+        return {
+            success: true,
+            data: undefined,
+            message: "Persetujuan BAST alih status berhasil diperbarui.",
+        };
+    } catch (err) {
+        return handleActionError(err, "actionEditIsDoneAlihStatusBAST");
     }
 }

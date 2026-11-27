@@ -11,9 +11,13 @@ import {
 } from "@heroui/react";
 import { Eye, Plus, RefreshCw, Trash } from "lucide-react";
 import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
-import { AlihStatusDataContract } from "@/action/alih-status/data/contract"; // sesuaikan path bila berbeda
+import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
+import { AlihStatusPersetujuanBupatiContract } from "@/action/alih-status/persetujuan-bupati/contract";
 import { actionDeleteAlihStatusBAST } from "@/action/alih-status/bast/action.delete";
-import { actionGetListAlihStatusBAST } from "@/action/alih-status/bast/action.read";
+import {
+    actionGetListAlihStatusBAST,
+    actionGetListPenggunaBarangForBAST,
+} from "@/action/alih-status/bast/action.read";
 import { actionCreateAlihStatusBAST } from "@/action/alih-status/bast/action.create";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,14 +28,16 @@ import { useForm } from "react-hook-form";
 import ListAvailableNodin from "./ListAvailablePersetujuanBupati";
 import DetailBAST from "../_component/bast";
 import ListAvailableData from "../_component/listAvailableData/listAvailableData";
-import PilihPerangkatDaerahAsal from "./pilihPerangkatDaerahAsal";
-import { actionGetListPenggunaBarangForBAST } from "@/action/alih-status/bast/action.read";
+import PilihPerangkatDaerahAsal, {
+    isSamePair,
+    type PerangkatDaerahPair,
+} from "./pilihPerangkatDaerahAsal";
 import Loading from "@/component/loading";
 
-
-
 const queryKey = ["alih-status", "bast"];
-const STEPS = ["permohonan", "data", "asal", "ba"] as const;
+
+// urutan: permohonan -> pasangan PD -> data -> form BAST
+const STEPS = ["permohonan", "asal", "data", "ba"] as const;
 type FormStep = (typeof STEPS)[number];
 
 type StatusFilter = "all" | "done" | "pending";
@@ -42,58 +48,40 @@ const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
     { id: "pending", label: "Belum Selesai" },
 ];
 
-// satu pasangan Perangkat Daerah Asal + Tujuan — data yang dipilih user
-// difilter berdasarkan pasangan ini, bukan hanya berdasarkan asal saja
-type PerangkatDaerahPair = {
-    perangkatDaerahAsal: string;
-    perangkatDaerahTujuan: string;
-};
-
 export default function BAST() {
     const tahun = useStore($year);
     const router = useRouter();
     const queryClient = useQueryClient();
-    const [selectedPersetujuanBupatiIds, setSelectedPersetujuanBupatiIds] = useState<number[]>([])
+    const state = useOverlayState();
+
     const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+    const [formSelected, setFormSelected] = useState<FormStep>("permohonan");
 
-    // data lengkap yang dipilih pada step "data", dipakai untuk menghitung
-    // daftar unik pasangan Perangkat Daerah Asal + Tujuan pada step "asal"
+    // step 1: permohonan (persetujuan bupati) terpilih
+    const [selectedPersetujuanBupatiIds, setSelectedPersetujuanBupatiIds] = useState<number[]>([]);
+    // step 2: pasangan Perangkat Daerah Asal + Tujuan
+    const [selectedPerangkatDaerahPair, setSelectedPerangkatDaerahPair] =
+        useState<PerangkatDaerahPair | null>(null);
+    // step 3: data terpilih (sudah pasti satu pasangan, tidak perlu difilter ulang)
     const [selectedData, setSelectedData] = useState<AlihStatusDataContract.SelectDTO[]>([]);
-    const [selectedPerangkatDaerahPair, setSelectedPerangkatDaerahPair] = useState<PerangkatDaerahPair | null>(null);
 
-    const [formSelected, setFormSelected] = useState<FormStep>("permohonan")
+    const [isFetchingPenggunaBarang, setIsFetchingPenggunaBarang] = useState(false);
 
     const form = useForm<AlihStatusBASTContract.CreateDTO>({
         defaultValues: {
             tahun: Number(tahun),
-            suratNomor: `000.2.3.2/     /     /${tahun}`
-        }
+            suratNomor: `000.2.3.2/     /     /${tahun}`,
+        },
     });
 
     const stepIndex = STEPS.indexOf(formSelected);
     const isFirstStep = stepIndex === 0;
     const isLastStep = stepIndex === STEPS.length - 1;
 
-    // daftar unik pasangan Perangkat Daerah Asal + Tujuan dari data yang dipilih
-    const uniquePerangkatDaerahPairs = useMemo(() => {
-        const map = new Map<string, PerangkatDaerahPair>();
-        for (const row of selectedData) {
-            if (!row.perangkatDaerahAsal || !row.perangkatDaerahTujuan) continue;
-            const key = `${row.perangkatDaerahAsal}|||${row.perangkatDaerahTujuan}`;
-            if (!map.has(key)) {
-                map.set(key, {
-                    perangkatDaerahAsal: row.perangkatDaerahAsal,
-                    perangkatDaerahTujuan: row.perangkatDaerahTujuan,
-                });
-            }
-        }
-        return Array.from(map.values());
-    }, [selectedData]);
-
     const query = useQuery({
         queryKey: queryKey,
         queryFn: async () => {
-            if (!tahun) throw new Error("Tahun belum dipilih")
+            if (!tahun) throw new Error("Tahun belum dipilih");
             const res = await actionGetListAlihStatusBAST(Number(tahun));
             if (!res.success) {
                 throw res.error;
@@ -102,7 +90,7 @@ export default function BAST() {
         },
     });
 
-    // Filter status (Semua / Selesai / Belum Selesai) diterapkan di sini sebelum masuk ke tabel
+    // Filter status (Semua / Selesai / Belum Selesai) diterapkan sebelum masuk ke tabel
     const filteredData = useMemo(() => {
         const rows = query.data ?? [];
         if (statusFilter === "all") return rows;
@@ -115,17 +103,16 @@ export default function BAST() {
             if (!result.success) {
                 throw result.error;
             }
-            toast.success("Permohonan alih status berhasil dihapus");
+            toast.success("BAST berhasil dihapus");
             queryClient.setQueryData(
                 queryKey,
                 (old: AlihStatusBASTContract.SelectDTO[]) => {
                     if (!old) return old;
-
-                    return old.filter(d => d.id !== id)
+                    return old.filter((d) => d.id !== id);
                 },
             );
         } catch (error: any) {
-            toast.danger("Gagal permohonan alih status", { description: error.message });
+            toast.danger("Gagal menghapus BAST", { description: error.message });
         }
     };
 
@@ -133,135 +120,44 @@ export default function BAST() {
     const resetWizard = () => {
         setFormSelected("permohonan");
         setSelectedPersetujuanBupatiIds([]);
-        setSelectedData([]);
         setSelectedPerangkatDaerahPair(null);
+        setSelectedData([]);
     };
 
-    // dipanggil saat user memilih pasangan Perangkat Daerah Asal + Tujuan
-    // pada step "asal". Set kedua field form, filter ulang data sesuai
-    // pasangan terpilih, lalu lanjut ke step "ba"
-    //
-    // contoh: selectedData berisi id 1,2,3,4,5 -> 1,2 punya pasangan
-    // (Asal: A, Tujuan: X), 3,4,5 punya pasangan (Asal: B, Tujuan: Y).
-    // Jika user memilih pasangan (A, X), dataIds final hanya berisi 1,2.
-    const handleSelectPerangkatDaerahPair = (pair: PerangkatDaerahPair) => {
-        setSelectedPerangkatDaerahPair(pair);
-        form.setValue("perangkatDaerahAsal", pair.perangkatDaerahAsal);
-        form.setValue("perangkatDaerahTujuan", pair.perangkatDaerahTujuan);
+    // ---- handler per step (reset berantai: ubah step awal -> step setelahnya dikosongkan) ----
 
-        const filteredRows = selectedData.filter(
-            (row) =>
-                row.perangkatDaerahAsal === pair.perangkatDaerahAsal &&
-                row.perangkatDaerahTujuan === pair.perangkatDaerahTujuan
-        );
-        form.setValue("dataIds", filteredRows.map((d) => d.id));
-
-        // pindah step dulu supaya UI tidak menunggu, form terisi begitu response datang
-        setFormSelected("ba");
-        void fillPenggunaBarang(filteredRows[0]);
-    };
-
-    const handleNext = () => {
-        if (formSelected === "permohonan" && selectedPersetujuanBupatiIds.length === 0) {
-            toast.warning("Pilih minimal satu permohonan terlebih dahulu");
-            return;
-        }
-        if (formSelected === "data") {
-            if (selectedData.length === 0) {
-                toast.warning("Pilih minimal satu data terlebih dahulu");
-                return;
-            }
-            // jika hanya ada satu pasangan Perangkat Daerah Asal + Tujuan,
-            // tidak perlu tanya user, langsung set dan lompat ke step "ba"
-            if (uniquePerangkatDaerahPairs.length === 1) {
-                handleSelectPerangkatDaerahPair(uniquePerangkatDaerahPairs[0]);
-                return;
-            }
-            if (uniquePerangkatDaerahPairs.length === 0) {
-                toast.warning("Perangkat Daerah Asal/Tujuan tidak ditemukan pada data yang dipilih");
-                return;
-            }
-            setFormSelected("asal");
-            return;
-        }
-        if (formSelected === "asal") {
-            if (!selectedPerangkatDaerahPair) {
-                toast.warning("Pilih Perangkat Daerah Asal dan Tujuan terlebih dahulu");
-                return;
-            }
-            setFormSelected("ba");
-            return;
-        }
-        const nextIndex = stepIndex + 1;
-        if (nextIndex < STEPS.length) {
-            setFormSelected(STEPS[nextIndex]);
-        }
-    };
-
-    const handlePrev = () => {
-        const prevIndex = stepIndex - 1;
-        if (prevIndex >= 0) {
-            setFormSelected(STEPS[prevIndex]);
-        }
-    };
-
-    const handleCloseModal = () => {
-        state.close();
-        resetWizard();
-    };
-
-    const state = useOverlayState();
-
-    // stabilkan identitas onChange yang dikirim ke ListAvailableData —
-    // setSelectedData/setSelectedPerangkatDaerahPair dari useState sudah
-    // stabil, jadi callback ini aman dengan deps kosong. Tanpa ini, inline
-    // arrow function baru di setiap render bisa memicu infinite loop di
-    // effect ListAvailableData (lihat "Maximum update depth exceeded").
-    const handleAvailableDataChange = useCallback(
-        (e: AlihStatusDataContract.SelectDTO[]) => {
-            // JANGAN set dataIds di sini — dataIds baru final setelah user
-            // memilih pasangan Perangkat Daerah Asal + Tujuan (lihat
-            // handleSelectPerangkatDaerahPair), karena data ini masih harus
-            // difilter ulang sesuai pasangan tersebut
-            setSelectedData(e);
-            // data berubah -> pasangan Perangkat Daerah sebelumnya bisa jadi
-            // sudah tidak relevan, minta user pilih ulang
+    // step 1 berubah -> pasangan & data sebelumnya tidak valid lagi.
+    // dipanggil juga dengan [] saat semua centang dilepas.
+    const handlePermohonanChange = useCallback(
+        (permohonans: AlihStatusPersetujuanBupatiContract.SelectDTO[]) => {
+            setSelectedPersetujuanBupatiIds(permohonans.map((e) => e.id));
             setSelectedPerangkatDaerahPair(null);
+            setSelectedData([]);
         },
-        []
+        [],
     );
 
-    const onSubmit = async (values: AlihStatusBASTContract.CreateDTO) => {
-        try {
-            const result = await actionCreateAlihStatusBAST({ ...values, suratTanggal: values.suratTanggal === "" ? null : values.suratTanggal })
-            if (!result.success) throw result.error;
-            toast.success("BA Penelitian berhasil ditambahkan")
-            queryClient.setQueryData(
-                queryKey,
-                (old: AlihStatusBASTContract.SelectDTO[]) => {
-                    if (!old) return old;
+    // step 2: hanya menyimpan pilihan. Pindah step lewat tombol "Selanjutnya".
+    const handleSelectPerangkatDaerahPair = useCallback(
+        (pair: PerangkatDaerahPair) => {
+            if (isSamePair(selectedPerangkatDaerahPair, pair)) return;
+            setSelectedPerangkatDaerahPair(pair);
+            setSelectedData([]); // data lama tidak valid untuk pasangan baru
+        },
+        [selectedPerangkatDaerahPair],
+    );
 
-                    return [...old, result.data]
-                },
-            );
-            state.close();
-        } catch (error: any) {
-            toast.danger("Gagal menambahkan BA Penelitian", { description: error.message });
-        }
-    };
-    const onError = (formErrors: unknown) => {
-        toast.danger("Gagal submit form", { description: JSON.stringify(formErrors) });
-    };
+    // step 3: stabilkan identitas onChange supaya tidak memicu infinite loop
+    // di effect ListAvailableData ("Maximum update depth exceeded")
+    const handleAvailableDataChange = useCallback(
+        (rows: AlihStatusDataContract.SelectDTO[]) => {
+            setSelectedData(rows);
+        },
+        [],
+    );
 
-    const refresh = () => {
-        queryClient.refetchQueries({
-            queryKey
-        })
-    }
-
-    const [isFetchingPenggunaBarang, setIsFetchingPenggunaBarang] = useState(false);
     // ambil pengguna barang asal & tujuan berdasarkan permohonanId + spkmbId
-    // dari satu data (index 0), lalu isi field form pengguna barang
+    // dari satu data, lalu isi field form pengguna barang
     const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
         if (!row) return;
 
@@ -297,6 +193,81 @@ export default function BAST() {
             setIsFetchingPenggunaBarang(false);
         }
     };
+
+    const handleNext = () => {
+        if (formSelected === "permohonan") {
+            if (selectedPersetujuanBupatiIds.length === 0) {
+                toast.warning("Pilih minimal satu permohonan terlebih dahulu");
+                return;
+            }
+            setFormSelected("asal");
+            return;
+        }
+
+        if (formSelected === "asal") {
+            if (!selectedPerangkatDaerahPair) {
+                toast.warning("Pilih Perangkat Daerah Asal dan Tujuan terlebih dahulu");
+                return;
+            }
+            form.setValue("perangkatDaerahAsal", selectedPerangkatDaerahPair.perangkatDaerahAsal);
+            form.setValue("perangkatDaerahTujuan", selectedPerangkatDaerahPair.perangkatDaerahTujuan);
+            setFormSelected("data");
+            return;
+        }
+
+        if (formSelected === "data") {
+            if (selectedData.length === 0) {
+                toast.warning("Pilih minimal satu data terlebih dahulu");
+                return;
+            }
+            // data sudah final di titik ini -> dataIds & pengguna barang diisi di sini
+            form.setValue("dataIds", selectedData.map((d) => d.id));
+            setFormSelected("ba");
+            void fillPenggunaBarang(selectedData[0]);
+        }
+    };
+
+    const handlePrev = () => {
+        const prevIndex = stepIndex - 1;
+        if (prevIndex >= 0) {
+            setFormSelected(STEPS[prevIndex]);
+        }
+    };
+
+    const handleCloseModal = () => {
+        state.close();
+        resetWizard();
+    };
+
+    const onSubmit = async (values: AlihStatusBASTContract.CreateDTO) => {
+        try {
+            const result = await actionCreateAlihStatusBAST({
+                ...values,
+                suratTanggal: values.suratTanggal === "" ? null : values.suratTanggal,
+            });
+            if (!result.success) throw result.error;
+            toast.success("BA Penelitian berhasil ditambahkan");
+            queryClient.setQueryData(
+                queryKey,
+                (old: AlihStatusBASTContract.SelectDTO[]) => {
+                    if (!old) return old;
+                    return [...old, result.data];
+                },
+            );
+            state.close();
+        } catch (error: any) {
+            toast.danger("Gagal menambahkan BA Penelitian", { description: error.message });
+        }
+    };
+
+    const onError = (formErrors: unknown) => {
+        toast.danger("Gagal submit form", { description: JSON.stringify(formErrors) });
+    };
+
+    const refresh = () => {
+        queryClient.refetchQueries({ queryKey });
+    };
+
     return (
         <>
             <DetailBAST
@@ -318,97 +289,93 @@ export default function BAST() {
                             <Button variant="outline" isPending={query.isRefetching} onPress={refresh}>
                                 <RefreshCw className={query.isRefetching ? "animate-spin" : ""} />
                             </Button>
-                            <Button variant="outline" onPress={() => { resetWizard(); state.open(); }}>
+                            <Button
+                                variant="outline"
+                                onPress={() => {
+                                    resetWizard();
+                                    state.open();
+                                }}
+                            >
                                 <ButtonGroupSeparator />
                                 <Plus />
                             </Button>
                         </ButtonGroup>
-                    </div>}
-                data={filteredData} isLoading={query.isLoading} shouldTable={true} rowAction={(row) =>
+                    </div>
+                }
+                data={filteredData}
+                isLoading={query.isLoading}
+                shouldTable={true}
+                rowAction={(row) => (
                     <ButtonGroup>
                         <Button
-                            variant="secondary" size='sm'
-                            onPress={() =>
-                                router.push(
-                                    `/dashboard/alih-status/bast/${row.id}`
-                                )
-                            }
+                            variant="secondary"
+                            size="sm"
+                            onPress={() => router.push(`/dashboard/alih-status/bast/${row.id}`)}
                         >
                             <Eye />
                         </Button>
-                        <Button
-                            size="sm"
-                            variant="danger"
-                            onPress={() => handleDelete(row.id)}
-                        >
+                        <Button size="sm" variant="danger" onPress={() => handleDelete(row.id)}>
                             <Trash />
                         </Button>
                     </ButtonGroup>
-                }
+                )}
             />
             <Modal state={state}>
                 <Modal.Backdrop>
-                    <Modal.Container size={formSelected === "ba" ? "lg" : "cover"}>
+                    <Modal.Container
+                        size={formSelected === "ba" || formSelected === "asal" ? "lg" : "cover"}
+                    >
                         <Modal.Dialog>
                             <form onSubmit={form.handleSubmit(onSubmit, onError)} noValidate>
                                 <Modal.CloseTrigger onPress={handleCloseModal} />
                                 <Modal.Header>
-                                    <Modal.Heading>
-                                        Tambah Nota Dinas
-                                    </Modal.Heading>
+                                    <Modal.Heading>Tambah BAST</Modal.Heading>
                                 </Modal.Header>
                                 <Modal.Body>
-                                    {
-                                        formSelected === "permohonan" ? (
-                                            <ListAvailableNodin onChange={(permohonans) => {
-                                                setSelectedPersetujuanBupatiIds(permohonans.map((e) => e.id))
-                                            }} />
-                                        ) : formSelected === "data" ? (
-                                            <ListAvailableData
-                                                column="persetujuanBupatiId"
-                                                values={selectedPersetujuanBupatiIds}
-                                                onChange={handleAvailableDataChange}
-                                            />
-                                        ) : formSelected === "asal" ? (
-                                            <PilihPerangkatDaerahAsal
-                                                data={selectedData}
-                                                selected={selectedPerangkatDaerahPair}
-                                                onSelect={handleSelectPerangkatDaerahPair}
-                                            />
-                                        ) : (
-
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <TextFormField label="Nomor BAST" control={form.control} errors={form.formState.errors} name="suratNomor" />
-                                                <TextFormField label="Tanggal BAST" type="date" control={form.control} errors={form.formState.errors} name="suratTanggal" />
-                                                <TextFormField className="col-span-2" label="Perangkat Daerah Asal" control={form.control} errors={form.formState.errors} name="perangkatDaerahAsal" />
-                                                {
-                                                    isFetchingPenggunaBarang ? (
-                                                        <Loading />
-                                                    ) : (
-                                                        <>
-                                                            <TextFormField label="Nama Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalNama" />
-                                                            <TextFormField label="NIP Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalNIP" />
-                                                            <TextFormField label="Pangkat Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalPangkat" />
-                                                            <TextFormField label="Jabatan Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalJabatan" />
-                                                        </>
-                                                    )
-                                                }
-                                                <TextFormField className="col-span-2" label="Perangkat Daerah Tujuan" control={form.control} errors={form.formState.errors} name="perangkatDaerahTujuan" />
-                                                {
-                                                    isFetchingPenggunaBarang ? (
-                                                        <Loading />
-                                                    ) : (
-                                                        <>
-                                                            <TextFormField label="Nama Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanNama" />
-                                                            <TextFormField label="NIP Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanNIP" />
-                                                            <TextFormField label="Pangkat Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanPangkat" />
-                                                            <TextFormField label="Jabatan Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanJabatan" />
-                                                        </>
-                                                    )
-                                                }
-                                            </div>
-                                        )
-                                    }
+                                    {formSelected === "permohonan" ? (
+                                        <ListAvailableNodin onChange={handlePermohonanChange} />
+                                    ) : formSelected === "asal" ? (
+                                        <PilihPerangkatDaerahAsal
+                                            persetujuanBupatiIds={selectedPersetujuanBupatiIds}
+                                            selected={selectedPerangkatDaerahPair}
+                                            onSelect={handleSelectPerangkatDaerahPair}
+                                        />
+                                    ) : formSelected === "data" && selectedPerangkatDaerahPair ? (
+                                        <ListAvailableData
+                                            column="persetujuanBupatiId"
+                                            values={selectedPersetujuanBupatiIds}
+                                            perangkatDaerahAsal={selectedPerangkatDaerahPair.perangkatDaerahAsal}
+                                            perangkatDaerahTujuan={selectedPerangkatDaerahPair.perangkatDaerahTujuan}
+                                            onChange={handleAvailableDataChange}
+                                        />
+                                    ) : (
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <TextFormField label="Nomor BAST" control={form.control} errors={form.formState.errors} name="suratNomor" />
+                                            <TextFormField label="Tanggal BAST" type="date" control={form.control} errors={form.formState.errors} name="suratTanggal" />
+                                            <TextFormField className="col-span-2" label="Perangkat Daerah Asal" control={form.control} errors={form.formState.errors} name="perangkatDaerahAsal" />
+                                            {isFetchingPenggunaBarang ? (
+                                                <Loading />
+                                            ) : (
+                                                <>
+                                                    <TextFormField label="Nama Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalNama" />
+                                                    <TextFormField label="NIP Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalNIP" />
+                                                    <TextFormField label="Pangkat Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalPangkat" />
+                                                    <TextFormField label="Jabatan Pengguna Barang Asal" control={form.control} errors={form.formState.errors} name="penggunaBarangAsalJabatan" />
+                                                </>
+                                            )}
+                                            <TextFormField className="col-span-2" label="Perangkat Daerah Tujuan" control={form.control} errors={form.formState.errors} name="perangkatDaerahTujuan" />
+                                            {isFetchingPenggunaBarang ? (
+                                                <Loading />
+                                            ) : (
+                                                <>
+                                                    <TextFormField label="Nama Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanNama" />
+                                                    <TextFormField label="NIP Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanNIP" />
+                                                    <TextFormField label="Pangkat Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanPangkat" />
+                                                    <TextFormField label="Jabatan Pengguna Barang Tujuan" control={form.control} errors={form.formState.errors} name="penggunaBarangTujuanJabatan" />
+                                                </>
+                                            )}
+                                        </div>
+                                    )}
                                 </Modal.Body>
                                 <Modal.Footer>
                                     <Button
@@ -427,10 +394,6 @@ export default function BAST() {
                                         >
                                             Simpan
                                         </Button>
-                                    ) : formSelected === "asal" ? (
-                                        // step "asal" berpindah otomatis saat user memilih,
-                                        // jadi tombol "Selanjutnya" tidak relevan di sini
-                                        null
                                     ) : (
                                         <Button type="button" onPress={handleNext}>
                                             Selanjutnya
@@ -441,7 +404,7 @@ export default function BAST() {
                         </Modal.Dialog>
                     </Modal.Container>
                 </Modal.Backdrop>
-            </Modal >
+            </Modal>
         </>
     );
 }

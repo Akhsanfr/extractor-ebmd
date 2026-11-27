@@ -1,7 +1,34 @@
-import { and, Column, eq,  inArray, isNotNull, isNull, SQL, sql } from "drizzle-orm";
+import { and, asc, Column, count, eq, getColumns, getColumnTable, inArray, isNotNull, isNull, SQL, sql } from "drizzle-orm";
 import { AlihStatusDataContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
-import { alihStatusDataTable } from "@/drizzle/schema";
+import { alihStatusBAPenelitianTable, alihStatusDataTable, alihStatusPermohonanTable } from "@/drizzle/schema";
+
+
+const { createdAt, createdBy, updatedAt, updatedBy, ...bmdColumns } = getColumns(alihStatusDataTable);
+
+function buildWhere(
+    q: AlihStatusDataContract.QueryPagedDTO,
+    skip?: "permohonan" | "BAPenelitian"
+) {
+    return and(
+        eq(alihStatusDataTable.tahun, q.tahun),
+        skip !== "permohonan" && q.permohonanNomor?.length
+            ? inArray(alihStatusPermohonanTable.suratNomor, q.permohonanNomor)
+            : undefined,
+        skip !== "BAPenelitian" && q.BAPenelitianNomor?.length
+            ? inArray(alihStatusBAPenelitianTable.suratNomor, q.BAPenelitianNomor)
+            : undefined,
+    );
+}
+
+// helper join dipakai ulang oleh semua query
+const baseFrom = (db: DbOrTx) => ({
+    join: <T extends { leftJoin: Function }>(qb: T) => qb, // placeholder, lihat query di bawah
+});
+
+
+
+
 
 const numberFilter = (
     column: Column,
@@ -20,6 +47,34 @@ export const AlihStatusDataRepository = {
                 permohonanId
             }
         });
+    },
+    async findWithDetail(
+        db: DbOrTx,
+        tahun: number
+    ): Promise<AlihStatusDataContract.SelectWithDetailDTO[]> {
+        return await db
+            .select({
+                nibar: alihStatusDataTable.nibar,
+                tahun: alihStatusDataTable.tahun,
+                permohonan: {
+                    nomor: alihStatusPermohonanTable.suratNomor,
+                    tanggal: alihStatusPermohonanTable.suratTanggal,
+                },
+                BAPenelitian: {
+                    nomor: alihStatusBAPenelitianTable.suratNomor,
+                    tanggal: alihStatusBAPenelitianTable.suratTanggal,
+                },
+            })
+            .from(alihStatusDataTable)
+            .leftJoin(
+                alihStatusPermohonanTable,
+                eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId)
+            )
+            .leftJoin(
+                alihStatusBAPenelitianTable,
+                eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId)
+            )
+            .where(eq(alihStatusDataTable.tahun, tahun));
     },
     async find(
         db: DbOrTx,
@@ -275,5 +330,84 @@ export const AlihStatusDataRepository = {
         await db
             .delete(alihStatusDataTable)
             .where(eq(alihStatusDataTable.id, id));
+    },
+    async getPairPerangkatDaerahByPersetujuanBupati(db: DbOrTx, persetujuanBupatiIds: number[]): Promise<AlihStatusDataContract.ListPairPerangkatDaerahDTO> {
+        if (persetujuanBupatiIds.length === 0) return [];
+        return db
+            .selectDistinct({
+                perangkatDaerahAsal: alihStatusDataTable.perangkatDaerahAsal,
+                perangkatDaerahTujuan: alihStatusDataTable.perangkatDaerahTujuan,
+            })
+            .from(alihStatusDataTable)
+            .where(
+                and(
+                    inArray(alihStatusDataTable.persetujuanBupatiId, persetujuanBupatiIds),
+                    isNotNull(alihStatusDataTable.perangkatDaerahAsal),
+                    isNotNull(alihStatusDataTable.perangkatDaerahTujuan),
+                    isNull(alihStatusDataTable.bastId)
+                ),
+            )
+            .orderBy(
+                alihStatusDataTable.perangkatDaerahAsal,
+                alihStatusDataTable.perangkatDaerahTujuan,
+            );
+    },
+
+
+
+    // GET DETAILED DATA
+    async findPaged(db: DbOrTx, q: AlihStatusDataContract.QueryPagedDTO) {
+        return await db
+            .select({
+                ...bmdColumns,
+                permohonan: {
+                    nomor: alihStatusPermohonanTable.suratNomor,
+                    tanggal: alihStatusPermohonanTable.suratTanggal,
+                },
+                BAPenelitian: {
+                    nomor: alihStatusBAPenelitianTable.suratNomor,
+                    tanggal: alihStatusBAPenelitianTable.suratTanggal,
+                },
+            })
+            .from(alihStatusDataTable)
+            .leftJoin(alihStatusPermohonanTable, eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId))
+            .leftJoin(alihStatusBAPenelitianTable, eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId))
+            .where(buildWhere(q))
+            .orderBy(asc(alihStatusDataTable.id))
+            .limit(q.pageSize)
+            .offset(q.pageIndex * q.pageSize);
+    },
+
+    async countPaged(db: DbOrTx, q: AlihStatusDataContract.QueryPagedDTO): Promise<number> {
+        const [r] = await db
+            .select({ total: count() })
+            .from(alihStatusDataTable)
+            .leftJoin(alihStatusPermohonanTable, eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId))
+            .leftJoin(alihStatusBAPenelitianTable, eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId))
+            .where(buildWhere(q));
+        return r?.total ?? 0;
+    },
+
+    // facet permohonan: filter BA Penelitian tetap berlaku, filter permohonan sendiri diabaikan
+    async facetPermohonan(db: DbOrTx, q: AlihStatusDataContract.QueryPagedDTO): Promise<{ value: string | null; count: number }[]> {
+        return await db
+            .select({ value: alihStatusPermohonanTable.suratNomor, count: count() })
+            .from(alihStatusDataTable)
+            .innerJoin(alihStatusPermohonanTable, eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId))
+            .leftJoin(alihStatusBAPenelitianTable, eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId))
+            .where(and(buildWhere(q, "permohonan"), isNotNull(alihStatusPermohonanTable.suratNomor)))
+            .groupBy(alihStatusPermohonanTable.suratNomor)
+            .orderBy(asc(alihStatusPermohonanTable.suratNomor));
+    },
+
+    async facetBAPenelitian(db: DbOrTx, q: AlihStatusDataContract.QueryPagedDTO): Promise<{ value: string | null; count: number }[]> {
+        return await db
+            .select({ value: alihStatusBAPenelitianTable.suratNomor, count: count() })
+            .from(alihStatusDataTable)
+            .leftJoin(alihStatusPermohonanTable, eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId))
+            .innerJoin(alihStatusBAPenelitianTable, eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId))
+            .where(and(buildWhere(q, "BAPenelitian"), isNotNull(alihStatusBAPenelitianTable.suratNomor)))
+            .groupBy(alihStatusBAPenelitianTable.suratNomor)
+            .orderBy(asc(alihStatusBAPenelitianTable.suratNomor));
     },
 };

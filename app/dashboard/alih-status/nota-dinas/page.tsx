@@ -123,8 +123,8 @@ export default function Nodin() {
             form.setValue(
                 "suratHal",
                 uniquePerangkatDaerah.length === 1
-                    ? `Permohonan Persetujaun atas pengalihan Status Barang Milik Daerah dari ${uniquePerangkatDaerah[0]}`
-                    : `Permohonan Persetujaun atas pengalihan Status Barang Milik Daerah dari ${angkaKeKata(
+                    ? `Permohonan Persetujuan atas pengalihan Status Barang Milik Daerah dari ${uniquePerangkatDaerah[0]}`
+                    : `Permohonan Persetujuan atas pengalihan Status Barang Milik Daerah dari ${angkaKeKata(
                         uniquePerangkatDaerah.length
                     )} Perangkat Daerah`
             );

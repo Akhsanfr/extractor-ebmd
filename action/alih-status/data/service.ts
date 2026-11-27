@@ -18,6 +18,22 @@ export const AlihStatusDataService = {
         });
         return AlihStatusDataRepository.find(db, query);
     },
+    async getListDataWithDetail(userId: string, tahun: number): Promise<AlihStatusDataContract.SelectWithDetailDTO[]> {
+        await verifyPermissions(userId, {
+            "alih-status": ["read"]
+        });
+        return AlihStatusDataRepository.findWithDetail(db, tahun);
+    },
+    async getListPaged(userId: string, query: AlihStatusDataContract.QueryPagedDTO): Promise<AlihStatusDataContract.SelectPagedDTO> {
+        await verifyPermissions(userId, { "alih-status": ["read"] });
+        const [rows, rowCount, permohonan, BAPenelitian] = await Promise.all([
+            AlihStatusDataRepository.findPaged(db, query),
+            AlihStatusDataRepository.countPaged(db, query),
+            AlihStatusDataRepository.facetPermohonan(db, query),
+            AlihStatusDataRepository.facetBAPenelitian(db, query),
+        ]);
+        return { rows, rowCount, facets: { permohonan, BAPenelitian } };
+    },
 
     async insert(data: AlihStatusDataContract.InsertDTO, userId: string): Promise<AlihStatusDataContract.SelectDTO> {
         await verifyPermissions(userId, {
@@ -56,5 +72,12 @@ export const AlihStatusDataService = {
             "alih-status": ["delete"]
         });
         await AlihStatusDataRepository.remove(db, data);
+    },
+    async getPairPerangkatDaerahByPersetujuanBupati(userId: string, persetujuanBupatiId: number[]):
+        Promise<AlihStatusDataContract.ListPairPerangkatDaerahDTO> {
+        await verifyPermissions(userId, {
+            "alih-status": ["read"]
+        });
+        return await AlihStatusDataRepository.getPairPerangkatDaerahByPersetujuanBupati(db, persetujuanBupatiId);
     },
 };

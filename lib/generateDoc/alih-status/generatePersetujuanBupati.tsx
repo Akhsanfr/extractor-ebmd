@@ -28,6 +28,7 @@ export const generatePersetujuanBupati = ({
     if (data.length === 0) throw new Error("Data barang belum dipilih");
 
 
+
     const unik = (values: (string | null)[]) =>
         new Set(values.filter((v): v is string => !!v));
     const asalUnik = unik(data.map((d) => d.perangkatDaerahAsal));
@@ -68,17 +69,7 @@ export const generatePersetujuanBupati = ({
         ? persetujuanBupati.suratNomor
         : `000.2.3.2/     /424.013/${new Date().getFullYear()}`;
 
-    const byTanggal = <T extends SuratBerTanggal>(a: T, b: T) =>
-        new Date(a.suratTanggal!).getTime() - new Date(b.suratTanggal!).getTime();
-    const items: string[] = [
-        ...[...permohonan]
-            .sort(byTanggal)
-            .map((p) => `Surat Permohonan Nomor ${p.suratNomor} Tanggal ${formatTanggalSurat(p.suratTanggal!)} Perihal ${p.suratHal}`),
-    ];
 
-    const memperhatikan: string[] = items.map((text, i) =>
-        i === items.length - 2 ? `${text}; dan` : `${text}.`,
-    );
 
 
     if (persetujuanBupati.alihStatusType === AlihStatusType.PENGALIHAN_STATUS_PENGGUNAAN) {
@@ -165,6 +156,27 @@ export const generatePersetujuanBupati = ({
                 ...asalUnik,
             ]),
         ];
+
+        // Validasi + persempit tipe: setelah ini suratTanggal pasti Date | string
+        const permohonanBertanggal = permohonan.map((p) => {
+            if (!p.suratTanggal) throw new Error(`Tanggal pada permohonan ID #${p.id} belum`);
+            return { ...p, suratTanggal: p.suratTanggal };
+        });
+
+        const byTanggal = (
+            a: { suratTanggal: Date | string },
+            b: { suratTanggal: Date | string },
+        ) => new Date(a.suratTanggal).getTime() - new Date(b.suratTanggal).getTime();
+
+        const items: string[] = [
+            ...permohonanBertanggal
+                .sort(byTanggal)
+                .map((p) => `Surat Permohonan Nomor ${p.suratNomor} Tanggal ${formatTanggalSurat(p.suratTanggal)} Perihal ${p.suratHal}`),
+        ];
+
+        const memperhatikan: string[] = items.map((text, i) =>
+            i === items.length - 2 ? `${text}; dan` : `${text}.`,
+        );
         generateDocument(
             "/template/alih-status/sk-penyerahan.docx",
             `SK PENYERAHAN - ${persetujuanBupati.suratHal}`,

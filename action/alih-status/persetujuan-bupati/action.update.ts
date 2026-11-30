@@ -26,3 +26,21 @@ export async function actionEditAlihStatusPersetujuanBupati(
         return handleActionError(err, "actionEditAlihStatusPersetujuanBupati");
     }
 }
+export async function actionEditIsDoneAlihStatusPersetujuanBupati(
+    bastId: number,
+    isDone: boolean
+): Promise<ActionResponse<undefined>> {
+
+    try {
+        const session = await auth.api.getSession({ headers: await headers() });
+        if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+        await AlihStatusPersetujuanBupatiService.setIsDone(bastId, isDone, session.user.id)
+        return {
+            success: true,
+            data: undefined,
+            message: "Persetujuan Bupati alih status berhasil diperbarui.",
+        };
+    } catch (err) {
+        return handleActionError(err, "actionEditIsDoneAlihStatusPersetujuanBupati");
+    }
+}

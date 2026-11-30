@@ -203,4 +203,17 @@ export const AlihStatusPersetujuanBupatiService = {
         // supaya kalau transaksi gagal file tidak hilang.
         await BerkasService.deleteQuietly(oldKey);
     },
+    async setIsDone(bastId: number, isDone: boolean, userId: string): Promise<void> {
+        const row = await AlihStatusPersetujuanBupatiRepository.findById(db, bastId);
+
+        if (!row) {
+            throw new Error("BAST tidak ditemukan");
+        }
+        await AlihStatusPersetujuanBupatiRepository.update(db, {
+            ...row,
+            isDone,
+            updatedAt: new Date(),
+            updatedBy: userId,
+        });
+    }
 };

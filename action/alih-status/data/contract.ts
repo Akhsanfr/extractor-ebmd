@@ -13,7 +13,7 @@ const baseSurat = z.object({
 
 export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100] as const;
 
-const facetItem = z.object({ value: z.string(), count: z.number() });
+const facetItem = z.object({ value: z.string().nullable(), count: z.number() });
 
 export const AlihStatusDataContract = {
     query: z.object({

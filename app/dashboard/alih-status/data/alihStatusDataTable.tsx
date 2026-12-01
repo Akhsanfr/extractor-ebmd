@@ -33,7 +33,7 @@ import { useStore } from "@nanostores/react";
 import { $year } from "@/state/year.store";
 
 type Row = AlihStatusDataContract.SelectPagedDTO["rows"][number];
-type FacetMap = Map<string, number>;
+type FacetMap = Map<string | null, number>;
 type TableMeta = { serverFacets?: Record<string, FacetMap> };
 
 const FACET_COLUMNS = ["permohonan", "BAPenelitian"] as const;

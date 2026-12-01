@@ -9,6 +9,7 @@ import {
     ChevronsLeft,
     ChevronsUpDown,
     ClipboardCheck,
+    Database,
     FileSignature,
     FileText,
     FileX,
@@ -97,6 +98,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
         icon: ArrowRightLeft,
         allowedRoles: [UserRole.ADMIN],
         children: [
+            { label: "Rekap Data", path: "/dashboard/alih-status/data", icon: Database, allowedRoles: [UserRole.ADMIN] },
             { label: "Permohonan", path: "/dashboard/alih-status/permohonan", icon: FileText, allowedRoles: [UserRole.ADMIN] },
             { label: "BA Penelitian", path: "/dashboard/alih-status/ba-penelitian", icon: ClipboardCheck, allowedRoles: [UserRole.ADMIN] },
             { label: "Nota Dinas", path: "/dashboard/alih-status/nota-dinas", icon: FileSignature, allowedRoles: [UserRole.ADMIN] },

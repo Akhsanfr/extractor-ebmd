@@ -330,8 +330,9 @@ function RenderTable({
             columnHelper.accessor("id", {
                 header: (ctx) => <ColumnHeaderFilter title="ID" column={ctx.column} />,
                 size: 25,
-                cell: (ctx) => `# ${ctx.row.original.id}`,
-                // id bertipe number → ubah ke string agar bisa dicocokkan dengan includesString
+                cell: (ctx) => <Link  href={`/dashboard/alih-status/persetujuan-bupati/${ctx.row.original.id}`}>
+                    # {ctx.row.original.id}
+                </Link>,
                 filterFn: (row, columnId, filterValue) =>
                     String(row.getValue(columnId)).includes(String(filterValue ?? "")),
             }),

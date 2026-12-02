@@ -68,7 +68,7 @@ export const generateSKHapus = ({
             .map((p) => `Surat Persetujuan Bupati Nomor ${p.suratNomor} Tanggal ${formatTanggal(p.suratTanggal!)} Perihal ${p.suratHal}`),
         ...[...bast]
             .sort(byTanggal)
-            .map((b) => `Berita Acara Serah Terima antara ${b.perangkatDaerahAsal} Nomor ${b.suratNomor} Tanggal ${formatTanggal(b.suratTanggal!)}`),
+            .map((b) => `Berita Acara Serah Terima antara ${b.perangkatDaerahAsal} dengan ${b.perangkatDaerahTujuan} Nomor ${b.suratNomor} Tanggal ${formatTanggal(b.suratTanggal!)}`),
     ];
 
     const memperhatikan: string[] = items.map((text, i) =>

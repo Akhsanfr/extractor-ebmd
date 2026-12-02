@@ -139,7 +139,7 @@ export default function SKHapus() {
                 return;
             }
 
-            const perangkatDaerahAsal = [...new Set(selectedData.map((item) => item.perangkatDaerahAsal))].filter(item => item !== null).sort();
+            const perangkatDaerahAsal = joinDenganDan([...new Set(selectedData.map((item) => item.perangkatDaerahAsal))].filter(item => item !== null).sort());
             const objek = joinDenganDan([...new Set(selectedData.map((item) => item.assetType))].filter(e => e !== null).sort());
 
             form.setValue(

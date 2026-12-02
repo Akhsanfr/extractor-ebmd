@@ -8,6 +8,7 @@ import {
     type Key,
     Chip,
     Pagination,
+    Link,
 } from "@heroui/react";
 import {
     createColumnHelper,
@@ -256,7 +257,9 @@ function RenderTable({
             columnHelper.accessor("id", {
                 header: (ctx) => <ColumnHeaderFilter title="ID" column={ctx.column} />,
                 size: 25,
-                cell: (ctx) => `# ${ctx.row.original.id}`,
+                cell: (ctx) => <Link  href={`/dashboard/alih-status/sk-hapus/${ctx.row.original.id}`}>
+                    # {ctx.row.original.id}
+                </Link>,
                 filterFn: "includesString",
             }),
             columnHelper.accessor("suratNomor", {

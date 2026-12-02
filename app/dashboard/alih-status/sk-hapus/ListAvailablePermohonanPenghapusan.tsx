@@ -2,37 +2,84 @@
 
 import type { Selection } from "@heroui/react";
 
-import { Checkbox, Table } from "@heroui/react";
+import { Checkbox, Table, Link } from "@heroui/react";
+// import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useStore } from "@nanostores/react";
 import { memo, useEffect, useMemo, useState } from "react";
 import { $year } from "@/state/year.store";
 import { actionGetListAlihStatusPermohonanPenghapusanForAvailableSKHapus } from "@/action/alih-status/permohonan-penghapusan/action.read";
-import { AlihStatusPermohonanPenghapusanContract } from "@/action/alih-status/permohonan-penghapusan/contract";
+import { actionGetListAlihStatusBASTForAvailableSKHapus } from "@/action/alih-status/bast/action.read";
 
+export type SKHapusSource = "permohonan" | "bast";
 
-export default memo(function ListAvailablePermohonanPenghapusan({ onChange }: { onChange: (PermohonanPenghapusan: AlihStatusPermohonanPenghapusanContract.SelectDTO[]) => void }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "permohonan-penghapusan"];
+// Bentuk baris yang sudah dinormalisasi, supaya satu tabel bisa dipakai kedua sumber
+type AvailableRow = {
+    id: number;
+    perangkatDaerahAsal: string | null;
+    // hanya terisi untuk BAST
+    perangkatDaerahTujuan?: string | null;
+    suratNomor: string | null;
+    suratTanggal: string | null;
+};
+
+const SOURCE_TITLE: Record<SKHapusSource, string> = {
+    permohonan: "Permohonan Penghapusan",
+    bast: "BAST",
+};
+
+const SOURCE_DETAIL_PATH: Record<SKHapusSource, string> = {
+    permohonan: "/dashboard/alih-status/permohonan-penghapusan",
+    bast: "/dashboard/alih-status/bast",
+};
+
+async function fetchRows(source: SKHapusSource, tahun: number): Promise<AvailableRow[]> {
+    if (source === "bast") {
+        const res = await actionGetListAlihStatusBASTForAvailableSKHapus(tahun);
+        if (!res.success) throw res.error;
+        // TODO: sesuaikan mapping field dengan AlihStatusBASTContract.SelectDTO
+        return res.data.map((d) => ({
+            id: d.id,
+            perangkatDaerahAsal: d.perangkatDaerahAsal ?? null,
+            perangkatDaerahTujuan: d.perangkatDaerahTujuan ?? null,
+            suratNomor: d.suratNomor ?? null,
+            suratTanggal: d.suratTanggal ?? null,
+        }));
+    }
+
+    const res =
+        await actionGetListAlihStatusPermohonanPenghapusanForAvailableSKHapus(tahun);
+    if (!res.success) throw res.error;
+    return res.data.map((d) => ({
+        id: d.id,
+        perangkatDaerahAsal: d.perangkatDaerahAsal ?? null,
+        suratNomor: d.suratNomor ?? null,
+        suratTanggal: d.suratTanggal ?? null,
+    }));
+}
+
+const SourceTable = memo(function SourceTable({
+    source,
+    onChange,
+}: {
+    source: SKHapusSource;
+    onChange: (ids: number[]) => void;
+}) {
     const tahun = useStore($year);
+    const title = SOURCE_TITLE[source];
 
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
-    const query = useQuery({
-        queryKey: QUERY_KEY,
+    const query = useQuery<AvailableRow[]>({
+        queryKey: ["alih-status", "sk-hapus", "available", source, tahun],
         queryFn: async () => {
             if (!tahun) throw new Error("Tahun belum dipilih");
-            const res = await actionGetListAlihStatusPermohonanPenghapusanForAvailableSKHapus(
-                Number(tahun),
-            );
-            if (!res.success) {
-                throw res.error;
-            }
-            return res.data;
+            return fetchRows(source, Number(tahun));
         },
         refetchOnMount: "always",
     });
 
-    const data = query.data ?? [];
+    const data = useMemo(() => query.data ?? [], [query.data]);
 
     // normalisasi selectedKeys -> array id (number)
     const selectedIds = useMemo(() => {
@@ -40,12 +87,9 @@ export default memo(function ListAvailablePermohonanPenghapusan({ onChange }: { 
         return Array.from(selectedKeys, (key) => Number(key));
     }, [selectedKeys, data]);
 
-    // kirim hasil checked ke parent setiap kali seleksi berubah
+    // kirim id terpilih ke parent setiap seleksi berubah (termasuk saat kosong)
     useEffect(() => {
-        if (selectedIds.length === 0) {
-            return;
-        }
-        onChange(query.data?.filter((row) => selectedIds.includes(row.id)) ?? []);
+        onChange(selectedIds);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedIds]);
 
@@ -55,63 +99,102 @@ export default memo(function ListAvailablePermohonanPenghapusan({ onChange }: { 
     }, [tahun]);
 
     return (
-        <Table aria-label="Tabel Permohonan Penghapusan tersedia">
-            <Table.ScrollContainer>
-                <Table.Content
-                    aria-label="Tabel Permohonan Penghapusan tersedia"
-                    selectedKeys={selectedKeys}
-                    selectionMode="multiple"
-                    onSelectionChange={setSelectedKeys}
-                >
-                    <Table.Header>
-                        <Table.Column className="pe-0">
-                            <Checkbox aria-label="Pilih semua" slot="selection">
-                                <Checkbox.Content>
-                                    <Checkbox.Control>
-                                        <Checkbox.Indicator />
-                                    </Checkbox.Control>
-                                </Checkbox.Content>
-                            </Checkbox>
-                        </Table.Column>
-                        <Table.Column isRowHeader id="id">
-                            ID
-                        </Table.Column>
-                        <Table.Column id="perangkat-daerah-asal">
-                            Perangkat Daerah Asal
-                        </Table.Column>
-                        <Table.Column id="nomor-surat">
-                            Nomor Surat
-                        </Table.Column>
-                        <Table.Column id="tanggal-surat">
-                            Tanggal Surat
-                        </Table.Column>
-                    </Table.Header>
-                    <Table.Body>
-                        {data.map((item) => (
-                            <Table.Row key={item.id} id={item.id}>
-                                <Table.Cell className="pe-0">
-                                    <Checkbox
-                                        aria-label={`Pilih PermohonanPenghapusan #${item.id}`}
-                                        slot="selection"
-                                    >
+        <section className="flex flex-col gap-2">
+            <div className="flex items-baseline justify-between">
+                <h3 className="text-base font-semibold">{title}</h3>
+                <span className="text-sm text-default-500">
+                    {selectedIds.length} dipilih
+                </span>
+            </div>
+            <div className="max-h-[45vh] overflow-y-auto">
+                <Table aria-label={`Tabel ${title} tersedia`}>
+                    <Table.ScrollContainer>
+                        <Table.Content
+                            aria-label={`Tabel ${title} tersedia`}
+                            selectedKeys={selectedKeys}
+                            selectionMode="multiple"
+                            onSelectionChange={setSelectedKeys}
+                        >
+                            <Table.Header>
+                                <Table.Column className="pe-0">
+                                    <Checkbox aria-label={`Pilih semua ${title}`} slot="selection">
                                         <Checkbox.Content>
                                             <Checkbox.Control>
                                                 <Checkbox.Indicator />
                                             </Checkbox.Control>
                                         </Checkbox.Content>
                                     </Checkbox>
-                                </Table.Cell>
-                                <Table.Cell className="font-medium">
-                                    # {item.id}
-                                </Table.Cell>
-                                <Table.Cell>{item.perangkatDaerahAsal}</Table.Cell>
-                                <Table.Cell>{item.suratNomor}</Table.Cell>
-                                <Table.Cell>{item.suratTanggal}</Table.Cell>
-                            </Table.Row>
-                        ))}
-                    </Table.Body>
-                </Table.Content>
-            </Table.ScrollContainer>
-        </Table>
+                                </Table.Column>
+                                <Table.Column isRowHeader id="id">
+                                    ID
+                                </Table.Column>
+                                <Table.Column id="perangkat-daerah-asal">
+                                    Perangkat Daerah Asal
+                                </Table.Column>
+                                {source === "bast" && (
+                                    <Table.Column id="perangkat-daerah-tujuan">
+                                        Perangkat Daerah Tujuan
+                                    </Table.Column>
+                                )}
+                                <Table.Column id="nomor-surat">
+                                    Nomor Surat
+                                </Table.Column>
+                                <Table.Column id="tanggal-surat">
+                                    Tanggal Surat
+                                </Table.Column>
+                            </Table.Header>
+                            <Table.Body>
+                                {data.map((item) => (
+                                    <Table.Row key={item.id} id={item.id}>
+                                        <Table.Cell className="pe-0">
+                                            <Checkbox
+                                                aria-label={`Pilih ${title} #${item.id}`}
+                                                slot="selection"
+                                            >
+                                                <Checkbox.Content>
+                                                    <Checkbox.Control>
+                                                        <Checkbox.Indicator />
+                                                    </Checkbox.Control>
+                                                </Checkbox.Content>
+                                            </Checkbox>
+                                        </Table.Cell>
+                                        <Table.Cell className="font-medium">
+                                            <Link
+                                                href={`${SOURCE_DETAIL_PATH[source]}/${item.id}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                # {item.id}
+                                            </Link>
+                                        </Table.Cell>
+                                        <Table.Cell>{item.perangkatDaerahAsal}</Table.Cell>
+                                        {source === "bast" && (
+                                            <Table.Cell>{item.perangkatDaerahTujuan}</Table.Cell>
+                                        )}
+                                        <Table.Cell>{item.suratNomor}</Table.Cell>
+                                        <Table.Cell>{item.suratTanggal}</Table.Cell>
+                                    </Table.Row>
+                                ))}
+                            </Table.Body>
+                        </Table.Content>
+                    </Table.ScrollContainer>
+                </Table>
+            </div>
+        </section>
     );
-})
+});
+
+export default memo(function ListAvailablePermohonanPenghapusan({
+    onChangePermohonan,
+    onChangeBast,
+}: {
+    onChangePermohonan: (ids: number[]) => void;
+    onChangeBast: (ids: number[]) => void;
+}) {
+    return (
+        <div className="flex flex-col gap-6">
+            <SourceTable source="permohonan" onChange={onChangePermohonan} />
+            <SourceTable source="bast" onChange={onChangeBast} />
+        </div>
+    );
+});

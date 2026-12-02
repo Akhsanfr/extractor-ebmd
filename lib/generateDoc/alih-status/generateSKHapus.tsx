@@ -3,6 +3,7 @@ import { angkaKeKata, formatRupiah, sumDecimal } from "@/lib/number";
 import { AlihStatusSKHapusContract } from "@/action/alih-status/sk-hapus/contract";
 import { AlihStatusType } from "@/enum/alihStatus";
 import { PerangkatDaerah, PerangkatDaerahJabatan } from "@/enum/perangkatDaerah";
+import { joinDenganDan } from "@/lib/text";
 
 export const generateSKHapus = ({
     SKHapus,
@@ -74,26 +75,11 @@ export const generateSKHapus = ({
         i === items.length - 2 ? `${text}; dan` : `${text}.`,
     );
 
-    const perangkatDaerahAsalUnik = [...new Set(data.map((item) => item.perangkatDaerahAsal))].filter(item => item !== null);
-    const perangkatDaerahAsal =
-        perangkatDaerahAsalUnik.length > 1
-            ? `${angkaKeKata(perangkatDaerahAsalUnik.length)} Perangkat Daerah`
-            : perangkatDaerahAsalUnik[0] ?? "";
 
-    const perangkatDaerahUnik = new Set(data.map((item) => item.perangkatDaerahTujuan));
-    const perangkatDaerahTujuan =
-        perangkatDaerahUnik.size > 1
-            ? `${angkaKeKata(perangkatDaerahUnik.size)} Perangkat Daerah`
-            : [...perangkatDaerahUnik][0] ?? "";
-
-    const assetTypeUnik = [...new Set(data.map((item) => item.assetType))];
-    const objek =
-        assetTypeUnik.length <= 1
-            ? assetTypeUnik.join("")
-            : assetTypeUnik.length === 2
-                ? assetTypeUnik.join(" dan ")
-                : `${assetTypeUnik.slice(0, -1).join(", ")} dan ${assetTypeUnik.at(-1)}`;
-
+    const perangkatDaerahAsalUnik = [...new Set(data.map((item) => item.perangkatDaerahAsal))].filter(item => item !== null).sort();
+    const perangkatDaerahAsal = joinDenganDan(perangkatDaerahAsalUnik);
+    const perangkatDaerahTujuan = joinDenganDan([...new Set(data.map((item) => item.perangkatDaerahTujuan))].sort());
+    const objek = joinDenganDan([...new Set(data.map((item) => item.assetType))].filter(e => e !== null).sort());
     const tembusan = [
         ...new Set([
             "Inspektorat Daerah",

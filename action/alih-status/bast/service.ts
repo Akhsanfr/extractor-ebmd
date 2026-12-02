@@ -64,6 +64,12 @@ export const AlihStatusBASTService = {
         });
         return AlihStatusBASTRepository.findForAvailablePermohonanPenghapusan(db, tahun);
     },
+    async getForAvailableSKHapus(userId: string, tahun: number): Promise<AlihStatusBASTContract.SelectDTO[]> {
+        await verifyPermissions(userId, {
+            "alih-status": ["read"]
+        });
+        return AlihStatusBASTRepository.findForAvailableSKHapus(db, tahun);
+    },
 
     async insert(data: AlihStatusBASTContract.InsertDTO, userId: string): Promise<AlihStatusBASTContract.SelectDTO> {
         await verifyPermissions(userId, {

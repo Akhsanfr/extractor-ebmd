@@ -1,8 +1,9 @@
 import { eq, inArray } from "drizzle-orm";
 import { AlihStatusBASTContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
-import { alihStatusBASTTable } from "@/drizzle/schema";
+import { alihStatusBASTTable, alihStatusTypeEnum } from "@/drizzle/schema";
 import { OperationalError } from "@/action/actionResponse";
+import { AlihStatusType } from "@/enum/alihStatus";
 
 export const AlihStatusBASTRepository = {
     async findAll(db: DbOrTx, tahun: number): Promise<AlihStatusBASTContract.SelectDTO[]> {
@@ -41,6 +42,24 @@ export const AlihStatusBASTRepository = {
                     permohonanPenghapusanId: {
                         isNull: true,
                     },
+                },
+            }
+        });
+    },
+    async findForAvailableSKHapus(db: DbOrTx, tahun: number): Promise<AlihStatusBASTContract.SelectDTO[]> {
+        return await db.query.alihStatusBASTTable.findMany({
+            where: {
+                tahun,
+                data: {
+                    bastId: {
+                        isNotNull: true,
+                    },
+                    SKHapusId: {
+                        isNull: true,
+                    },
+                    permohonan: {
+                        alihStatusType: AlihStatusType.PENGALIHAN_STATUS_PENGGUNAAN_DARI_PENGELOLA,
+                    }
                 },
             }
         });

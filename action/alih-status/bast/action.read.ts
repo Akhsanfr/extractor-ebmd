@@ -49,6 +49,20 @@ export async function actionGetListAlihStatusBASTForAvailablePermohonanPenghapus
         return handleActionError(err, "actionGetListAlihStatusBASTForAvailablePermohonanPenghapusan");
     }
 }
+export async function actionGetListAlihStatusBASTForAvailableSKHapus(tahun: number): Promise<
+    ActionResponse<AlihStatusBASTContract.SelectDTO[]>
+> {
+    try {
+        const session = await auth.api.getSession({ headers: await headers() });
+        if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+        return {
+            success: true,
+            data: await AlihStatusBASTService.getForAvailableSKHapus(session.user.id, tahun),
+        };
+    } catch (err) {
+        return handleActionError(err, "actionGetListAlihStatusBASTForAvailableSKHapus");
+    }
+}
 export async function actionGetListPenggunaBarangForBAST(permohonanId: number, spkmbId: number): Promise<
     ActionResponse<AlihStatusBASTContract.PenggunaBarangDTO>
 > {

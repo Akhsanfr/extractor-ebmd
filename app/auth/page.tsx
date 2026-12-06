@@ -7,6 +7,19 @@ import { authClient } from "@/lib/auth/auth-client";
 
 const isDev = process.env.NODE_ENV === "development";
 
+const DEFAULT_REDIRECT = "/dashboard"; // sesuaikan halaman utama setelah login
+
+// Hanya izinkan path internal, cegah open redirect
+function getSafeLastUrl(): string {
+  const raw = new URLSearchParams(window.location.search).get("last-url");
+  if (!raw) return DEFAULT_REDIRECT;
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) {
+    return DEFAULT_REDIRECT;
+  }
+  return raw;
+}
+
+
 function GoogleIcon() {
   return (
     <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden>
@@ -47,7 +60,7 @@ export default function Auth() {
     setError(null);
     setLoading("google");
     try {
-      await authClient.signIn.social({ provider: "google" });
+      await authClient.signIn.social({ provider: "google", callbackURL: getSafeLastUrl(), });
     } catch {
       setError("Gagal masuk dengan Google. Silakan coba lagi.");
       setLoading(null);

@@ -12,20 +12,24 @@ export const AlihStatusSPKMBContract = {
 
     create: createInsertSchema(alihStatusSpkmbTable)
         .extend({ dataIds: z.number().int().positive().array() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     insert: createInsertSchema(alihStatusSpkmbTable)
-        .extend({ dataIds: z.number().int().positive().array() }),
+        .extend({ dataIds: z.number().int().positive().array() })
+        .omit({ deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     edit: createInsertSchema(alihStatusSpkmbTable)
         .extend({ id: z.number().int().positive() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     update: createInsertSchema(alihStatusSpkmbTable)
         .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     delete: z.object({ id: z.number().int().positive() }),
     remove: z.object({
         id: z.number().int().positive(),
+        deletedDataIds: z.number().int().positive().array(),
+        deletedAt: z.date(),
+        deletedBy: z.string(),
     }),
 };
 

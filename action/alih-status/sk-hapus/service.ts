@@ -72,23 +72,28 @@ export const AlihStatusSKHapusService = {
 
 
     async insert(data: AlihStatusSKHapusContract.CreateDTO, userId: string): Promise<AlihStatusSKHapusContract.SelectDTO> {
-        await verifyPermissions(userId, {
-            "alih-status": ["create"]
-        });
-        return await db.transaction(async tx => {
-            const res = await AlihStatusSKHapusRepository.insert(db, { ...data, createdAt: new Date(), createdBy: userId });
-            await AlihStatusDataRepository.link(tx, data.dataIds, { SKHapusId: res.id })
+        await verifyPermissions(userId, { "alih-status": ["create"] });
+        const { dataIds, ...values } = data;
+
+        return await db.transaction(async (tx) => {
+            // perbaikan: sebelumnya memakai `db`, sehingga insert berada di luar transaksi
+            const res = await AlihStatusSKHapusRepository.insert(tx, {
+                ...values,
+                createdAt: new Date(),
+                createdBy: userId,
+            });
+            await AlihStatusDataRepository.link(tx, dataIds, { SKHapusId: res.id });
             await AlihStatusTrackingRepository.create(tx, {
-                date: new Date().toISOString().slice(0, 10),
+                date: today(),
                 note: "Draft dibuat",
                 position: "Staf PBMD",
                 sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_SK_HAPUS,
                 sourceId: res.id,
                 createdAt: new Date(),
                 createdBy: userId,
-            })
+            });
             return res;
-        })
+        });
     },
 
     async update(data: AlihStatusSKHapusContract.EditDTO, userId: string): Promise<AlihStatusSKHapusContract.SelectDTO> {
@@ -98,11 +103,44 @@ export const AlihStatusSKHapusService = {
         return await AlihStatusSKHapusRepository.update(db, { ...data, updatedAt: new Date(), updatedBy: userId });
     },
 
-    async remove(data: AlihStatusSKHapusContract.DeleteDTO, userId: string): Promise<void> {
-        await verifyPermissions(userId, {
-            "alih-status": ["delete"]
+    async remove(
+        data: AlihStatusSKHapusContract.DeleteDTO,
+        userId: string,
+        userName: string,
+    ): Promise<void> {
+        await verifyPermissions(userId, { "alih-status": ["delete"] });
+
+        await db.transaction(async (tx) => {
+            // throw jika tidak ada / sudah terhapus
+            await AlihStatusSKHapusRepository.findById(tx, data.id);
+
+            // 1. snapshot ID data yang tertaut
+            const linked = await AlihStatusDataRepository.find(tx, { SKHapusId: [data.id] });
+            const deletedDataIds = linked.map((d) => d.id);
+
+            // 2. set deletedAt + deletedDataIds (+ deletedBy)
+            await AlihStatusSKHapusRepository.softDelete(tx, {
+                id: data.id,
+                deletedDataIds,
+                deletedAt: new Date(),
+                deletedBy: userId,
+            });
+
+            // 3. lepaskan data dari SK (SKHapusId -> null)
+            await AlihStatusDataRepository.unlinkBySKHapus(tx, data.id);
+
+            // 4. tracking
+            await AlihStatusTrackingRepository.create(tx, {
+                date: today(),
+                note: `Berkas dihapus oleh ${userName}`,
+                position: "Staf PBMD",
+                sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_SK_HAPUS,
+                sourceId: data.id,
+                createdAt: new Date(),
+                createdBy: userId,
+            });
         });
-        await AlihStatusSKHapusRepository.remove(db, data)
+        // file di storage sengaja TIDAK dihapus, supaya SK masih bisa dipulihkan
     },
     async generatePresignedUrlBerkas(
         userId: string,

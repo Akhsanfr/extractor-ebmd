@@ -2,12 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-    Button,
-    toast,
-    Modal,
-    useOverlayState,
-    ButtonGroup,
-    ButtonGroupSeparator,
+    Button, toast, Modal, AlertDialog, useOverlayState,
+    ButtonGroup, ButtonGroupSeparator,
 } from "@heroui/react";
 import { Eye, Plus, RefreshCw, Trash } from "lucide-react";
 import { AlihStatusSKHapusContract } from "@/action/alih-status/sk-hapus/contract";
@@ -26,7 +22,7 @@ import DetailSKHapus from "../_component/SKHapus";
 import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
 import { joinDenganDan } from "@/lib/text";
 
-const queryKey = ["alih-status", "sk-hapus"];
+
 const STEPS = ["sumber", "data", "ba"] as const;
 type FormStep = (typeof STEPS)[number];
 
@@ -42,6 +38,16 @@ export default function SKHapus() {
     const tahun = useStore($year);
     const router = useRouter();
     const queryClient = useQueryClient();
+    const queryKey = useMemo(() => ["alih-status", "sk-hapus", tahun] as const, [tahun]);
+    const state = useOverlayState();
+    const deleteState = useOverlayState();      // dialog konfirmasi hapus
+    const [deleteTarget, setDeleteTarget] = useState<AlihStatusSKHapusContract.SelectDTO | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const askDelete = (row: AlihStatusSKHapusContract.SelectDTO) => {
+        setDeleteTarget(row);
+        deleteState.open();
+    };
+
     // sumber SK Hapus: permohonan penghapusan dan/atau BAST
     const [selectedPermohonanIds, setSelectedPermohonanIds] = useState<number[]>([]);
     const [selectedBastIds, setSelectedBastIds] = useState<number[]>([]);
@@ -163,9 +169,29 @@ export default function SKHapus() {
     const handleCloseModal = () => {
         state.close();
         resetWizard();
+        form.reset();
     };
+    const handleConfirmDelete = async () => {
+        if (!deleteTarget) return;
+        setIsDeleting(true);
+        try {
+            const result = await actionDeleteAlihStatusSKHapus({ id: deleteTarget.id });
+            if (!result.success) throw result.error;
 
-    const state = useOverlayState();
+            toast.success("SK Hapus berhasil dihapus");
+            queryClient.setQueryData<AlihStatusSKHapusContract.SelectDTO[]>(
+                queryKey,
+                (old) => old?.filter((d) => d.id !== deleteTarget.id),
+            );
+            // data tadi sudah dilepas dari SK, jadi daftar "data tersedia" harus ikut segar
+            queryClient.invalidateQueries({ queryKey: ["alih-status"] });
+            deleteState.close();
+        } catch (error: any) {
+            toast.danger("Gagal menghapus SK Hapus alih status", { description: error.message });
+        } finally {
+            setIsDeleting(false);
+        }
+    };
 
     const onSubmit = async (values: AlihStatusSKHapusContract.CreateDTO) => {
         try {
@@ -233,11 +259,7 @@ export default function SKHapus() {
                         >
                             <Eye />
                         </Button>
-                        <Button
-                            size="sm"
-                            variant="danger"
-                            onPress={() => handleDelete(row.id)}
-                        >
+                        <Button size="sm" variant="danger" onPress={() => askDelete(row)}>
                             <Trash />
                         </Button>
                     </ButtonGroup>
@@ -317,10 +339,7 @@ export default function SKHapus() {
                                         Sebelumnya
                                     </Button>
                                     {isLastStep ? (
-                                        <Button
-                                            type="button"
-                                            onClick={form.handleSubmit(onSubmit, onError)}
-                                        >
+                                        <Button type="button" onPress={() => form.handleSubmit(onSubmit, onError)()}>
                                             Simpan
                                         </Button>
                                     ) : (
@@ -334,6 +353,47 @@ export default function SKHapus() {
                     </Modal.Container>
                 </Modal.Backdrop>
             </Modal >
+            <AlertDialog.Backdrop
+                isOpen={deleteState.isOpen}
+                onOpenChange={deleteState.setOpen}
+                isDismissable={!isDeleting}
+            >
+                <AlertDialog.Container>
+                    <AlertDialog.Dialog className="sm:max-w-[440px]">
+                        <AlertDialog.CloseTrigger />
+                        <AlertDialog.Header>
+                            <AlertDialog.Icon status="danger" />
+                            <AlertDialog.Heading>Hapus SK Hapus ini?</AlertDialog.Heading>
+                        </AlertDialog.Header>
+                        <AlertDialog.Body>
+                            <div className="flex flex-col gap-3 text-sm">
+                                <div className="rounded-lg bg-default p-3">
+                                    <p className="font-medium">{deleteTarget?.suratNomor || "Tanpa nomor surat"}</p>
+                                    <p className="text-muted">{deleteTarget?.suratHal || "-"}</p>
+                                </div>
+                                <p>
+                                    Data yang tertaut akan dilepas dari SK ini dan bisa dipilih kembali
+                                    pada SK Hapus lain. Penghapusan dicatat pada riwayat.
+                                </p>
+                                {deleteTarget?.isDone && (
+                                    <p className="font-medium text-danger">
+                                        SK ini sudah selesai dan berkasnya sudah diunggah. Pastikan memang
+                                        ingin menghapusnya.
+                                    </p>
+                                )}
+                            </div>
+                        </AlertDialog.Body>
+                        <AlertDialog.Footer>
+                            <Button slot="close" variant="tertiary" isDisabled={isDeleting}>
+                                Batal
+                            </Button>
+                            <Button variant="danger" isPending={isDeleting} onPress={handleConfirmDelete}>
+                                Hapus
+                            </Button>
+                        </AlertDialog.Footer>
+                    </AlertDialog.Dialog>
+                </AlertDialog.Container>
+            </AlertDialog.Backdrop>
         </>
     );
 }

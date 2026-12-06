@@ -1,0 +1,2947 @@
+{
+  "exportedAt": "2026-12-04T05:35:25.688Z",
+  "totalSkpd": 58,
+  "berhasil": 58,
+  "gagal": [],
+  "totalBaris": 294,
+  "skpd": [
+    {
+      "kode": "1.01.0.00.0.00.01.00",
+      "nama": "DINAS PENDIDIKAN",
+      "jumlahBaris": 9
+    },
+    {
+      "kode": "1.02.0.00.0.00.02.00",
+      "nama": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "1.02.0.00.0.00.03.00",
+      "nama": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "1.02.0.00.0.00.04.00",
+      "nama": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "1.03.0.00.0.00.05.00",
+      "nama": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "1.03.0.00.0.00.06.00",
+      "nama": "DINAS SUMBER DAYA AIR, BINA MARGA DAN BINA KONSTRUKSI",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "1.04.0.00.0.00.07.00",
+      "nama": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "1.05.0.00.0.00.08.00",
+      "nama": "SATUAN POLISI PAMONG PRAJA",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "1.05.0.00.0.00.09.00",
+      "nama": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "1.06.0.00.0.00.10.00",
+      "nama": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN DAN PERLINDUNGAN ANAK",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "2.07.0.00.0.00.11.00",
+      "nama": "DINAS KETENAGAKERJAAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "2.08.2.14.0.00.12.00",
+      "nama": "DINAS PEMBERDAYAAN PEREMPUAN, PERLINDUNGAN ANAK, PENGENDALIAN PENDUDUK DAN KELUARGA BERENCANA",
+      "jumlahBaris": 1
+    },
+    {
+      "kode": "2.09.3.27.0.00.13.00",
+      "nama": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "2.11.0.00.0.00.14.00",
+      "nama": "DINAS LINGKUNGAN HIDUP",
+      "jumlahBaris": 8
+    },
+    {
+      "kode": "2.12.0.00.0.00.15.00",
+      "nama": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "2.13.0.00.0.00.16.00",
+      "nama": "DINAS PEMERDAYAAN MASYARAKAT DAN DESA",
+      "jumlahBaris": 3
+    },
+    {
+      "kode": "2.15.0.00.0.00.17.00",
+      "nama": "DINAS PERHUBUNGAN",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "2.16.0.00.0.00.18.00",
+      "nama": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "2.17.0.00.0.00.19.00",
+      "nama": "DINAS KOPERASI USAHA KECIL DAN MENENGAH",
+      "jumlahBaris": 0
+    },
+    {
+      "kode": "2.18.0.00.0.00.20.00",
+      "nama": "DINAS PENANAMAN MODAL DAN PELAYANAN TERPADU SATU PINTU",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "2.19.0.00.0.00.21.00",
+      "nama": "DINAS PEMUDA DAN OLAHRAGA",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "2.23.2.24.0.00.22.00",
+      "nama": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "3.25.0.00.0.00.23.00",
+      "nama": "DINAS PERIKANAN",
+      "jumlahBaris": 0
+    },
+    {
+      "kode": "3.26.0.00.0.00.24.00",
+      "nama": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "3.27.0.00.0.00.25.00",
+      "nama": "DINAS PETERNAKAN DAN KESEHATAN HEWAN",
+      "jumlahBaris": 0
+    },
+    {
+      "kode": "3.31.3.30.0.00.26.00",
+      "nama": "DINAS KOPERASI, USAHA KECIL, MENENGAH, PERINDUSTRIAN DAN PERDAGANGAN",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "4.01.0.00.0.00.27.00",
+      "nama": "SEKRETARIAT DAERAH",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "4.02.0.00.0.00.99.00",
+      "nama": "SEKRETARIAT DPRD",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "5.01.5.05.0.00.28.00",
+      "nama": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "5.02.0.00.0.00.29.00",
+      "nama": "BADAN KEUANGAN DAN ASET DAERAH",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "5.02.0.00.0.00.56.00",
+      "nama": "BADAN PENDAPATAN DAERAH",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "5.03.5.04.0.00.30.00",
+      "nama": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "jumlahBaris": 7
+    },
+    {
+      "kode": "6.01.0.00.0.00.31.00",
+      "nama": "INSPEKTORAT DAERAH",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.32.00",
+      "nama": "KECAMATAN BANGIL",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "7.01.0.00.0.00.33.00",
+      "nama": "KECAMATAN BEJI",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.34.00",
+      "nama": "KECAMATAN GEMPOL",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.35.00",
+      "nama": "KECAMATAN GONDANGWETAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.36.00",
+      "nama": "KECAMATAN GRATI",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "7.01.0.00.0.00.37.00",
+      "nama": "KECAMATAN KEJAYAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.38.00",
+      "nama": "KECAMATAN KRATON",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.39.00",
+      "nama": "KECAMATAN LEKOK",
+      "jumlahBaris": 3
+    },
+    {
+      "kode": "7.01.0.00.0.00.40.00",
+      "nama": "KECAMATAN LUMBANG",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.41.00",
+      "nama": "KECAMATAN NGULING",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.42.00",
+      "nama": "KECAMATAN PANDAAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.43.00",
+      "nama": "KECAMATAN PASREPAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.44.00",
+      "nama": "KECAMATAN POHJENTREK",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.45.00",
+      "nama": "KECAMATAN PRIGEN",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.46.00",
+      "nama": "KECAMATAN PURWODADI",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.47.00",
+      "nama": "KECAMATAN PURWOSARI",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.48.00",
+      "nama": "KECAMATAN PUSPO",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.49.00",
+      "nama": "KECAMATAN REJOSO",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.50.00",
+      "nama": "KECAMATAN REMBANG",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.51.00",
+      "nama": "KECAMATAN SUKOREJO",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.52.00",
+      "nama": "KECAMATAN TOSARI",
+      "jumlahBaris": 4
+    },
+    {
+      "kode": "7.01.0.00.0.00.53.00",
+      "nama": "KECAMATAN TUTUR",
+      "jumlahBaris": 3
+    },
+    {
+      "kode": "7.01.0.00.0.00.54.00",
+      "nama": "KECAMATAN WINONGAN",
+      "jumlahBaris": 5
+    },
+    {
+      "kode": "7.01.0.00.0.00.55.00",
+      "nama": "KECAMATAN WONOREJO",
+      "jumlahBaris": 6
+    },
+    {
+      "kode": "8.01.0.00.0.00.97.00",
+      "nama": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "jumlahBaris": 5
+    }
+  ],
+  "data": [
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "1",
+      "kb3": "7",
+      "namaBarang": "PERSEDIAAN",
+      "jumlah": 8516393,
+      "nilai": 16384847243
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 6611,
+      "nilai": 182010671810.75
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 551138,
+      "nilai": 434503644272.2
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 3967,
+      "nilai": 875678518271.4299
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 265,
+      "nilai": 4683244913
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 2279233,
+      "nilai": 80956464696.18124
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 1,
+      "nilai": 18698000
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 2,
+      "nilai": 293850000
+    },
+    {
+      "perangkatDaerah": "DINAS PENDIDIKAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 38248,
+      "nilai": 7345110073
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 36,
+      "nilai": 10752388657
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 46689,
+      "nilai": 290612985483.88
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 564,
+      "nilai": 239230525720.58
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 102,
+      "nilai": 26699633152
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 1,
+      "nilai": 91800000
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 1,
+      "nilai": 33000000
+    },
+    {
+      "perangkatDaerah": "DINAS KESEHATAN DAERAH, PENGENDALIAN PENDUDUK, DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 16276,
+      "nilai": 39639529154.57001
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 7,
+      "nilai": 7603620000
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 22754,
+      "nilai": 498786099230.14
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 78,
+      "nilai": 293889850029.5
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 55,
+      "nilai": 17258989197
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 42,
+      "nilai": 19132640
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 5,
+      "nilai": 1224009000
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH BANGIL",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 769,
+      "nilai": 15010821896
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 7208899999
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 5974,
+      "nilai": 149596910035.05
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 22,
+      "nilai": 109349461288.87
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 9,
+      "nilai": 2776399196
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 3600000
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 2,
+      "nilai": 2947500000
+    },
+    {
+      "perangkatDaerah": "RUMAH SAKIT UMUM DAERAH GRATI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 213,
+      "nilai": 3070267922
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "1",
+      "kb3": "7",
+      "namaBarang": "PERSEDIAAN",
+      "jumlah": 569,
+      "nilai": 13500000
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 6,
+      "nilai": 770252000
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 762,
+      "nilai": 6427411076
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 17,
+      "nilai": 25844132661
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 3,
+      "nilai": 2285835679
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 6,
+      "nilai": 419338000
+    },
+    {
+      "perangkatDaerah": "DINAS CIPTA KARYA DAN TATA RUANG",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 12,
+      "nilai": 29642000
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2204,
+      "nilai": 517373856009.46
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1713,
+      "nilai": 39779343452.58
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 103,
+      "nilai": 6603063872
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 3289,
+      "nilai": 2474168925747.2188
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 21,
+      "nilai": 1179185200
+    },
+    {
+      "perangkatDaerah": "DINAS SUMBER DAYA AIR, BINA MARGA, DAN BINA KONSTRUKSI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 439,
+      "nilai": 3739442215.2
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 64,
+      "nilai": 222362791990
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 924,
+      "nilai": 8834477551
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 23,
+      "nilai": 24111825517
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 599,
+      "nilai": 187661942234.24
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 1,
+      "nilai": 519365000
+    },
+    {
+      "perangkatDaerah": "DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 98,
+      "nilai": 321490001
+    },
+    {
+      "perangkatDaerah": "SATUAN POLISI PAMONG PRAJA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1593,
+      "nilai": 30564567108
+    },
+    {
+      "perangkatDaerah": "SATUAN POLISI PAMONG PRAJA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 7,
+      "nilai": 4419606249
+    },
+    {
+      "perangkatDaerah": "SATUAN POLISI PAMONG PRAJA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 1,
+      "nilai": 750000
+    },
+    {
+      "perangkatDaerah": "SATUAN POLISI PAMONG PRAJA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 1400000
+    },
+    {
+      "perangkatDaerah": "SATUAN POLISI PAMONG PRAJA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 250,
+      "nilai": 200711000
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "1",
+      "kb3": "7",
+      "namaBarang": "PERSEDIAAN",
+      "jumlah": 89,
+      "nilai": 41830000
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 831,
+      "nilai": 14013273515
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 9,
+      "nilai": 20903624985
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 10,
+      "nilai": 2337775248
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 5000000
+    },
+    {
+      "perangkatDaerah": "BADAN PENANGGULANGAN BENCANA DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 37,
+      "nilai": 205283633
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 14308227089
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1286,
+      "nilai": 5950873465
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 9,
+      "nilai": 3629053803
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 4,
+      "nilai": 120301050
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 1500000
+    },
+    {
+      "perangkatDaerah": "DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN, DAN PERLINDUNGAN ANAK",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 87,
+      "nilai": 82239072
+    },
+    {
+      "perangkatDaerah": "DINAS KETENAGAKERJAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 9,
+      "nilai": 7955520000
+    },
+    {
+      "perangkatDaerah": "DINAS KETENAGAKERJAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 4687,
+      "nilai": 22019972305
+    },
+    {
+      "perangkatDaerah": "DINAS KETENAGAKERJAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 8,
+      "nilai": 44367595291
+    },
+    {
+      "perangkatDaerah": "DINAS KETENAGAKERJAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 5,
+      "nilai": 359039800
+    },
+    {
+      "perangkatDaerah": "DINAS KETENAGAKERJAAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 254,
+      "nilai": 746040378
+    },
+    {
+      "perangkatDaerah": "DINAS PEMBERDAYAAN PEREMPUAN, PERLINDUNGAN ANAK, PENGENDALIAN PENDUDUK DAN KELUARGA BERENCANA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 7,
+      "nilai": 72089000
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 33,
+      "nilai": 9781982124.85
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 7782,
+      "nilai": 34017406077
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 187,
+      "nilai": 53081192558.98999
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 66,
+      "nilai": 7693955813
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 956,
+      "nilai": 440153234
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 1,
+      "nilai": 34367000
+    },
+    {
+      "perangkatDaerah": "DINAS KETAHANAN PANGAN, PERTANIAN DAN PERIKANAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 276,
+      "nilai": 950869228
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 49,
+      "nilai": 43080462500
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 2282,
+      "nilai": 57803704155
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 229,
+      "nilai": 62498187951
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 58,
+      "nilai": 2976753991.03
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 9,
+      "nilai": 34715000
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 2,
+      "nilai": 829500500
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 2,
+      "nilai": 149944905
+    },
+    {
+      "perangkatDaerah": "DINAS LINGKUNGAN HIDUP",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 64,
+      "nilai": 1015441844
+    },
+    {
+      "perangkatDaerah": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1797,
+      "nilai": 15351121311
+    },
+    {
+      "perangkatDaerah": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 9,
+      "nilai": 1641660200
+    },
+    {
+      "perangkatDaerah": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 7,
+      "nilai": 51350000
+    },
+    {
+      "perangkatDaerah": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 14,
+      "nilai": 224000
+    },
+    {
+      "perangkatDaerah": "DINAS KEPENDUDUKAN DAN CATATAN SIPIL",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 588,
+      "nilai": 1376063700
+    },
+    {
+      "perangkatDaerah": "DINAS PEMERDAYAAN MASYARAKAT DAN DESA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 777,
+      "nilai": 3985282604
+    },
+    {
+      "perangkatDaerah": "DINAS PEMERDAYAAN MASYARAKAT DAN DESA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 1,
+      "nilai": 38420000
+    },
+    {
+      "perangkatDaerah": "DINAS PEMERDAYAAN MASYARAKAT DAN DESA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 67,
+      "nilai": 268670927
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 5,
+      "nilai": 2372148486
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 47156,
+      "nilai": 164812874230.75003
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 126,
+      "nilai": 20037168962
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 871,
+      "nilai": 122899665751.77988
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 190213000
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 15,
+      "nilai": 544015000
+    },
+    {
+      "perangkatDaerah": "DINAS PERHUBUNGAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 269,
+      "nilai": 1240918350
+    },
+    {
+      "perangkatDaerah": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 2991,
+      "nilai": 42033100464
+    },
+    {
+      "perangkatDaerah": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 6,
+      "nilai": 766269000
+    },
+    {
+      "perangkatDaerah": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 68,
+      "nilai": 401494250
+    },
+    {
+      "perangkatDaerah": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 2,
+      "nilai": 109769638
+    },
+    {
+      "perangkatDaerah": "DINAS KOMUNIKASI DAN INFORMATIKA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 49,
+      "nilai": 2054458750
+    },
+    {
+      "perangkatDaerah": "DINAS PENANAMAN MODAL DAN PELAYANAN TERPADU SATU PINTU",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1544,
+      "nilai": 10759748744
+    },
+    {
+      "perangkatDaerah": "DINAS PENANAMAN MODAL DAN PELAYANAN TERPADU SATU PINTU",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 5,
+      "nilai": 16103558234
+    },
+    {
+      "perangkatDaerah": "DINAS PENANAMAN MODAL DAN PELAYANAN TERPADU SATU PINTU",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 1,
+      "nilai": 81440700
+    },
+    {
+      "perangkatDaerah": "DINAS PENANAMAN MODAL DAN PELAYANAN TERPADU SATU PINTU",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 323,
+      "nilai": 998242100
+    },
+    {
+      "perangkatDaerah": "DINAS PEMUDA DAN OLAHRAGA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 3,
+      "nilai": 7172170460
+    },
+    {
+      "perangkatDaerah": "DINAS PEMUDA DAN OLAHRAGA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1133,
+      "nilai": 6784687414
+    },
+    {
+      "perangkatDaerah": "DINAS PEMUDA DAN OLAHRAGA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 23,
+      "nilai": 28014074494.71
+    },
+    {
+      "perangkatDaerah": "DINAS PEMUDA DAN OLAHRAGA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 6,
+      "nilai": 387139614
+    },
+    {
+      "perangkatDaerah": "DINAS PEMUDA DAN OLAHRAGA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 39,
+      "nilai": 192797300
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 45200000
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1240,
+      "nilai": 6897321820
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 18,
+      "nilai": 10847262132
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 2,
+      "nilai": 19913000
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 62994,
+      "nilai": 3757213420
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 2,
+      "nilai": 149651180
+    },
+    {
+      "perangkatDaerah": "DINAS PERPUSTAKAAN DAN ARSIP",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 353,
+      "nilai": 907743000
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 6,
+      "nilai": 3768594500
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1238,
+      "nilai": 7990268134.77
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 157,
+      "nilai": 62454997660.23
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 18,
+      "nilai": 4071644889
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 183,
+      "nilai": 586386260
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 6,
+      "nilai": 84659486
+    },
+    {
+      "perangkatDaerah": "DINAS KEBUDAYAAN DAN PARIWISATA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 250,
+      "nilai": 962514272
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 35,
+      "nilai": 29601519802
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 5856,
+      "nilai": 36273178798
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 146,
+      "nilai": 222851259541
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 61,
+      "nilai": 64617238559
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 864,
+      "nilai": 963684000
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 2,
+      "nilai": 1219643844
+    },
+    {
+      "perangkatDaerah": "DINAS PERINDUSTRIAN DAN PERDAGANGAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 643,
+      "nilai": 1286961945
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 3,
+      "nilai": 8896500000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 8175,
+      "nilai": 58161727589
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 27,
+      "nilai": 82327254414
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 5,
+      "nilai": 4907063386
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 790,
+      "nilai": 748770550
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 5,
+      "nilai": 345258000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 657,
+      "nilai": 2262775643
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 1842397000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 2380,
+      "nilai": 25751740762
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 30,
+      "nilai": 19139029989
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 13,
+      "nilai": 481255000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 2893,
+      "nilai": 767249000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "6",
+      "namaBarang": "KONSTRUKSI DALAM PENGERJAAN",
+      "jumlah": 1,
+      "nilai": 99450000
+    },
+    {
+      "perangkatDaerah": "SEKRETARIAT DPRD",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 121,
+      "nilai": 460264250
+    },
+    {
+      "perangkatDaerah": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1283,
+      "nilai": 8966149995
+    },
+    {
+      "perangkatDaerah": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 1,
+      "nilai": 24959000
+    },
+    {
+      "perangkatDaerah": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 93,
+      "nilai": 9780000
+    },
+    {
+      "perangkatDaerah": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 7,
+      "nilai": 422694000
+    },
+    {
+      "perangkatDaerah": "BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 6,
+      "nilai": 190500000
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 18,
+      "nilai": 19096558750
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1449,
+      "nilai": 18812326805.63
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 23,
+      "nilai": 31319216351
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 6,
+      "nilai": 226552200
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 6,
+      "nilai": 108000
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 2,
+      "nilai": 340857700
+    },
+    {
+      "perangkatDaerah": "BADAN KEUANGAN DAN ASET DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 85,
+      "nilai": 968943250
+    },
+    {
+      "perangkatDaerah": "BADAN PENDAPATAN DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 3105600000
+    },
+    {
+      "perangkatDaerah": "BADAN PENDAPATAN DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1150,
+      "nilai": 10156278764.37
+    },
+    {
+      "perangkatDaerah": "BADAN PENDAPATAN DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 11,
+      "nilai": 3291862948
+    },
+    {
+      "perangkatDaerah": "BADAN PENDAPATAN DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 7,
+      "nilai": 163225200
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 2103525000
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 2223,
+      "nilai": 6449257053.73
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 15,
+      "nilai": 6920520031
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 4,
+      "nilai": 62439584.71
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 167,
+      "nilai": 208201600
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "3",
+      "namaBarang": "ASET TIDAK BERWUJUD",
+      "jumlah": 1,
+      "nilai": 702332500
+    },
+    {
+      "perangkatDaerah": "BADAN KEPEGAWAIAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 198,
+      "nilai": 62227002
+    },
+    {
+      "perangkatDaerah": "INSPEKTORAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1329,
+      "nilai": 9243088950
+    },
+    {
+      "perangkatDaerah": "INSPEKTORAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 1,
+      "nilai": 17003633969
+    },
+    {
+      "perangkatDaerah": "INSPEKTORAT DAERAH",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 73,
+      "nilai": 8500000
+    },
+    {
+      "perangkatDaerah": "INSPEKTORAT DAERAH",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 105,
+      "nilai": 163441775
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 70,
+      "nilai": 21264650837.02
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 2929,
+      "nilai": 8136980148
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 85,
+      "nilai": 15070500274.17
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 13,
+      "nilai": 653540000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 3,
+      "nilai": 53832250
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BANGIL",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 7,
+      "nilai": 77900000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BEJI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 4,
+      "nilai": 926880507
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BEJI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 679,
+      "nilai": 2500636358
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BEJI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 28,
+      "nilai": 4466098762
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BEJI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 6,
+      "nilai": 433906340
+    },
+    {
+      "perangkatDaerah": "KECAMATAN BEJI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 49,
+      "nilai": 167963692
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GEMPOL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 647,
+      "nilai": 2515081820.4
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GEMPOL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 12,
+      "nilai": 4548690594
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GEMPOL",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 1,
+      "nilai": 39393900
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GEMPOL",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 55,
+      "nilai": 90667692
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GONDANGWETAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 8,
+      "nilai": 3485965000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GONDANGWETAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 1001,
+      "nilai": 3108869684
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GONDANGWETAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 25,
+      "nilai": 4018388647
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GONDANGWETAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 6,
+      "nilai": 405695490
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GONDANGWETAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 8,
+      "nilai": 125400000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 8,
+      "nilai": 2963097700
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 770,
+      "nilai": 2849008611
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 19,
+      "nilai": 3070582076
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 2,
+      "nilai": 30000000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 1,
+      "nilai": 29700000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN GRATI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 8,
+      "nilai": 29923540.5
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KEJAYAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 4,
+      "nilai": 1469325000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KEJAYAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 651,
+      "nilai": 3104803877
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KEJAYAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 12,
+      "nilai": 2486564260
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KEJAYAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 3,
+      "nilai": 454017800
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KEJAYAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 1,
+      "nilai": 7900000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KRATON",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 681000000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KRATON",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 658,
+      "nilai": 2853549221
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KRATON",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 16,
+      "nilai": 6308489300
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KRATON",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 1,
+      "nilai": 2933592
+    },
+    {
+      "perangkatDaerah": "KECAMATAN KRATON",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 13,
+      "nilai": 6100000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LEKOK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 916347000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LEKOK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 406,
+      "nilai": 1732879769
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LEKOK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 2,
+      "nilai": 794946453
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LUMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 91450000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LUMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 495,
+      "nilai": 2192153677
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LUMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 4,
+      "nilai": 3221239313
+    },
+    {
+      "perangkatDaerah": "KECAMATAN LUMBANG",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 38,
+      "nilai": 131350000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN NGULING",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 115000000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN NGULING",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 415,
+      "nilai": 1846110446
+    },
+    {
+      "perangkatDaerah": "KECAMATAN NGULING",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 12,
+      "nilai": 3543785172
+    },
+    {
+      "perangkatDaerah": "KECAMATAN NGULING",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 109,
+      "nilai": 245610300
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PANDAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 15,
+      "nilai": 3075846815
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PANDAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 932,
+      "nilai": 3307408865
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PANDAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 52,
+      "nilai": 8678343184
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PANDAAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 145,
+      "nilai": 23941703393
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PANDAAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 164,
+      "nilai": 701977330
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PASREPAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 153000000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PASREPAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 527,
+      "nilai": 2330556332
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PASREPAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 9,
+      "nilai": 1517915218
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PASREPAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 2,
+      "nilai": 20738920
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PASREPAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 14,
+      "nilai": 32936538
+    },
+    {
+      "perangkatDaerah": "KECAMATAN POHJENTREK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 377250000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN POHJENTREK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 436,
+      "nilai": 1609672491
+    },
+    {
+      "perangkatDaerah": "KECAMATAN POHJENTREK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 11,
+      "nilai": 2881139668
+    },
+    {
+      "perangkatDaerah": "KECAMATAN POHJENTREK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 8,
+      "nilai": 9250000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN POHJENTREK",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 16,
+      "nilai": 82535000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PRIGEN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 12,
+      "nilai": 4345172996
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PRIGEN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 679,
+      "nilai": 2552222468
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PRIGEN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 24,
+      "nilai": 12304344765
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PRIGEN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 245,
+      "nilai": 565145170.77
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWODADI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 24598000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWODADI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 590,
+      "nilai": 1914602350
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWODADI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 14,
+      "nilai": 2530741377
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWODADI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 63,
+      "nilai": 73805700
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 11,
+      "nilai": 3295554400
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 603,
+      "nilai": 2353369512
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 19,
+      "nilai": 5611361043
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 53,
+      "nilai": 881159323
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PURWOSARI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 32,
+      "nilai": 64295000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PUSPO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 183250000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PUSPO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 650,
+      "nilai": 1595298760
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PUSPO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 12,
+      "nilai": 1996105848
+    },
+    {
+      "perangkatDaerah": "KECAMATAN PUSPO",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 37,
+      "nilai": 121138457
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REJOSO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 329625000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REJOSO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 655,
+      "nilai": 2169604678
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REJOSO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 15,
+      "nilai": 1899939564
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REJOSO",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 51,
+      "nilai": 155855692
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 93500000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 757,
+      "nilai": 2218629109
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 5,
+      "nilai": 1443583958
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REMBANG",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 7,
+      "nilai": 8439750
+    },
+    {
+      "perangkatDaerah": "KECAMATAN REMBANG",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 69,
+      "nilai": 353336486
+    },
+    {
+      "perangkatDaerah": "KECAMATAN SUKOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 783484000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN SUKOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 837,
+      "nilai": 2724883449
+    },
+    {
+      "perangkatDaerah": "KECAMATAN SUKOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 14,
+      "nilai": 7144199272
+    },
+    {
+      "perangkatDaerah": "KECAMATAN SUKOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 3,
+      "nilai": 57787000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN SUKOREJO",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 47,
+      "nilai": 16261538
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 150600000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 538,
+      "nilai": 1846134332
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TOSARI",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 14,
+      "nilai": 3747127613
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TOSARI",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 32,
+      "nilai": 46733538
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TUTUR",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 530,
+      "nilai": 1866256190
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TUTUR",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 7,
+      "nilai": 1003007100
+    },
+    {
+      "perangkatDaerah": "KECAMATAN TUTUR",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 101,
+      "nilai": 108977230
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WINONGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 1,
+      "nilai": 223875000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WINONGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 472,
+      "nilai": 2252150470
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WINONGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 10,
+      "nilai": 3173277618
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WINONGAN",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 2,
+      "nilai": 900000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WINONGAN",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 60,
+      "nilai": 194287360
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 5,
+      "nilai": 695205430
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 545,
+      "nilai": 2245651540
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 12,
+      "nilai": 1604706642
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "4",
+      "namaBarang": "JALAN, JARINGAN DAN IRIGASI",
+      "jumlah": 15,
+      "nilai": 49195000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 13,
+      "nilai": 44630000
+    },
+    {
+      "perangkatDaerah": "KECAMATAN WONOREJO",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 22,
+      "nilai": 73455000
+    },
+    {
+      "perangkatDaerah": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "1",
+      "namaBarang": "TANAH",
+      "jumlah": 2,
+      "nilai": 259100000
+    },
+    {
+      "perangkatDaerah": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "2",
+      "namaBarang": "PERALATAN DAN MESIN",
+      "jumlah": 560,
+      "nilai": 3830405166
+    },
+    {
+      "perangkatDaerah": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "3",
+      "namaBarang": "GEDUNG DAN BANGUNAN",
+      "jumlah": 4,
+      "nilai": 528362551
+    },
+    {
+      "perangkatDaerah": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "kb1": "1",
+      "kb2": "3",
+      "kb3": "5",
+      "namaBarang": "ASET TETAP LAIN",
+      "jumlah": 50,
+      "nilai": 252396500
+    },
+    {
+      "perangkatDaerah": "BADAN KESATUAN BANGSA DAN POLITIK",
+      "kb1": "1",
+      "kb2": "5",
+      "kb3": "4",
+      "namaBarang": "ASET LAIN-LAIN",
+      "jumlah": 71,
+      "nilai": 226130445
+    }
+  ]
+}

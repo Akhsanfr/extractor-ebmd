@@ -10,6 +10,8 @@ import {
     ChevronsUpDown,
     ClipboardCheck,
     Database,
+    FileCheck2,
+    FilePlus2,
     FileSignature,
     FileText,
     FileX,
@@ -19,6 +21,7 @@ import {
     PackageCheck,
     Settings2,
     ShieldCheck,
+    Signal,
     Trash2,
     UserRound,
     X,
@@ -91,6 +94,19 @@ const ALL_MENU_ITEMS: MenuItem[] = [
         children: [
             { label: "Role Pengguna", path: "/dashboard/pengaturan/user-role", icon: ShieldCheck, allowedRoles: [UserRole.ADMIN] },
             { label: "Profil Pengguna", path: "/dashboard/pengaturan/user-profile", icon: UserRound, allowedRoles: [UserRole.ADMIN] },
+        ],
+    },
+    {
+        label: "Penetapan Status Penggunaan",
+        icon: FileCheck2,
+        allowedRoles: [UserRole.ADMIN],
+        children: [
+            {
+                label: "Permohonan",
+                path: "/dashboard/penetapan-status-penggunaan/permohonan",
+                icon: FilePlus2,
+                allowedRoles: [UserRole.ADMIN]
+            },
         ],
     },
     {

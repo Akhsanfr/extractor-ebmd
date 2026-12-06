@@ -410,4 +410,52 @@ export const AlihStatusDataRepository = {
             .groupBy(alihStatusBAPenelitianTable.suratNomor)
             .orderBy(asc(alihStatusBAPenelitianTable.suratNomor));
     },
+    async unlinkBySPKMB(db: DbOrTx, permohonanId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ SKHapusId: null })
+            .where(eq(alihStatusDataTable.permohonanId, permohonanId));
+    },
+    async unlinkByPermohonan(db: DbOrTx, permohonanId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ SKHapusId: null })
+            .where(eq(alihStatusDataTable.permohonanId, permohonanId));
+    },
+    async unlinkByBAPenelitian(db: DbOrTx, BAPenelitianId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ BAPenelitianId: null })
+            .where(eq(alihStatusDataTable.BAPenelitianId, BAPenelitianId));
+    },
+    async unlinkByNodin(db: DbOrTx, NodinId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ nodinId: null })
+            .where(eq(alihStatusDataTable.nodinId, NodinId));
+    },
+    async unlinkByPersetujuanBupati(db: DbOrTx, PersetujuanBupatiId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ persetujuanBupatiId: null })
+            .where(eq(alihStatusDataTable.persetujuanBupatiId, PersetujuanBupatiId));
+    },
+    async unlinkByBAST(db: DbOrTx, bastId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ bastId: null })
+            .where(eq(alihStatusDataTable.bastId, bastId));
+    },
+    async unlinkByPermohonanPenghapusan(db: DbOrTx, PermohonanPenghapusanId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ permohonanPenghapusanId: null })
+            .where(eq(alihStatusDataTable.permohonanPenghapusanId, PermohonanPenghapusanId));
+    },
+    async unlinkBySKHapus(db: DbOrTx, SKHapusId: number): Promise<void> {
+        await db
+            .update(alihStatusDataTable)
+            .set({ SKHapusId: null })
+            .where(eq(alihStatusDataTable.SKHapusId, SKHapusId));
+    }
 };

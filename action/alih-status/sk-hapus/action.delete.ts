@@ -11,13 +11,12 @@ import { revalidatePath } from "next/cache";
 export async function actionDeleteAlihStatusSKHapus(
     input: AlihStatusSKHapusContract.DeleteDTO,
 ): Promise<ActionResponse<undefined>> {
-
     try {
         const session = await auth.api.getSession({ headers: await headers() });
         if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
-        const validated = AlihStatusSKHapusContract.delete.parse(input);
-        await AlihStatusSKHapusService.remove(validated, session.user.id);
 
+        const validated = AlihStatusSKHapusContract.delete.parse(input);
+        await AlihStatusSKHapusService.remove(validated, session.user.id, session.user.name);
 
         return {
             success: true,

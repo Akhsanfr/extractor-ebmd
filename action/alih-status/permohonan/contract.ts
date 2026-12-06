@@ -26,26 +26,27 @@ export const AlihStatusPermohonanContract = {
     create: createInsertSchema(alihStatusPermohonanTable).extend({
         alihStatusType: z.enum(AlihStatusType)
     })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     import: createInsertSchema(alihStatusPermohonanTable)
-        .omit({ createdAt: true, createdBy: true })
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true })
         .array(),
 
     insert: createInsertSchema(alihStatusPermohonanTable).extend({
         alihStatusType: z.enum(AlihStatusType)
-    }),
+    }).omit({ deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     edit: createInsertSchema(alihStatusPermohonanTable)
         .extend({ id: z.number().int().positive(), alihStatusType: z.enum(AlihStatusType) })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     update: createInsertSchema(alihStatusPermohonanTable)
         .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string(), alihStatusType: z.enum(AlihStatusType) })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     delete: z.object({ id: z.number().int().positive() }),
     remove: z.object({
         id: z.number().int().positive(),
-        deletedAt: z.date().default(new Date()),
+        deletedDataIds: z.number().int().positive().array(),
+        deletedAt: z.date(),
         deletedBy: z.string(),
     }),
     resultAddBerkas: z.object({

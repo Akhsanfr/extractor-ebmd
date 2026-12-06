@@ -6,17 +6,16 @@ import { AlihStatusPermohonanContract } from "./contract";
 import { ActionResponse, handleActionError, OperationalError } from "@/action/actionResponse";
 
 import { auth } from "@/lib/auth/auth";
-import { revalidatePath } from "next/cache";
 
 export async function actionDeleteAlihStatusPermohonan(
     input: AlihStatusPermohonanContract.DeleteDTO,
 ): Promise<ActionResponse<undefined>> {
-
     try {
         const session = await auth.api.getSession({ headers: await headers() });
         if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+
         const validated = AlihStatusPermohonanContract.delete.parse(input);
-        await AlihStatusPermohonanService.remove(validated, session.user.id);
+        await AlihStatusPermohonanService.remove(validated, session.user.id, session.user.name);
 
         return {
             success: true,

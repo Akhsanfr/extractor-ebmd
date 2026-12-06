@@ -1,21 +1,22 @@
-import { eq, isNotNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { AlihStatusBAPenelitianContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
 import { alihStatusBAPenelitianTable } from "@/drizzle/schema";
 import { OperationalError } from "@/action/actionResponse";
-import BaPenelitian from "@/app/dashboard/alih-status/ba-penelitian/page";
 
 export const AlihStatusBAPenelitianRepository = {
     async findAll(db: DbOrTx, tahun: number): Promise<AlihStatusBAPenelitianContract.SelectDTO[]> {
         return await db.query.alihStatusBAPenelitianTable.findMany({
             where: {
-                tahun
-            }, orderBy: (table, { desc }) => [desc(table.id)],
+                tahun,
+                deletedAt: { isNull: true },
+            },
+            orderBy: { id: "desc" },
         });
     },
     async findById(db: DbOrTx, id: number): Promise<AlihStatusBAPenelitianContract.SelectDTO> {
         const res = await db.query.alihStatusBAPenelitianTable.findFirst({
-            where: { id },
+            where: { id, deletedAt: { isNull: true } },
         });
         if (!res) {
             throw new OperationalError(`Data BA Penelitian dengan ID ${id} tidak ditemukan`);
@@ -27,15 +28,16 @@ export const AlihStatusBAPenelitianRepository = {
             where: {
                 id: {
                     in: ids
-                }
+                },
+                deletedAt: { isNull: true },
             }
         });
     },
     async findForAvailableNodin(db: DbOrTx, tahun: number): Promise<AlihStatusBAPenelitianContract.SelectDTO[]> {
-        console.log("TAHUN", tahun)
         return await db.query.alihStatusBAPenelitianTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 data: {
                     BAPenelitianId: {
                         isNotNull: true,
@@ -53,10 +55,20 @@ export const AlihStatusBAPenelitianRepository = {
     },
     async update(db: DbOrTx, data: AlihStatusBAPenelitianContract.UpdateDTO): Promise<AlihStatusBAPenelitianContract.SelectDTO> {
         const { id, ...updateData } = data;
-        const result = await db.update(alihStatusBAPenelitianTable).set(updateData).where(eq(alihStatusBAPenelitianTable.id, id)).returning();
+        const result = await db.update(alihStatusBAPenelitianTable).set(updateData).where(and(eq(alihStatusBAPenelitianTable.id, id), isNull(alihStatusBAPenelitianTable.deletedAt))).returning();
         return result[0];
     },
-    async remove(db: DbOrTx, data: AlihStatusBAPenelitianContract.RemoveDTO): Promise<void> {
-        await db.delete(alihStatusBAPenelitianTable).where(eq(alihStatusBAPenelitianTable.id, data.id));
+    async softDelete(db: DbOrTx, data: AlihStatusBAPenelitianContract.RemoveDTO): Promise<void> {
+        const { id, ...values } = data;
+        const res = await db
+            .update(alihStatusBAPenelitianTable)
+            .set(values)
+            .where(and(eq(alihStatusBAPenelitianTable.id, id), isNull(alihStatusBAPenelitianTable.deletedAt)))
+            .returning({ id: alihStatusBAPenelitianTable.id });
+
+        // guard: sudah terhapus / tidak ada (mis. dobel klik atau dihapus user lain)
+        if (res.length === 0) {
+            throw new OperationalError(`Data BA Penelitian dengan ID ${id} tidak ditemukan atau sudah dihapus`);
+        }
     },
 };

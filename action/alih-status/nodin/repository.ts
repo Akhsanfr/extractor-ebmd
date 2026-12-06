@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { AlihStatusNodinContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
 import { alihStatusNodinTable } from "@/drizzle/schema";
@@ -8,16 +8,18 @@ export const AlihStatusNodinRepository = {
     async findAll(db: DbOrTx, tahun: number): Promise<AlihStatusNodinContract.SelectDTO[]> {
         return await db.query.alihStatusNodinTable.findMany({
             where: {
-                tahun
-            }
+                tahun,
+                deletedAt: { isNull: true },
+            },
+            orderBy: { id: "desc" }
         });
     },
     async findById(db: DbOrTx, id: number): Promise<AlihStatusNodinContract.SelectDTO> {
         const res = await db.query.alihStatusNodinTable.findFirst({
-            where: { id },
+            where: { id, deletedAt: { isNull: true } },
         });
         if (!res) {
-            throw new OperationalError(`Data BA Penelitian dengan ID ${id} tidak ditemukan`);
+            throw new OperationalError(`Data Nota Dinas dengan ID ${id} tidak ditemukan`);
         }
         return res;
     },
@@ -26,7 +28,8 @@ export const AlihStatusNodinRepository = {
             where: {
                 id: {
                     in: ids
-                }
+                },
+                deletedAt: { isNull: true },
             }
         });
     },
@@ -34,6 +37,7 @@ export const AlihStatusNodinRepository = {
         return await db.query.alihStatusNodinTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 data: {
                     nodinId: {
                         isNotNull: true,
@@ -51,10 +55,20 @@ export const AlihStatusNodinRepository = {
     },
     async update(db: DbOrTx, data: AlihStatusNodinContract.UpdateDTO): Promise<AlihStatusNodinContract.SelectDTO> {
         const { id, ...updateData } = data;
-        const result = await db.update(alihStatusNodinTable).set(updateData).where(eq(alihStatusNodinTable.id, id)).returning();
+        const result = await db.update(alihStatusNodinTable).set(updateData).where(and(eq(alihStatusNodinTable.id, id), isNull(alihStatusNodinTable.deletedAt))).returning();
         return result[0];
     },
-    async remove(db: DbOrTx, data: AlihStatusNodinContract.RemoveDTO): Promise<void> {
-        await db.delete(alihStatusNodinTable).where(eq(alihStatusNodinTable.id, data.id));
+    async softDelete(db: DbOrTx, data: AlihStatusNodinContract.RemoveDTO): Promise<void> {
+        const { id, ...values } = data;
+        const res = await db
+            .update(alihStatusNodinTable)
+            .set(values)
+            .where(and(eq(alihStatusNodinTable.id, id), isNull(alihStatusNodinTable.deletedAt)))
+            .returning({ id: alihStatusNodinTable.id });
+
+        // guard: sudah terhapus / tidak ada (mis. dobel klik atau dihapus user lain)
+        if (res.length === 0) {
+            throw new OperationalError(`Data Nota Dinas dengan ID ${id} tidak ditemukan atau sudah dihapus`);
+        }
     },
 };

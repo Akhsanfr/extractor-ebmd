@@ -20,10 +20,13 @@ export const alihStatusBASTTable = snakeCase.table(
         penggunaBarangTujuanPangkat: text(),
         keyBerkas: text(),
         isDone: boolean().default(false).notNull(),
+        deletedDataIds: integer("deleted_data_ids").array(),
         createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
         createdBy: text("created_by").references(() => userTable.id),
         updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
         updatedBy: text("updated_by").references(() => userTable.id),
+        deletedAt: timestamp("deleted_at", { withTimezone: true }),
+        deletedBy: text("deleted_by").references(() => userTable.id),
     },
     (table) => [index().on(table.tahun)],
 );

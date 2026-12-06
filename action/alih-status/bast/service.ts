@@ -76,7 +76,7 @@ export const AlihStatusBASTService = {
             "alih-status": ["create"]
         });
         return await db.transaction(async tx => {
-            const res = await AlihStatusBASTRepository.insert(db, { ...data, createdAt: new Date(), createdBy: userId });
+            const res = await AlihStatusBASTRepository.insert(tx, { ...data, createdAt: new Date(), createdBy: userId });
             await AlihStatusDataRepository.link(tx, data.dataIds, { bastId: res.id })
             await AlihStatusTrackingRepository.create(tx, {
                 date: new Date().toISOString().slice(0, 10),
@@ -98,11 +98,50 @@ export const AlihStatusBASTService = {
         return await AlihStatusBASTRepository.update(db, { ...data, updatedAt: new Date(), updatedBy: userId });
     },
 
-    async remove(data: AlihStatusBASTContract.DeleteDTO, userId: string): Promise<void> {
-        await verifyPermissions(userId, {
-            "alih-status": ["delete"]
+    async remove(
+        data: AlihStatusBASTContract.DeleteDTO,
+        userId: string,
+        userName: string,
+    ): Promise<void> {
+        await verifyPermissions(userId, { "alih-status": ["delete"] });
+
+        await db.transaction(async (tx) => {
+            // throw jika tidak ada / sudah terhapus
+            await AlihStatusBASTRepository.findById(tx, data.id);
+
+            // 1. snapshot ID data yang tertaut
+            const linked = await AlihStatusDataRepository.find(tx, { bastId: [data.id] });
+            const sudahDiproses = linked.some((d) =>
+                d.permohonanPenghapusanId || d.SKHapusId,
+            );
+            if (sudahDiproses) {
+                throw new OperationalError("SPKMB tidak bisa dihapus karena datanya sudah diproses ke tahap berikutnya.");
+            }
+            const deletedDataIds = linked.map((d) => d.id);
+
+            // 2. set deletedAt + deletedDataIds (+ deletedBy)
+            await AlihStatusBASTRepository.softDelete(tx, {
+                id: data.id,
+                deletedDataIds,
+                deletedAt: new Date(),
+                deletedBy: userId,
+            });
+
+            // 3. lepaskan data dari BAST (bastId -> null)
+            await AlihStatusDataRepository.unlinkByBAST(tx, data.id);
+
+            // 4. tracking
+            await AlihStatusTrackingRepository.create(tx, {
+                date: today(),
+                note: `Berkas dihapus oleh ${userName}`,
+                position: "Staf PBMD",
+                sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_BAST,
+                sourceId: data.id,
+                createdAt: new Date(),
+                createdBy: userId,
+            });
         });
-        await AlihStatusBASTRepository.remove(db, data);
+        // file di storage sengaja TIDAK dihapus, supaya BAST masih bisa dipulihkan
     },
 
     async getPenggunaBarang(userId: string, permohonanId: number, spkmbId: number): Promise<AlihStatusBASTContract.PenggunaBarangDTO> {

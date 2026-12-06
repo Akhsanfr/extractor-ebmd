@@ -32,9 +32,26 @@ export const AlihStatusSpkmbService = {
     },
 
     async remove(data: AlihStatusSPKMBContract.DeleteDTO, userId: string): Promise<void> {
-        await verifyPermissions(userId, {
-            "alih-status": ["delete"]
+        await verifyPermissions(userId, { "alih-status": ["delete"] });
+
+        await db.transaction(async (tx) => {
+            // throw jika tidak ada / sudah terhapus
+            await AlihStatusSpkmbRepository.findById(tx, data.id);
+
+            // 1. snapshot ID data yang tertaut
+            const linked = await AlihStatusDataRepository.find(tx, { spkmbId: [data.id] });
+            const deletedDataIds = linked.map((d) => d.id);
+
+            // 2. set deletedAt + deletedDataIds (+ deletedBy)
+            await AlihStatusSpkmbRepository.softDelete(tx, {
+                id: data.id,
+                deletedDataIds,
+                deletedAt: new Date(),
+                deletedBy: userId,
+            });
+
+            // 3. lepaskan data dari SPKMB (spkmbId -> null)
+            await AlihStatusDataRepository.unlinkBySPKMB(tx, data.id);
         });
-        await AlihStatusSpkmbRepository.remove(db, { ...data });
     },
 };

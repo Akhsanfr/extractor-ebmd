@@ -8,6 +8,7 @@ import { AlihStatusTrackingRepository } from "../tracking/repository";
 import { AlihStatusTrackingSourceType } from "@/enum/alihStatus";
 import { BerkasService } from "@/action/berkas/berkas.service";
 import { AlihStatusTrackingContract } from "../tracking/contract";
+import { OperationalError } from "@/action/actionResponse";
 const berkasScope = (permohonanId: number) =>
     ["alih-status", "permohonan", permohonanId] as const;
 
@@ -88,11 +89,51 @@ export const AlihStatusPermohonanService = {
         return await AlihStatusPermohonanRepository.update(db, { ...data, updatedAt: new Date(), updatedBy: userId });
     },
 
-    async remove(data: AlihStatusPermohonanContract.DeleteDTO, userId: string): Promise<void> {
-        await verifyPermissions(userId, {
-            "alih-status": ["delete"]
+    async remove(
+        data: AlihStatusPermohonanContract.DeleteDTO,
+        userId: string,
+        userName: string,
+    ): Promise<void> {
+        await verifyPermissions(userId, { "alih-status": ["delete"] });
+
+        await db.transaction(async (tx) => {
+            // throw jika tidak ada / sudah terhapus
+            await AlihStatusPermohonanRepository.findById(tx, data.id);
+
+            // 1. snapshot ID data yang tertaut
+            const linked = await AlihStatusDataRepository.findByPermohonanId(tx, data.id);
+            const sudahDiproses = linked.some((d) =>
+                d.spkmbId || d.BAPenelitianId || d.nodinId || d.persetujuanBupatiId ||
+                d.bastId || d.permohonanPenghapusanId || d.SKHapusId,
+            );
+            if (sudahDiproses) {
+                throw new OperationalError("Permohonan tidak bisa dihapus karena datanya sudah diproses ke tahap berikutnya.");
+            }
+            const deletedDataIds = linked.map((d) => d.id);
+
+            // 2. set deletedAt + deletedDataIds (+ deletedBy)
+            await AlihStatusPermohonanRepository.softDelete(tx, {
+                id: data.id,
+                deletedDataIds,
+                deletedAt: new Date(),
+                deletedBy: userId,
+            });
+
+            // 3. lepaskan data dari permohonan (permohonanId -> null)
+            await AlihStatusDataRepository.unlinkByPermohonan(tx, data.id);
+
+            // 4. tracking
+            await AlihStatusTrackingRepository.create(tx, {
+                date: today(),
+                note: `Berkas dihapus oleh ${userName}`,
+                position: "Staf PBMD",
+                sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_PERMOHONAN,
+                sourceId: data.id,
+                createdAt: new Date(),
+                createdBy: userId,
+            });
         });
-        await AlihStatusPermohonanRepository.remove(db, { ...data, deletedAt: new Date(), deletedBy: userId });
+        // file di storage sengaja TIDAK dihapus, supaya permohonan masih bisa dipulihkan
     },
 
     async generatePresignedUrlBerkas(

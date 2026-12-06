@@ -1,4 +1,4 @@
-import { eq, isNotNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { AlihStatusPermohonanContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
 import { alihStatusPermohonanTable } from "@/drizzle/schema";
@@ -10,10 +10,11 @@ export const AlihStatusPermohonanRepository = {
         const res = await db.query.alihStatusPermohonanTable.findFirst({
             where: {
                 id,
+                deletedAt: { isNull: true },
             }
         });
         if (!res) {
-            throw new OperationalError(`Data SPKMB dengan master id ${id} tidak ditemukan`);
+            throw new OperationalError(`Permohonan dengan ID ${id} tidak ditemukan`);
         }
         return res;
     },
@@ -22,7 +23,8 @@ export const AlihStatusPermohonanRepository = {
             where: {
                 id: {
                     in: ids
-                }
+                },
+                deletedAt: { isNull: true },
             }
         });
     },
@@ -30,35 +32,12 @@ export const AlihStatusPermohonanRepository = {
         db: DbOrTx,
         query: AlihStatusPermohonanContract.QueryDTO,
     ): Promise<AlihStatusPermohonanContract.SelectDTO[]> {
-        const pengelola = "Pengelola Barang Milik Daerah";
-
-        const where =
-            query.alihStatusType ===
-                AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA
-                ? {
-                    tahun: query.tahun,
-                    data: {
-                        perangkatDaerahTujuan: pengelola,
-                    },
-                }
-                : query.alihStatusType ===
-                    AlihStatusType.PENGALIHAN_STATUS_PENGGUNAAN_DARI_PENGELOLA
-                    ? {
-                        tahun: query.tahun,
-                        data: {
-                            perangkatDaerahAsal: pengelola,
-                        },
-                    }
-                    : {
-                        tahun: query.tahun,
-                        data: {
-                            perangkatDaerahAsal: { ne: pengelola },
-                            perangkatDaerahTujuan: { ne: pengelola },
-                        },
-                    };
-
         return await db.query.alihStatusPermohonanTable.findMany({
-            where,
+            where: {
+                tahun: query.tahun,
+                alihStatusType: query.alihStatusType,
+                deletedAt: { isNull: true },
+            },
             orderBy: {
                 id: "desc",
             },
@@ -68,6 +47,7 @@ export const AlihStatusPermohonanRepository = {
         return await db.query.alihStatusPermohonanTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 alihStatusType: {
                     ne: AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA
                 },
@@ -83,6 +63,7 @@ export const AlihStatusPermohonanRepository = {
         return await db.query.alihStatusPermohonanTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 alihStatusType: {
                     eq: AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA
                 },
@@ -101,14 +82,20 @@ export const AlihStatusPermohonanRepository = {
     },
     async update(db: DbOrTx, data: AlihStatusPermohonanContract.UpdateDTO): Promise<AlihStatusPermohonanContract.SelectDTO> {
         const { id, ...updateData } = data;
-        const res = await db.update(alihStatusPermohonanTable).set(updateData).where(eq(alihStatusPermohonanTable.id, id)).returning();
+        const res = await db.update(alihStatusPermohonanTable).set(updateData).where(and(eq(alihStatusPermohonanTable.id, id), isNull(alihStatusPermohonanTable.deletedAt))).returning();
         return res[0];
     },
-    async remove(db: DbOrTx, data: AlihStatusPermohonanContract.RemoveDTO): Promise<void> {
-        const { id } = data;
-        await db
+    async softDelete(db: DbOrTx, data: AlihStatusPermohonanContract.RemoveDTO): Promise<void> {
+        const { id, ...values } = data;
+        const res = await db
             .update(alihStatusPermohonanTable)
-            .set({ deletedAt: data.deletedAt, deletedBy: data.deletedBy })
-            .where(eq(alihStatusPermohonanTable.id, id));
+            .set(values)
+            .where(and(eq(alihStatusPermohonanTable.id, id), isNull(alihStatusPermohonanTable.deletedAt)))
+            .returning({ id: alihStatusPermohonanTable.id });
+
+        // guard: sudah terhapus / tidak ada (mis. dobel klik atau dihapus user lain)
+        if (res.length === 0) {
+            throw new OperationalError(`Permohonan dengan ID ${id} tidak ditemukan atau sudah dihapus`);
+        }
     },
 };

@@ -29,26 +29,33 @@ export const AlihStatusPersetujuanBupatiContract = {
         alihStatusType: z.enum(AlihStatusType),
         dataIds: z.number().array(),
     })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     import: createInsertSchema(alihStatusPersetujuanBupatiTable)
         .extend({
             alihStatusType: z.enum(AlihStatusType),
         })
-        .omit({ createdAt: true, createdBy: true })
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true })
         .array(),
 
     insert: createInsertSchema(alihStatusPersetujuanBupatiTable).extend({
         alihStatusType: z.enum(AlihStatusType),
-    }),
+    }).omit({ deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     edit: createInsertSchema(alihStatusPersetujuanBupatiTable)
         .extend({ id: z.number().int().positive(), alihStatusType: z.enum(AlihStatusType) })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     update: createInsertSchema(alihStatusPersetujuanBupatiTable)
         .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string(), alihStatusType: z.enum(AlihStatusType) })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
-    delete: z.object({ id: z.number().int().positive() }), resultAddBerkas: z.object({
+    delete: z.object({ id: z.number().int().positive() }),
+    remove: z.object({
+        id: z.number().int().positive(),
+        deletedDataIds: z.number().int().positive().array(),
+        deletedAt: z.date(),
+        deletedBy: z.string(),
+    }),
+    resultAddBerkas: z.object({
         tracking: AlihStatusTrackingContract.select,
         isDone: z.boolean()
     })
@@ -62,5 +69,7 @@ export namespace AlihStatusPersetujuanBupatiContract {
     export type InsertDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.insert>;
     export type EditDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.edit>;
     export type UpdateDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.update>;
-    export type DeleteDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.delete>; export type ResultAddBerkasDTO = z.infer<typeof AlihStatusBAPenelitianContract.resultAddBerkas>;
+    export type DeleteDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.delete>;
+    export type RemoveDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.remove>;
+    export type ResultAddBerkasDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.resultAddBerkas>;
 }

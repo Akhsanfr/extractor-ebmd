@@ -81,12 +81,49 @@ export const AlihStatusNodinService = {
         return await AlihStatusNodinRepository.update(db, { ...data, updatedAt: new Date(), updatedBy: userId });
     },
 
-    async remove(data: AlihStatusNodinContract.DeleteDTO, userId: string): Promise<void> {
-        await verifyPermissions(userId, {
-            "alih-status": ["delete"]
+    async remove(
+        data: AlihStatusNodinContract.DeleteDTO,
+        userId: string,
+        userName: string,
+    ): Promise<void> {
+        await verifyPermissions(userId, { "alih-status": ["delete"] });
+
+        await db.transaction(async (tx) => {
+            // throw jika tidak ada / sudah terhapus
+            await AlihStatusNodinRepository.findById(tx, data.id);
+
+            // 1. snapshot ID data yang tertaut
+            const linked = await AlihStatusDataRepository.find(tx, { nodinId: [data.id] });
+            const sudahDiproses = linked.some((d) =>
+                d.persetujuanBupatiId || d.bastId || d.permohonanPenghapusanId || d.SKHapusId,
+            );
+            const deletedDataIds = linked.map((d) => d.id);
+
+            // 2. set deletedAt + deletedDataIds (+ deletedBy)
+            await AlihStatusNodinRepository.softDelete(tx, {
+                id: data.id,
+                deletedDataIds,
+                deletedAt: new Date(),
+                deletedBy: userId,
+            });
+
+            // 3. lepaskan data dari nodin (nodinId -> null)
+            await AlihStatusDataRepository.unlinkByNodin(tx, data.id);
+
+            // 4. tracking
+            await AlihStatusTrackingRepository.create(tx, {
+                date: today(),
+                note: `Berkas dihapus oleh ${userName}`,
+                position: "Staf PBMD",
+                sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_NODIN,
+                sourceId: data.id,
+                createdAt: new Date(),
+                createdBy: userId,
+            });
         });
-        await AlihStatusNodinRepository.remove(db, { ...data, deletedAt: new Date(), deletedBy: userId });
+        // file di storage sengaja TIDAK dihapus, supaya nodin masih bisa dipulihkan
     },
+
     async generatePresignedUrlBerkas(
         userId: string,
         id: number,

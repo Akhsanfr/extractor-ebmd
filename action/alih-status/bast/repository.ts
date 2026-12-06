@@ -1,7 +1,7 @@
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { AlihStatusBASTContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
-import { alihStatusBASTTable, alihStatusTypeEnum } from "@/drizzle/schema";
+import { alihStatusBASTTable } from "@/drizzle/schema";
 import { OperationalError } from "@/action/actionResponse";
 import { AlihStatusType } from "@/enum/alihStatus";
 
@@ -9,13 +9,15 @@ export const AlihStatusBASTRepository = {
     async findAll(db: DbOrTx, tahun: number): Promise<AlihStatusBASTContract.SelectDTO[]> {
         return await db.query.alihStatusBASTTable.findMany({
             where: {
-                tahun
-            }
+                tahun,
+                deletedAt: { isNull: true },
+            },
+            orderBy: { id: "desc" }
         });
     },
     async findById(db: DbOrTx, id: number): Promise<AlihStatusBASTContract.SelectDTO> {
         const res = await db.query.alihStatusBASTTable.findFirst({
-            where: { id },
+            where: { id, deletedAt: { isNull: true } },
         });
         if (!res) {
             throw new OperationalError(`Data BAST ID ${id} tidak ditemukan`);
@@ -27,7 +29,8 @@ export const AlihStatusBASTRepository = {
             where: {
                 id: {
                     in: ids
-                }
+                },
+                deletedAt: { isNull: true },
             }
         });
     },
@@ -35,6 +38,7 @@ export const AlihStatusBASTRepository = {
         return await db.query.alihStatusBASTTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 data: {
                     bastId: {
                         isNotNull: true,
@@ -50,6 +54,7 @@ export const AlihStatusBASTRepository = {
         return await db.query.alihStatusBASTTable.findMany({
             where: {
                 tahun,
+                deletedAt: { isNull: true },
                 data: {
                     bastId: {
                         isNotNull: true,
@@ -95,11 +100,21 @@ export const AlihStatusBASTRepository = {
             await db
                 .update(alihStatusBASTTable)
                 .set(normalizedData)
-                .where(eq(alihStatusBASTTable.id, id))
+                .where(and(eq(alihStatusBASTTable.id, id), isNull(alihStatusBASTTable.deletedAt)))
                 .returning()
         )[0];
     },
-    async remove(db: DbOrTx, data: AlihStatusBASTContract.DeleteDTO): Promise<void> {
-        await db.delete(alihStatusBASTTable).where(eq(alihStatusBASTTable.id, data.id));
+    async softDelete(db: DbOrTx, data: AlihStatusBASTContract.RemoveDTO): Promise<void> {
+        const { id, ...values } = data;
+        const res = await db
+            .update(alihStatusBASTTable)
+            .set(values)
+            .where(and(eq(alihStatusBASTTable.id, id), isNull(alihStatusBASTTable.deletedAt)))
+            .returning({ id: alihStatusBASTTable.id });
+
+        // guard: sudah terhapus / tidak ada (mis. dobel klik atau dihapus user lain)
+        if (res.length === 0) {
+            throw new OperationalError(`Data BAST dengan ID ${id} tidak ditemukan atau sudah dihapus`);
+        }
     },
 };

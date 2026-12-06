@@ -25,17 +25,40 @@ export const AlihStatusSKHapusContract = {
     }),
 
     create: createInsertSchema(alihStatusSKHapusTable).extend({
-        dataIds: z.number().array()
-    }).omit({ createdAt: true, createdBy: true }),
+        dataIds: z.number().array(),
+    }).omit({
+        createdAt: true,
+        createdBy: true,
+        deletedDataIds: true,
+        deletedAt: true,
+        deletedBy: true,
+    }),
 
-    insert: createInsertSchema(alihStatusSKHapusTable),
+    insert: createInsertSchema(alihStatusSKHapusTable).omit({
+        deletedDataIds: true,
+        deletedAt: true,
+        deletedBy: true,
+    }),
 
     edit: createInsertSchema(alihStatusSKHapusTable)
-        .extend({ id: z.number().int().positive() })
-        .omit({ createdAt: true, createdBy: true }),
+        .extend({ id: z.number().int().positive(), })
+        .omit({
+            createdAt: true,
+            createdBy: true,
+            deletedDataIds: true,
+            deletedAt: true,
+            deletedBy: true,
+        }),
+
     update: createInsertSchema(alihStatusSKHapusTable)
-        .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string() })
-        .omit({ createdAt: true, createdBy: true }),
+        .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string(), })
+        .omit({
+            createdAt: true,
+            createdBy: true,
+            deletedDataIds: true,
+            deletedAt: true,
+            deletedBy: true,
+        }),
 
     delete: z.object({ id: z.number().int().positive() }),
     remove: z.object({

@@ -27,25 +27,27 @@ export const AlihStatusPermohonanPenghapusanContract = {
         .extend({
             dataIds: z.number().array()
         })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     insert: createInsertSchema(alihStatusPermohonanPenghapusanTable).extend({
         dataIds: z.number().array()
-    }),
+    }).omit({ deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     edit: createInsertSchema(alihStatusPermohonanPenghapusanTable)
         .extend({ id: z.number().int().positive() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     update: createInsertSchema(alihStatusPermohonanPenghapusanTable)
         .extend({ id: z.number().int().positive() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     delete: z.object({ id: z.number().int().positive() }),
     remove: z.object({
         id: z.number().int().positive(),
-        deletedAt: z.date().default(new Date()),
+        deletedDataIds: z.number().int().positive().array(),
+        deletedAt: z.date(),
         deletedBy: z.string(),
-    }), resultAddBerkas: z.object({
+    }),
+    resultAddBerkas: z.object({
         tracking: AlihStatusTrackingContract.select,
         isDone: z.boolean()
     })
@@ -59,5 +61,6 @@ export namespace AlihStatusPermohonanPenghapusanContract {
     export type EditDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.edit>;
     export type UpdateDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.update>;
     export type DeleteDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.delete>;
-    export type RemoveDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.remove>; export type ResultAddBerkasDTO = z.infer<typeof AlihStatusBAPenelitianContract.resultAddBerkas>;
+    export type RemoveDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.remove>;
+    export type ResultAddBerkasDTO = z.infer<typeof AlihStatusPermohonanPenghapusanContract.resultAddBerkas>;
 }

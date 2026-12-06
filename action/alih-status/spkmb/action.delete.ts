@@ -6,7 +6,6 @@ import { AlihStatusSPKMBContract } from "./contract";
 import { ActionResponse, handleActionError, OperationalError } from "@/action/actionResponse";
 
 import { auth } from "@/lib/auth/auth";
-import { revalidatePath } from "next/cache";
 
 export async function actionDeleteAlihStatusSpkmb(
     input: AlihStatusSPKMBContract.DeleteDTO,

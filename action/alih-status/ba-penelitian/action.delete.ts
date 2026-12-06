@@ -16,7 +16,7 @@ export async function actionDeleteAlihStatusBAPenelitian(
         const session = await auth.api.getSession({ headers: await headers() });
         if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
         const validated = AlihStatusBAPenelitianContract.delete.parse(input);
-        await AlihStatusBAPenelitianService.remove(validated, session.user.id);
+        await AlihStatusBAPenelitianService.remove(validated, session.user.id, session.user.name);
 
         revalidatePath("/dashboard/alih-status/ba-penelitian");
 

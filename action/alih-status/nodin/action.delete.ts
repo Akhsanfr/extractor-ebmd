@@ -16,7 +16,7 @@ export async function actionDeleteAlihStatusNodin(
         const session = await auth.api.getSession({ headers: await headers() });
         if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
         const validated = AlihStatusNodinContract.delete.parse(input);
-        await AlihStatusNodinService.remove(validated, session.user.id);
+        await AlihStatusNodinService.remove(validated, session.user.id, session.user.name);
 
         revalidatePath("/dashboard/alih-status/nodin");
 

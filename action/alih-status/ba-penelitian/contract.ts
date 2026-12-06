@@ -18,24 +18,25 @@ export const AlihStatusBAPenelitianContract = {
     create: createInsertSchema(alihStatusBAPenelitianTable).extend({
         dataIds: z.number().array()
     })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     import: createInsertSchema(alihStatusBAPenelitianTable)
-        .omit({ createdAt: true, createdBy: true })
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true })
         .array(),
 
-    insert: createInsertSchema(alihStatusBAPenelitianTable),
+    insert: createInsertSchema(alihStatusBAPenelitianTable).omit({ deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     edit: createInsertSchema(alihStatusBAPenelitianTable)
         .extend({ id: z.number().int().positive() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
     update: createInsertSchema(alihStatusBAPenelitianTable)
         .extend({ id: z.number().int().positive(), createdBy: z.string(), updatedAt: z.date(), updatedBy: z.string() })
-        .omit({ createdAt: true, createdBy: true }),
+        .omit({ createdAt: true, createdBy: true, deletedDataIds: true, deletedAt: true, deletedBy: true }),
 
     delete: z.object({ id: z.number().int().positive() }),
     remove: z.object({
         id: z.number().int().positive(),
-        deletedAt: z.date().default(new Date()),
+        deletedDataIds: z.number().int().positive().array(),
+        deletedAt: z.date(),
         deletedBy: z.string(),
     }),
     resultAddBerkas: z.object({

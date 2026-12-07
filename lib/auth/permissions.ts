@@ -1,37 +1,51 @@
+// src/lib/auth/permissions.ts
+//
+// Sumber tunggal (single source of truth) untuk role & permission.
+// Dipakai oleh:
+//   - server : admin({ ac, roles, adminRoles, defaultRole })
+//   - client : adminClient({ ac, roles })
+//   - UI     : authClient.admin.checkRolePermission(...)
 import { createAccessControl } from "better-auth/plugins/access";
-import { defaultStatements, adminAc } from "better-auth/plugins/admin/access";
+import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
 import { UserRole } from "@/enum/user";
 
-const statement = {
+/**
+ * defaultStatements dari plugin admin sudah memuat:
+ *   user   : create, list, set-role, ban, impersonate, delete, set-password, get, update
+ *   session: list, revoke, delete
+ * Tambahkan resource aplikasi di bawah bila ingin diatur lewat mekanisme yang sama.
+ */
+export const statement = {
     ...defaultStatements,
-    "alih-status": ["create", "read", "update", "delete"],
+    // contoh resource aplikasi:
+    // bmd: ["read", "create", "update", "delete"],
 } as const;
 
 export const ac = createAccessControl(statement);
 
-export const admin = ac.newRole({
-    "alih-status": ["create", "read", "update", "delete"],
+/** ADMIN: seluruh permission manajemen user & session bawaan plugin admin. */
+export const adminRole = ac.newRole({
     ...adminAc.statements,
+    // bmd: ["read", "create", "update", "delete"],
 });
 
-export const adminOpd = ac.newRole({
-    "alih-status": ["create", "read", "update", "delete"],
+/**
+ * ADMIN_OPD: tidak punya akses ke endpoint manajemen user.
+ * Tambahkan permission resource aplikasi di sini sesuai kebutuhan OPD.
+ */
+export const adminOpdRole = ac.newRole({
+    // bmd: ["read", "create", "update"],
 });
 
-export const roleDefinitions = {
-    [UserRole.ADMIN]: admin,
-    [UserRole.ADMIN_OPD]: adminOpd
-} as const;
+/** USER: tanpa permission admin. */
+export const userRole = ac.newRole({});
 
-export function parseRoles(
-    role: string | null | undefined,
-): UserRole[] {
-    if (!role) return [];
+/** Key HARUS sama persis dengan nilai string enum UserRole (dan nilai di kolom `role`). */
+export const roles = {
+    [UserRole.ADMIN]: adminRole,
+    [UserRole.ADMIN_OPD]: adminOpdRole,
+    [UserRole.USER]: userRole,
+};
 
-    return role
-        .split(",")
-        .map((value) => value.trim())
-        .filter((value): value is UserRole =>
-            Object.values(UserRole).includes(value as UserRole),
-        );
-}
+export const DEFAULT_ROLE = UserRole.USER;
+export const ADMIN_ROLES = [UserRole.ADMIN];

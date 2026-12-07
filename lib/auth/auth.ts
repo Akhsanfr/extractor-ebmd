@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import * as schema from "@/drizzle/schema";
 import { admin as adminPlugin } from "better-auth/plugins"
-import { ac, roleDefinitions } from "./permissions"
+import { ac, roles } from "./permissions"
 import { OperationalError } from "@/action/actionResponse";
 
 export const auth = betterAuth({
@@ -30,7 +30,7 @@ export const auth = betterAuth({
     plugins: [
         adminPlugin({
             ac,
-            roles: roleDefinitions
+            roles
         }),
 
     ]

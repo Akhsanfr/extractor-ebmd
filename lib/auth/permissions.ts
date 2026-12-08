@@ -15,10 +15,9 @@ import { UserRole } from "@/enum/user";
  *   session: list, revoke, delete
  * Tambahkan resource aplikasi di bawah bila ingin diatur lewat mekanisme yang sama.
  */
-export const statement = {
+const statement = {
     ...defaultStatements,
-    // contoh resource aplikasi:
-    // bmd: ["read", "create", "update", "delete"],
+    "alih-status": ["read", "create", "update", "delete"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -26,7 +25,7 @@ export const ac = createAccessControl(statement);
 /** ADMIN: seluruh permission manajemen user & session bawaan plugin admin. */
 export const adminRole = ac.newRole({
     ...adminAc.statements,
-    // bmd: ["read", "create", "update", "delete"],
+    "alih-status": ["read", "create", "update", "delete"],
 });
 
 /**

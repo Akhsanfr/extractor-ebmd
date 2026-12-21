@@ -79,7 +79,7 @@ export default function RekonShell({ children }: { children: ReactNode }) {
             {/* latar: grid + blob lembut di bagian atas */}
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[480px] overflow-hidden">
                 <div
-                    className="absolute inset-0 opacity-[0.35]"
+                    className="absolute inset-0 opacity-[0.35]" 
                     style={{
                         backgroundImage:
                             "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",

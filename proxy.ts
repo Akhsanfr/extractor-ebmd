@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/auth";
 
-const PUBLIC_PATHS = ["/", "/auth"];
+const PUBLIC_PATHS = ["/", "/auth", "/generate/alih-status"];
 const DEFAULT_REDIRECT = "/dashboard"; // sesuaikan
 
 function safeLastUrl(raw: string | null): string {

@@ -35,6 +35,9 @@ import PilihPerangkatDaerahAsal, {
 } from "./pilihPerangkatDaerahAsal";
 import Loading from "@/component/loading";
 
+import { PEJABAT_PENGELOLA } from "@/config";
+
+
 const queryKey = ["alih-status", "bast"];
 
 // urutan: permohonan -> pasangan PD -> data -> form BAST
@@ -162,6 +165,7 @@ export default function BAST() {
      const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
         if (!row) return;
 
+        console.log("fillPenggunaBarang", selectedPerangkatDaerahPair?.perangkatDaerahTujuan);
         const isTujuanPengelola =
             selectedPerangkatDaerahPair?.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah";
 

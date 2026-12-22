@@ -8,13 +8,14 @@ import {
     useOverlayState,
     ButtonGroup,
     ButtonGroupSeparator,
+    Select,
+    ListBox,
 } from "@heroui/react";
-import { Eye, Plus, RefreshCw, Trash } from "lucide-react";
+import { ArrowDownAZ, ArrowUpAZ, Eye, Plus, RefreshCw, Trash } from "lucide-react";
 import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
 import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
 import { AlihStatusPersetujuanBupatiContract } from "@/action/alih-status/persetujuan-bupati/contract";
 import { actionDeleteAlihStatusBAST } from "@/action/alih-status/bast/action.delete";
-import { PerangkatDaerah } from "@/enum/perangkatDaerah";
 import {
     actionGetListAlihStatusBAST,
     actionGetListPenggunaBarangForBAST,
@@ -37,8 +38,12 @@ import Loading from "@/component/loading";
 
 import { PEJABAT_PENGELOLA } from "@/config";
 
+const getQueryKey = (tahun: number) => ["alih-status", "bast", tahun] as const;
 
-const queryKey = ["alih-status", "bast"];
+const getDefaultValues = (tahun: number) => ({
+    tahun,
+    suratNomor: `000.2.3.2/     /     /${tahun}`,
+});
 
 // urutan: permohonan -> pasangan PD -> data -> form BAST
 const STEPS = ["permohonan", "asal", "data", "ba"] as const;
@@ -52,6 +57,22 @@ const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
     { id: "pending", label: "Belum Selesai" },
 ];
 
+type SortKey = "perangkatDaerahAsal" | "perangkatDaerahTujuan" | "suratNomor" | "suratTanggal";
+type SortDirection = "asc" | "desc";
+
+const SORT_OPTIONS: { id: SortKey; label: string }[] = [
+    { id: "perangkatDaerahAsal", label: "PD Asal" },
+    { id: "perangkatDaerahTujuan", label: "PD Tujuan" },
+    { id: "suratNomor", label: "Nomor BAST" },
+    { id: "suratTanggal", label: "Tanggal BAST" },
+];
+
+const toSortValue = (value: string | Date | null | undefined) =>
+    value instanceof Date ? value.toISOString() : (value ?? "");
+
+const compareText = (a: string, b: string) =>
+    a.localeCompare(b, "id", { numeric: true, sensitivity: "base" });
+
 export default function BAST() {
     const tahun = useStore($year);
     const router = useRouter();
@@ -59,6 +80,8 @@ export default function BAST() {
     const state = useOverlayState();
 
     const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+    const [sortBy, setSortBy] = useState<SortKey>("perangkatDaerahAsal");
+    const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
     const [formSelected, setFormSelected] = useState<FormStep>("permohonan");
 
     // step 1: permohonan (persetujuan bupati) terpilih
@@ -71,11 +94,10 @@ export default function BAST() {
 
     const [isFetchingPenggunaBarang, setIsFetchingPenggunaBarang] = useState(false);
 
+    const queryKey = getQueryKey(Number(tahun));
+
     const form = useForm<AlihStatusBASTContract.CreateDTO>({
-        defaultValues: {
-            tahun: Number(tahun),
-            suratNomor: `000.2.3.2/     /     /${tahun}`,
-        },
+        defaultValues: getDefaultValues(Number(tahun)),
     });
 
     const stepIndex = STEPS.indexOf(formSelected);
@@ -83,9 +105,9 @@ export default function BAST() {
     const isLastStep = stepIndex === STEPS.length - 1;
 
     const query = useQuery({
-        queryKey: queryKey,
+        queryKey,
+        enabled: !!tahun,
         queryFn: async () => {
-            if (!tahun) throw new Error("Tahun belum dipilih");
             const res = await actionGetListAlihStatusBAST(Number(tahun));
             if (!res.success) {
                 throw res.error;
@@ -94,12 +116,26 @@ export default function BAST() {
         },
     });
 
-    // Filter status (Semua / Selesai / Belum Selesai) diterapkan sebelum masuk ke tabel
+    // Filter status lalu urutkan, sebelum masuk ke tabel
     const filteredData = useMemo(() => {
         const rows = query.data ?? [];
-        if (statusFilter === "all") return rows;
-        return rows.filter((d) => d.isDone === (statusFilter === "done"));
-    }, [query.data, statusFilter]);
+        const filtered =
+            statusFilter === "all"
+                ? rows
+                : rows.filter((d) => d.isDone === (statusFilter === "done"));
+
+        // toSorted tidak mengubah array asli milik cache
+        return filtered.toSorted((a, b) => {
+            const valueA = toSortValue(a[sortBy]);
+            const valueB = toSortValue(b[sortBy]);
+
+            // nilai kosong selalu di bawah
+            if (!valueA || !valueB) return Number(!valueA) - Number(!valueB);
+
+            const result = compareText(valueA, valueB);
+            return sortDirection === "asc" ? result : -result;
+        });
+    }, [query.data, statusFilter, sortBy, sortDirection]);
 
     const handleDelete = async (id: number) => {
         try {
@@ -110,7 +146,7 @@ export default function BAST() {
             toast.success("BAST berhasil dihapus");
             queryClient.setQueryData(
                 queryKey,
-                (old: AlihStatusBASTContract.SelectDTO[]) => {
+                (old: AlihStatusBASTContract.SelectDTO[] | undefined) => {
                     if (!old) return old;
                     return old.filter((d) => d.id !== id);
                 },
@@ -122,6 +158,7 @@ export default function BAST() {
 
     // reset seluruh state wizard, dipanggil saat modal ditutup / dibuka ulang
     const resetWizard = () => {
+        form.reset(getDefaultValues(Number(tahun)));
         setFormSelected("permohonan");
         setSelectedPersetujuanBupatiIds([]);
         setSelectedPerangkatDaerahPair(null);
@@ -162,7 +199,7 @@ export default function BAST() {
 
     // ambil pengguna barang asal & tujuan berdasarkan permohonanId + spkmbId
     // dari satu data, lalu isi field form pengguna barang
-     const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
+    const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
         if (!row) return;
 
         console.log("fillPenggunaBarang", selectedPerangkatDaerahPair?.perangkatDaerahTujuan);
@@ -266,7 +303,7 @@ export default function BAST() {
             toast.success("BA Penelitian berhasil ditambahkan");
             queryClient.setQueryData(
                 queryKey,
-                (old: AlihStatusBASTContract.SelectDTO[]) => {
+                (old: AlihStatusBASTContract.SelectDTO[] | undefined) => {
                     if (!old) return old;
                     return [...old, result.data];
                 },
@@ -289,7 +326,7 @@ export default function BAST() {
         <>
             <DetailBAST
                 action={
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         <ButtonGroup aria-label="Filter status BAST">
                             {STATUS_OPTIONS.map((opt) => (
                                 <Button
@@ -302,6 +339,35 @@ export default function BAST() {
                                 </Button>
                             ))}
                         </ButtonGroup>
+                        <Select
+                            aria-label="Urutkan berdasarkan"
+                            className="w-44"
+                            value={sortBy}
+                            onChange={(value) => setSortBy(value as SortKey)}
+                        >
+                            <Select.Trigger>
+                                <Select.Value />
+                                <Select.Indicator />
+                            </Select.Trigger>
+                            <Select.Popover>
+                                <ListBox>
+                                    {SORT_OPTIONS.map((opt) => (
+                                        <ListBox.Item key={opt.id} id={opt.id} textValue={opt.label}>
+                                            {opt.label}
+                                            <ListBox.ItemIndicator />
+                                        </ListBox.Item>
+                                    ))}
+                                </ListBox>
+                            </Select.Popover>
+                        </Select>
+                        <Button
+                            isIconOnly
+                            variant="outline"
+                            aria-label={sortDirection === "asc" ? "Urutan naik" : "Urutan turun"}
+                            onPress={() => setSortDirection((d) => (d === "asc" ? "desc" : "asc"))}
+                        >
+                            {sortDirection === "asc" ? <ArrowUpAZ /> : <ArrowDownAZ />}
+                        </Button>
                         <ButtonGroup>
                             <Button variant="outline" isPending={query.isRefetching} onPress={refresh}>
                                 <RefreshCw className={query.isRefetching ? "animate-spin" : ""} />

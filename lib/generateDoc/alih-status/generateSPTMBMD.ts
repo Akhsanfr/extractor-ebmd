@@ -3,14 +3,36 @@ import { replaceNullWithDash } from "@/lib/array";
 import { formatRupiah, sumDecimal } from "@/lib/number";
 import { getPerangkatDaerahJabatan } from "@/enum/perangkatDaerah";
 import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
-import { IdentitasPD } from "@/app/generate/alih-status/shared";
+import { AlihStatusPermohonanContract } from "@/action/alih-status/permohonan/contract";
 
-export const generateSPTMBMD = (data: AlihStatusDataContract.SelectDTO[], identitas: IdentitasPD) => {
+export const generateSPTMBMD = (permohonan: AlihStatusPermohonanContract.SelectDTO, data: AlihStatusDataContract.SelectDTO[]) => {
     if (!data) throw new Error("Permohonan belum tersedia");
-    if (!identitas) throw new Error("Identitas belum diisi")
-    generateDocument("/template/alih-status/sptmbmd.docx", `SPTMBMD - ${identitas.namaPD} ke Pengelola Barang Milik Daerah`, {
-        "perangkat-daerah-asal": identitas.namaPD,
-        "perangkat-daerah-asal-c": identitas.namaPD.toUpperCase(),
+    generateDocument("/template/alih-status/surat-pengantar.docx", `Surat Pengantar - ${permohonan.perangkatDaerahAsal} ke Pengelola Barang Milik Daerah`, {
+        "permohonan-surat-nomor": permohonan.suratNomor,
+        "permohonan-surat-tanggal": permohonan.suratTanggal
+            ? new Date(`${permohonan.suratTanggal}T00:00:00`).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            })
+            : `               ${new Date().getFullYear()}`,
+        "perangkat-daerah-asal-c": permohonan.perangkatDaerahAsal.toUpperCase(),
+        "pengguna-barang-asal-nama": permohonan.penggunaBarangAsalNama,
+        "pengguna-barang-asal-nip": permohonan.penggunaBarangAsalNIP,
+        "pengguna-barang-asal-pangkat": permohonan.penggunaBarangAsalPangkat,
+        "pengguna-barang-asal-jabatan": getPerangkatDaerahJabatan(permohonan.penggunaBarangAsalJabatan),
+        "pengguna-barang-asal-jabatan-c": getPerangkatDaerahJabatan(permohonan.penggunaBarangAsalPangkat).toUpperCase(),
+    });
+    generateDocument("/template/alih-status/sptmbmd.docx", `SPTMBMD - ${permohonan.perangkatDaerahAsal} ke Pengelola Barang Milik Daerah`, {
+        "permohonan-surat-tanggal": permohonan.suratTanggal
+            ? new Date(`${permohonan.suratTanggal}T00:00:00`).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            })
+            : `               ${new Date().getFullYear()}`,
+        "perangkat-daerah-asal": permohonan.perangkatDaerahAsal,
+        "perangkat-daerah-asal-c": permohonan.perangkatDaerahAsal.toUpperCase(),
         "data": data.map((item, index) => (replaceNullWithDash({
             ...item,
             no: index + 1,
@@ -18,11 +40,11 @@ export const generateSPTMBMD = (data: AlihStatusDataContract.SelectDTO[], identi
             akumulasiPenyusutan: formatRupiah(item.akumulasiPenyusutan),
             nilaiBuku: formatRupiah(item.nilaiBuku),
         }))),
-        "pengguna-barang-asal-nama": identitas.namaPimpinan,
-        "pengguna-barang-asal-nip": identitas.nipPimpinan,
-        "pengguna-barang-asal-pangkat": identitas.pangkatJabatan,
-        "pengguna-barang-asal-jabatan": getPerangkatDaerahJabatan(identitas.pangkatJabatan),
-        "pengguna-barang-asal-jabatan-c": getPerangkatDaerahJabatan(identitas.pangkatJabatan).toUpperCase(),
+        "pengguna-barang-asal-nama": permohonan.penggunaBarangAsalNama,
+        "pengguna-barang-asal-nip": permohonan.penggunaBarangAsalNIP,
+        "pengguna-barang-asal-pangkat": permohonan.penggunaBarangAsalPangkat,
+        "pengguna-barang-asal-jabatan": getPerangkatDaerahJabatan(permohonan.penggunaBarangAsalJabatan),
+        "pengguna-barang-asal-jabatan-c": getPerangkatDaerahJabatan(permohonan.penggunaBarangAsalPangkat).toUpperCase(),
         "total-data": data.length,
         "total-perolehan": formatRupiah(sumDecimal(data.map(d => d.nilaiPerolehan))),
         "total-penyusutan": formatRupiah(sumDecimal(data.map(d => d.akumulasiPenyusutan))),

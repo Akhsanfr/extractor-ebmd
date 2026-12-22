@@ -15,6 +15,7 @@ import { PegawaiPangkatGolongan } from "@/enum/user";
 import DetailPermohonan from "../../_component/permohonan";
 import { generateDocument } from "@/lib/generateDoc";
 import { generatePermohonan } from "@/lib/generateDoc/alih-status/generatePermohonan";
+import { generateSPTMBMD } from "@/lib/generateDoc/alih-status/generateSPTMBMD";
 export default function AlihStatusPermohonan({ query, queryKey }: { query: UseQueryResult<AlihStatusPermohonanContract.SelectWithDetailDTO>, queryKey: unknown[] }) {
     const tahun = useStore($year)
     const [formTarget, setFormTarget] = useState<
@@ -41,7 +42,11 @@ export default function AlihStatusPermohonan({ query, queryKey }: { query: UseQu
     const print = useCallback(() => {
         try {
             if (!query.data) throw new Error("Data belum tersedia")
-            generatePermohonan(query.data)
+            if (query.data.permohonan.alihStatusType === "Pengalihan Status Penggunaan") {
+                generatePermohonan(query.data)
+            } else {
+                generateSPTMBMD(query.data.permohonan, query.data.data);
+            }
         } catch (error: any) {
             toast.danger("Gagal mencetak dokumen SPKMB", {
                 description: error.message

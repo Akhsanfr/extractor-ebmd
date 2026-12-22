@@ -14,6 +14,7 @@ import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
 import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
 import { AlihStatusPersetujuanBupatiContract } from "@/action/alih-status/persetujuan-bupati/contract";
 import { actionDeleteAlihStatusBAST } from "@/action/alih-status/bast/action.delete";
+import { PerangkatDaerah } from "@/enum/perangkatDaerah";
 import {
     actionGetListAlihStatusBAST,
     actionGetListPenggunaBarangForBAST,
@@ -158,8 +159,18 @@ export default function BAST() {
 
     // ambil pengguna barang asal & tujuan berdasarkan permohonanId + spkmbId
     // dari satu data, lalu isi field form pengguna barang
-    const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
+     const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
         if (!row) return;
+
+        const isTujuanPengelola =
+            selectedPerangkatDaerahPair?.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah";
+
+        if (isTujuanPengelola) {
+            form.setValue("penggunaBarangTujuanNama", PEJABAT_PENGELOLA.nama);
+            form.setValue("penggunaBarangTujuanNIP", PEJABAT_PENGELOLA.nip);
+            form.setValue("penggunaBarangTujuanPangkat", PEJABAT_PENGELOLA.pangkat);
+            form.setValue("penggunaBarangTujuanJabatan", ""); // bersihkan nilai lama
+        }
 
         const { permohonanId, spkmbId } = row;
         if (permohonanId == null || spkmbId == null) {
@@ -181,9 +192,11 @@ export default function BAST() {
             form.setValue("penggunaBarangAsalPangkat", asal.pangkat ?? "");
             form.setValue("penggunaBarangAsalJabatan", asal.jabatan ?? "");
 
-            form.setValue("penggunaBarangTujuanNama", tujuan.nama);
-            form.setValue("penggunaBarangTujuanNIP", tujuan.nip);
-            form.setValue("penggunaBarangTujuanPangkat", tujuan.pangkat);
+            if (!isTujuanPengelola) {
+                form.setValue("penggunaBarangTujuanNama", tujuan.nama);
+                form.setValue("penggunaBarangTujuanNIP", tujuan.nip);
+                form.setValue("penggunaBarangTujuanPangkat", tujuan.pangkat);
+            }
             form.setValue("penggunaBarangTujuanJabatan", tujuan.jabatan ?? "");
         } catch (error: any) {
             toast.warning("Gagal mengambil data pengguna barang", {

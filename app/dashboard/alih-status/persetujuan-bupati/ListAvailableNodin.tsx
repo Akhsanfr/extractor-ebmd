@@ -4,25 +4,23 @@ import type { Selection } from "@heroui/react";
 
 import { Checkbox, Table } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
-import { useStore } from "@nanostores/react";
-import { memo, useEffect, useMemo, useState } from "react";
-import { $year } from "@/state/year.store";
+import { memo, useEffect, useState } from "react";
 import { actionGetListAlihStatusBAPenelitianForAvailablePersetujuanBupati } from "@/action/alih-status/nodin/action.read";
 import { AlihStatusNodinContract } from "@/action/alih-status/nodin/contract";
 
+type Props = {
+    onChange: (nodins: AlihStatusNodinContract.SelectDTO[]) => void;
+    tahun: number;
+};
 
-export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange: (Nodins: AlihStatusNodinContract.SelectDTO[]) => void, tahun: number }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "nodin", tahun];
-
+export default memo(function ListAvailableNodin({ onChange, tahun }: Props) {
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
     const query = useQuery({
-        queryKey: QUERY_KEY,
+        queryKey: ["alih-status", "data", "available", "nodin", tahun],
         queryFn: async () => {
             if (!tahun) throw new Error("Tahun belum dipilih");
-            const res = await actionGetListAlihStatusBAPenelitianForAvailablePersetujuanBupati(
-                Number(tahun),
-            );
+            const res = await actionGetListAlihStatusBAPenelitianForAvailablePersetujuanBupati(Number(tahun));
             if (!res.success) {
                 throw res.error;
             }
@@ -33,30 +31,27 @@ export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange:
 
     const data = query.data ?? [];
 
-    // normalisasi selectedKeys -> array id (number)
-    const selectedIds = useMemo(() => {
-        if (selectedKeys === "all") return data.map((row) => row.id);
-        return Array.from(selectedKeys, (key) => Number(key));
-    }, [selectedKeys, data]);
+    const handleSelectionChange = (keys: Selection) => {
+        setSelectedKeys(keys);
+        onChange(keys === "all" ? data : data.filter((row) => keys.has(row.id)));
+    };
 
-    // kirim hasil checked ke parent setiap kali seleksi berubah
-    useEffect(() => {
-        if (selectedIds.length === 0) {
-            return;
-        }
-        onChange(query.data?.filter((row) => selectedIds.includes(row.id)) ?? []);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedIds]);
-
-    // reset seleksi kalau tahun berganti
+    // reset seleksi di child dan parent kalau tahun berganti
     useEffect(() => {
         setSelectedKeys(new Set());
+        onChange([]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tahun]);
 
     return (
         <Table className="min-h-0 flex-1 grid-rows-[minmax(0,1fr)]">
             <Table.ScrollContainer className="min-h-0 overflow-auto">
-                <Table.Content /* props tetap */>
+                <Table.Content
+                    aria-label="Daftar nota dinas alih status"
+                    selectionMode="multiple"
+                    selectedKeys={selectedKeys}
+                    onSelectionChange={handleSelectionChange}
+                >
                     <Table.Header className="sticky top-0 z-10">
                         <Table.Column className="pe-0">
                             <Checkbox aria-label="Pilih semua" slot="selection">
@@ -67,27 +62,26 @@ export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange:
                                 </Checkbox.Content>
                             </Checkbox>
                         </Table.Column>
-                        <Table.Column isRowHeader id="id">
-                            ID
-                        </Table.Column>
-                        <Table.Column id="Nomor Surat">
-                            Nomor Surat
-                        </Table.Column>
-                        <Table.Column id="Tanggal Surat">
-                            Tanggal Surat
-                        </Table.Column>
-                        <Table.Column id="Hal Surat">
-                            Hal Surat
-                        </Table.Column>
+                        <Table.Column isRowHeader id="id">ID</Table.Column>
+                        <Table.Column id="suratNomor">Nomor Surat</Table.Column>
+                        <Table.Column id="suratTanggal">Tanggal Surat</Table.Column>
+                        <Table.Column id="suratHal">Hal Surat</Table.Column>
                     </Table.Header>
-                    <Table.Body>
+                    <Table.Body
+                        renderEmptyState={() => (
+                            <div className="p-4 text-center">
+                                {query.isError
+                                    ? "Gagal memuat data"
+                                    : query.isPending
+                                        ? "Memuat data..."
+                                        : "Tidak ada data"}
+                            </div>
+                        )}
+                    >
                         {data.map((item) => (
                             <Table.Row key={item.id} id={item.id}>
                                 <Table.Cell className="pe-0">
-                                    <Checkbox
-                                        aria-label={`Pilih Nodin #${item.id}`}
-                                        slot="selection"
-                                    >
+                                    <Checkbox aria-label={`Pilih Nodin #${item.id}`} slot="selection">
                                         <Checkbox.Content>
                                             <Checkbox.Control>
                                                 <Checkbox.Indicator />
@@ -95,9 +89,7 @@ export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange:
                                         </Checkbox.Content>
                                     </Checkbox>
                                 </Table.Cell>
-                                <Table.Cell className="font-medium">
-                                    # {item.id}
-                                </Table.Cell>
+                                <Table.Cell className="font-medium"># {item.id}</Table.Cell>
                                 <Table.Cell>{item.suratNomor}</Table.Cell>
                                 <Table.Cell>{item.suratTanggal}</Table.Cell>
                                 <Table.Cell>{item.suratHal}</Table.Cell>
@@ -108,4 +100,4 @@ export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange:
             </Table.ScrollContainer>
         </Table>
     );
-})
+});

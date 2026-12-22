@@ -100,6 +100,9 @@ export const generateBAST = ({
             "total-perolehan": formatRupiah(sumDecimal(data.map((d) => d.nilaiPerolehan))),
             "total-penyusutan": formatRupiah(sumDecimal(data.map((d) => d.akumulasiPenyusutan))),
             "total-buku": formatRupiah(sumDecimal(data.map((d) => d.nilaiBuku))),
+
+            "selaku-asal" : bast.perangkatDaerahAsal === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
+            "selaku-tujuan" : bast.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
         },
     );
 };

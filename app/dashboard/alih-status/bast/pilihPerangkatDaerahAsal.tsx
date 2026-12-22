@@ -87,27 +87,31 @@ export default memo(function PilihPerangkatDaerahAsal({
         );
     }
 
-    return (
-        <div className="flex flex-col gap-2">
+   return (
+        <div className="flex min-h-0 flex-col gap-2">
             <p className="text-sm text-muted-foreground">
                 {options.length > 1
                     ? "Permohonan yang dipilih memiliki beberapa pasangan Perangkat Daerah Asal - Tujuan. Pilih salah satu:"
                     : "Pasangan Perangkat Daerah Asal - Tujuan:"}
             </p>
-            {options.map((option) => {
-                const key = `${option.perangkatDaerahAsal}|||${option.perangkatDaerahTujuan}`;
-                return (
-                    <Button
-                        key={key}
-                        type="button"
-                        variant={isSamePair(selected, option) ? "primary" : "outline"}
-                        className="justify-start"
-                        onPress={() => onSelect(option)}
-                    >
-                        {option.perangkatDaerahAsal} → {option.perangkatDaerahTujuan}
-                    </Button>
-                );
-            })}
+
+            {/* hanya area ini yang scroll */}
+            <div className="flex max-h-[50dvh] flex-col gap-2 overflow-y-auto overscroll-contain p-1">
+                {options.map((option) => {
+                    const key = `${option.perangkatDaerahAsal}|||${option.perangkatDaerahTujuan}`;
+                    return (
+                        <Button
+                            key={key}
+                            type="button"
+                            variant={isSamePair(selected, option) ? "primary" : "outline"}
+                            className="h-auto min-h-10 w-full shrink-0 justify-start whitespace-normal py-2 text-left"
+                            onPress={() => onSelect(option)}
+                        >
+                            {option.perangkatDaerahAsal} → {option.perangkatDaerahTujuan}
+                        </Button>
+                    );
+                })}
+            </div>
         </div>
     );
 });

@@ -68,7 +68,7 @@ export default memo(function ListAvailablePermohonan({ onChange, tahun }: { onCh
                         <Table.Column isRowHeader id="id">
                             ID
                         </Table.Column>
-                        <Table.Column id="Nomor Surat">
+                        <Table.Column id="Perangkat Daerah Asal">
                             Perangkat Daerah Asal
                         </Table.Column>
                         <Table.Column id="Nomor Surat">

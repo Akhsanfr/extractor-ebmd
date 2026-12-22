@@ -11,9 +11,8 @@ import { AlihStatusNodinContract } from "@/action/alih-status/nodin/contract";
 import { actionGetListAlihStatusPermohonanForAvailablePersetujuanBupati } from "@/action/alih-status/permohonan/action.read";
 
 
-export default memo(function ListAvailablePermohonan({ onChange }: { onChange: (Nodins: AlihStatusNodinContract.SelectDTO[]) => void }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "permohonan", "for", "persetujuan-bupati"];
-    const tahun = useStore($year);
+export default memo(function ListAvailablePermohonan({ onChange, tahun }: { onChange: (Nodins: AlihStatusNodinContract.SelectDTO[]) => void, tahun: number }) {
+    const QUERY_KEY = ["alih-status", "data", "available", "permohonan", "for", "persetujuan-bupati", tahun];
 
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -53,15 +52,10 @@ export default memo(function ListAvailablePermohonan({ onChange }: { onChange: (
     }, [tahun]);
 
     return (
-        <Table aria-label="Tabel Nodin tersedia">
-            <Table.ScrollContainer>
-                <Table.Content
-                    aria-label="Tabel Nodin tersedia"
-                    selectedKeys={selectedKeys}
-                    selectionMode="multiple"
-                    onSelectionChange={setSelectedKeys}
-                >
-                    <Table.Header>
+        <Table className="min-h-0 flex-1 grid-rows-[minmax(0,1fr)]">
+            <Table.ScrollContainer className="min-h-0 overflow-auto">
+                <Table.Content /* props tetap */>
+                    <Table.Header className="sticky top-0 z-10">
                         <Table.Column className="pe-0">
                             <Checkbox aria-label="Pilih semua" slot="selection">
                                 <Checkbox.Content>
@@ -73,6 +67,9 @@ export default memo(function ListAvailablePermohonan({ onChange }: { onChange: (
                         </Table.Column>
                         <Table.Column isRowHeader id="id">
                             ID
+                        </Table.Column>
+                        <Table.Column id="Nomor Surat">
+                            Perangkat Daerah Asal
                         </Table.Column>
                         <Table.Column id="Nomor Surat">
                             Nomor Surat
@@ -102,6 +99,7 @@ export default memo(function ListAvailablePermohonan({ onChange }: { onChange: (
                                 <Table.Cell className="font-medium">
                                     # {item.id}
                                 </Table.Cell>
+                                <Table.Cell>{item.perangkatDaerahAsal}</Table.Cell>
                                 <Table.Cell>{item.suratNomor}</Table.Cell>
                                 <Table.Cell>{item.suratTanggal}</Table.Cell>
                                 <Table.Cell>{item.suratHal}</Table.Cell>

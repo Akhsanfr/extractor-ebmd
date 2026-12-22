@@ -48,6 +48,7 @@ const ALIH_STATUS_TABS = [
 
 export default function PersetujuanBupati() {
     const tahun = useStore($year);
+    if (!tahun) return;
     const router = useRouter();
     const queryClient = useQueryClient();
 
@@ -318,17 +319,22 @@ export default function PersetujuanBupati() {
 
             <Modal state={state}>
                 <Modal.Backdrop>
-                    <Modal.Container size={formSelected === "ba" ? "lg" : "cover"}>
+                    <Modal.Container size={formSelected === "ba" ? "lg" : "cover"} scroll="inside">
                         <Modal.Dialog>
-                            <form onSubmit={form.handleSubmit(onSubmit, onError)} noValidate>
+                            <form
+                                className="flex min-h-0 flex-1 flex-col"
+                                onSubmit={form.handleSubmit(onSubmit, onError)}
+                                noValidate
+                            >
                                 <Modal.CloseTrigger />
                                 <Modal.Header>
                                     <Modal.Heading>Tambah Persetujuan Bupati</Modal.Heading>
                                 </Modal.Header>
-                                <Modal.Body>
+                                <Modal.Body className="flex flex-col">
                                     {formSelected === "permohonan" ? (
                                         isPengalihan ? (
                                             <ListAvailableNodin
+                                                tahun={Number(tahun)}
                                                 key="nodin"
                                                 onChange={(nodins) =>
                                                     setSelectedNodinIds(nodins.map((e) => e.id))
@@ -336,6 +342,7 @@ export default function PersetujuanBupati() {
                                             />
                                         ) : (
                                             <ListAvailablePermohonan
+                                                tahun={Number(tahun)}
                                                 key="permohonan"
                                                 onChange={(permohonans) =>
                                                     setSelectedPermohonanIds(

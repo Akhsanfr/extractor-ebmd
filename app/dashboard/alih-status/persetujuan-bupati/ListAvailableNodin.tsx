@@ -11,9 +11,8 @@ import { actionGetListAlihStatusBAPenelitianForAvailablePersetujuanBupati } from
 import { AlihStatusNodinContract } from "@/action/alih-status/nodin/contract";
 
 
-export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodins: AlihStatusNodinContract.SelectDTO[]) => void }) {
-    const QUERY_KEY = ["alih-status", "data", "available", "nodin"];
-    const tahun = useStore($year);
+export default memo(function ListAvailableNodin({ onChange, tahun }: { onChange: (Nodins: AlihStatusNodinContract.SelectDTO[]) => void, tahun: number }) {
+    const QUERY_KEY = ["alih-status", "data", "available", "nodin", tahun];
 
     const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -55,15 +54,10 @@ export default memo(function ListAvailableNodin({ onChange }: { onChange: (Nodin
     }, [tahun]);
 
     return (
-        <Table aria-label="Tabel Nodin tersedia">
-            <Table.ScrollContainer>
-                <Table.Content
-                    aria-label="Tabel Nodin tersedia"
-                    selectedKeys={selectedKeys}
-                    selectionMode="multiple"
-                    onSelectionChange={setSelectedKeys}
-                >
-                    <Table.Header>
+        <Table className="min-h-0 flex-1 grid-rows-[minmax(0,1fr)]">
+            <Table.ScrollContainer className="min-h-0 overflow-auto">
+                <Table.Content /* props tetap */>
+                    <Table.Header className="sticky top-0 z-10">
                         <Table.Column className="pe-0">
                             <Checkbox aria-label="Pilih semua" slot="selection">
                                 <Checkbox.Content>

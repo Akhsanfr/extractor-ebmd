@@ -55,8 +55,8 @@ export default memo(function ListAvailableBAST({ onChange }: { onChange: (bast: 
     }, [tahun]);
 
     return (
-        <Table aria-label="Tabel BAST tersedia">
-            <Table.ScrollContainer>
+        <Table aria-label="Tabel BAST tersedia" className="min-h-0 flex-1 grid-rows-[minmax(0,1fr)]">
+            <Table.ScrollContainer className="min-h-0 overflow-auto">
                 <Table.Content
                     aria-label="Tabel BAST tersedia"
                     selectedKeys={selectedKeys}
@@ -89,7 +89,15 @@ export default memo(function ListAvailableBAST({ onChange }: { onChange: (bast: 
                             Perangkat Daerah Tujuan
                         </Table.Column>
                     </Table.Header>
-                    <Table.Body>
+                    <Table.Body renderEmptyState={() => (
+                        <div className="p-4 text-center">
+                            {query.isPending && !query.isError
+                                ? "Memuat data..."
+                                : query.isError
+                                    ? "Gagal memuat data"
+                                    : "Tidak ada data"}
+                        </div>
+                    )}>
                         {data.map((item) => (
                             <Table.Row key={item.id} id={item.id}>
                                 <Table.Cell className="pe-0">

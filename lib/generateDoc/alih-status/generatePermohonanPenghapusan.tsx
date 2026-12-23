@@ -24,7 +24,13 @@ export const generatePermohonanPenghapusan = ({
         return a.suratTanggal.localeCompare(b.suratTanggal);
     }).map((b) => ({
         ...b,
-        suratTanggal: formatTanggal(b.suratTanggal),
+        suratTanggal: b.suratTanggal
+            ? new Date(`${b.suratTanggal}T00:00:00`).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            })
+            : "-",
     }));
 
     const isTunggal = bast.length === 1;
@@ -57,7 +63,11 @@ export const generatePermohonanPenghapusan = ({
             // Persetujuan bupati: tunggal (1 surat)
             "bast-tunggal": isTunggal,
             "bast-nomor": tunggal?.suratNomor ?? "",
-            "bast-tanggal": tunggal?.suratTanggal ?? "",
+            "bast-tanggal": tunggal?.suratTanggal ? new Date(`${tunggal.suratTanggal}T00:00:00`).toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            }) : "",
             "perangkat-daerah-tujuan": bast[0].perangkatDaerahTujuan,
 
             // Persetujuan bupati: jamak (>1 surat)

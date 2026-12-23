@@ -211,16 +211,26 @@ export default function permohonanPenghapusan() {
             />
             <Modal state={state}>
                 <Modal.Backdrop>
-                    <Modal.Container size={formSelected === "ba" ? "lg" : "cover"}>
+                    <Modal.Container size={formSelected === "ba" ? "lg" : "cover"} scroll="inside">
                         <Modal.Dialog>
-                            <form onSubmit={form.handleSubmit(onSubmit, onError)} noValidate>
+                            <form
+                                className="flex min-h-0 flex-1 flex-col"
+                                onSubmit={form.handleSubmit(onSubmit, onError)}
+                                noValidate
+                            >
                                 <Modal.CloseTrigger onPress={handleCloseModal} />
                                 <Modal.Header>
                                     <Modal.Heading>
                                         Tambah Surat Permohonan Penghapusan
                                     </Modal.Heading>
                                 </Modal.Header>
-                                <Modal.Body>
+                                <Modal.Body
+                                    className={
+                                        formSelected === "ba"
+                                            ? "min-h-0 flex-1 overflow-y-auto"          // form: body yang scroll
+                                            : "flex min-h-0 flex-1 flex-col overflow-hidden" // tabel: tabel yang scroll
+                                    }
+                                >
                                     {
                                         formSelected === "permohonan" ? (
                                             <ListAvailableBAST

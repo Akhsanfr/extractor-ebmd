@@ -3,6 +3,7 @@ import { formatRupiah, sumDecimal } from "@/lib/number";
 import { replaceNullWithDash } from "@/lib/array";
 import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
 import { formatTanggalSurat } from "@/lib/date";
+import { getPerangkatDaerahJabatan } from "@/enum/perangkatDaerah";
 
 export const generateBAST = ({
     bast,
@@ -43,6 +44,9 @@ export const generateBAST = ({
             }).format(new Date(tanggal))
             : "TANGGAL SURAT BAST";
 
+    const perangkatDaerahAsalIsPengelola = bast.perangkatDaerahAsal === "Pengelola Barang Milik Daerah";
+    const perangkatDaerahTujuanIsPengelola = bast.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah";
+
     return generateDocument(
         "/template/alih-status/bast.docx",
         `BAST - ${bast.perangkatDaerahAsal} ke ${bast.perangkatDaerahTujuan}`,
@@ -66,15 +70,15 @@ export const generateBAST = ({
             "pengguna-barang-asal-nama": bast.penggunaBarangAsalNama,
             "pengguna-barang-asal-nip": bast.penggunaBarangAsalNIP,
             "pengguna-barang-asal-pangkat": bast.penggunaBarangAsalPangkat,
-            "pengguna-barang-asal-jabatan": bast.perangkatDaerahAsal,
-            "pengguna-barang-asal-jabatan-c": bast.perangkatDaerahAsal.toUpperCase(),
+            "pengguna-barang-asal-jabatan": getPerangkatDaerahJabatan(bast.perangkatDaerahAsal),
+            "pengguna-barang-asal-jabatan-c": getPerangkatDaerahJabatan(bast.perangkatDaerahAsal).toUpperCase(),
 
             // Pihak kedua (tujuan)
             "pengguna-barang-tujuan-nama": bast.penggunaBarangTujuanNama,
             "pengguna-barang-tujuan-nip": bast.penggunaBarangTujuanNIP,
             "pengguna-barang-tujuan-pangkat": bast.penggunaBarangTujuanPangkat,
-            "pengguna-barang-tujuan-jabatan": bast.perangkatDaerahTujuan,
-            "pengguna-barang-tujuan-jabatan-c": bast.perangkatDaerahTujuan.toUpperCase(),
+            "pengguna-barang-tujuan-jabatan": getPerangkatDaerahJabatan(bast.perangkatDaerahTujuan),
+            "pengguna-barang-tujuan-jabatan-c": getPerangkatDaerahJabatan(bast.perangkatDaerahTujuan).toUpperCase(),
 
             // Persetujuan bupati: tunggal (1 surat)
             "persetujuan-bupati-tunggal": isTunggal,
@@ -101,8 +105,14 @@ export const generateBAST = ({
             "total-penyusutan": formatRupiah(sumDecimal(data.map((d) => d.akumulasiPenyusutan))),
             "total-buku": formatRupiah(sumDecimal(data.map((d) => d.nilaiBuku))),
 
-            "selaku-asal" : bast.perangkatDaerahAsal === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
-            "selaku-tujuan" : bast.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
+            "perangkat-daerah-asal-is-non-pengelola": !perangkatDaerahAsalIsPengelola,
+            "perangkat-daerah-tujuan-is-non-pengelola": !perangkatDaerahTujuanIsPengelola,
+            "pengguna-barang-asal-jabatan-bmd": perangkatDaerahAsalIsPengelola ? "Pengelola Barang" : "Pengguna Barang",
+            "pengguna-barang-asal-jabatan-bmd-c": perangkatDaerahAsalIsPengelola ? "Pengelola Barang" : "Pengguna Barang",
+            "pengguna-barang-tujuan-jabatan-bmd": perangkatDaerahTujuanIsPengelola ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
+            "pengguna-barang-tujuan-jabatan-bmd-c": perangkatDaerahTujuanIsPengelola ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
+            "selaku-asal": bast.perangkatDaerahAsal === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
+            "selaku-tujuan": bast.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah" ? "PENGELOLA BARANG" : "PENGGUNA BARANG",
         },
     );
 };

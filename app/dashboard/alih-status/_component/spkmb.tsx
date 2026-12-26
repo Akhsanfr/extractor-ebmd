@@ -63,24 +63,24 @@ export default function DetailSPKMB({
                                         value: data![0].suratTanggal,
                                     }
                                 ],
-                                {
-                                    label: "Perangkat Daerah Asal",
-                                    value: data![0].perangkatDaerahTujuan,
-                                },
-                                [
-                                    {
-                                        label: "Pengguna Barang Asal",
-                                        value: data![0].penggunaBarangTujuanNama,
-                                    },
-                                    {
-                                        label: "Pangkat Pengguna Barang Tujuan",
-                                        value: data![0].penggunaBarangTujuanPangkat,
-                                    }
-                                ],
-                                {
-                                    label: "NIP Pengguna Barang Tujuan",
-                                    value: data![0].penggunaBarangTujuanNIP,
-                                },
+                                // {
+                                //     label: "Perangkat Daerah Asal",
+                                //     value: data![0].perangkatDaerahTujuan,
+                                // },
+                                // [
+                                //     {
+                                //         label: "Pengguna Barang Asal",
+                                //         value: data![0].penggunaBarangTujuanNama,
+                                //     },
+                                //     {
+                                //         label: "Pangkat Pengguna Barang Tujuan",
+                                //         value: data![0].penggunaBarangTujuanPangkat,
+                                //     }
+                                // ],
+                                // {
+                                //     label: "NIP Pengguna Barang Tujuan",
+                                //     value: data![0].penggunaBarangTujuanNIP,
+                                // },
                             ]}
                         />
                     )}
@@ -102,16 +102,16 @@ function RenderTable({
                 header: "No",
                 cell: ({ row }) => row.index + 1,
             }),
-            columnHelper.accessor("perangkatDaerahTujuan", {
-                header: "Perangkat Daerah Tujuan",
+            columnHelper.accessor("perangkatDaerah", {
+                header: "Perangkat Daerah",
                 cell: ({ row }) => (
-                    <TableCellStack columns={[row.original.perangkatDaerahTujuan]} />
+                    <TableCellStack columns={[row.original.perangkatDaerah]} />
                 ),
             }),
-            columnHelper.accessor("penggunaBarangTujuanNama", {
+            columnHelper.accessor("penggunaBarangNama", {
                 header: "Jabatan",
                 cell: ({ row }) => (
-                    <TableCellStack columns={[row.original.penggunaBarangTujuanNama, row.original.penggunaBarangTujuanNIP, row.original.penggunaBarangTujuanPangkat]} />
+                    <TableCellStack columns={[row.original.penggunaBarangNama, row.original.penggunaBarangNIP, row.original.penggunaBarangPangkat]} />
                 ),
             }),
             columnHelper.accessor("isComplete", {

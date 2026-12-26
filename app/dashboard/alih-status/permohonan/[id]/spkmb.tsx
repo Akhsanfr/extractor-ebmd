@@ -29,6 +29,7 @@ import { AlihStatusPermohonanContract } from "@/action/alih-status/permohonan/co
 import DetailSPKMB from "../../_component/spkmb";
 import { generateSPKMB } from "@/lib/generateDoc/alih-status/generateSPKMB";
 import { actionDeleteAlihStatusSpkmb } from "@/action/alih-status/spkmb/action.delete";
+import { AlihStatusType } from "@/enum/alihStatus";
 
 
 export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryResult<AlihStatusPermohonanContract.SelectWithDetailDTO>, queryKey: unknown[] }
@@ -43,14 +44,20 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
         AlihStatusSPKMBContract.SelectDTO | null | undefined
     >(undefined); // undefined = closed, null = create, object = edit
 
-    const availablePerangkatDaerahTujuan: string[] = useMemo(() => {
+
+    // kesediaan menerima : perangkat daerah asal, 
+    // kesediaan menyerahkan : perangkat daerah tujuan
+    const availablePerangkatDaerah: string[] = useMemo(() => {
         if (!query.data) return []
+        if (query.data.permohonan.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA) {
+            return [query.data.permohonan.perangkatDaerahAsal]
+        }
         const list = new Set(query.data.data.map((item) => item.perangkatDaerahTujuan))
         if (list.size == 0) return []
         const listPerangkatDaerah = Array.from(list)
         return listPerangkatDaerah.filter((item) =>
-            item === formTarget?.perangkatDaerahTujuan ||
-            !query.data?.spkmb.find((spkmb) => spkmb.perangkatDaerahTujuan === item)
+            item === formTarget?.perangkatDaerah ||
+            !query.data?.spkmb.find((spkmb) => spkmb.perangkatDaerah === item)
         )
     }, [query.data, formTarget])
 
@@ -105,12 +112,22 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                             item.id === updated.id ? updated : item,
                         );
 
+
+
                 const nextData = old.data.map((item) => {
-                    // data yang perangkatDaerahTujuan-nya cocok -> link ke spkmb ini
-                    if (item.perangkatDaerahTujuan === updated.perangkatDaerahTujuan) {
-                        return item.spkmbId === updated.id
-                            ? item
-                            : { ...item, spkmbId: updated.id };
+                    if (query.data && query.data.permohonan.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA) {
+                        if (item.perangkatDaerahAsal === updated.perangkatDaerah) {
+                            return item.spkmbId === updated.id
+                                ? item
+                                : { ...item, spkmbId: updated.id };
+                        }
+                    } else {
+                        // data yang perangkatDaerahTujuan-nya cocok -> link ke spkmb ini
+                        if (item.perangkatDaerahTujuan === updated.perangkatDaerah) {
+                            return item.spkmbId === updated.id
+                                ? item
+                                : { ...item, spkmbId: updated.id };
+                        }
                     }
                     // data lama yang sebelumnya terhubung ke spkmb ini tapi
                     // perangkatDaerahTujuan-nya udah nggak match (edit case) -> unlink
@@ -131,10 +148,10 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
         isComplete: formTarget?.isComplete ?? false,
         suratNomor: formTarget?.suratNomor ?? `000.2.3.2/     /     /${new Date().getFullYear()}`,
         suratTanggal: formTarget?.suratTanggal ?? null,
-        perangkatDaerahTujuan: formTarget?.perangkatDaerahTujuan ?? "",
-        penggunaBarangTujuanNama: formTarget?.penggunaBarangTujuanNama ?? "",
-        penggunaBarangTujuanPangkat: formTarget?.penggunaBarangTujuanPangkat ?? "",
-        penggunaBarangTujuanNIP: formTarget?.penggunaBarangTujuanNIP ?? "",
+        perangkatDaerah: formTarget?.perangkatDaerah ?? "",
+        penggunaBarangNama: formTarget?.penggunaBarangNama ?? "",
+        penggunaBarangPangkat: formTarget?.penggunaBarangPangkat ?? "",
+        penggunaBarangNIP: formTarget?.penggunaBarangNIP ?? "",
     }), [data, formTarget])
     // 1. Cetak
     const handlePrint = useCallback((spkmbId: number) => {
@@ -294,9 +311,9 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                                 }}
                                 control={form.control}
                                 errors={form.formState.errors}
-                                name="perangkatDaerahTujuan"
+                                name="perangkatDaerah"
                                 label="Tujuan Perangkat Daerah"
-                                options={availablePerangkatDaerahTujuan.map((perangkatDaerah) => ({
+                                options={availablePerangkatDaerah.map((perangkatDaerah) => ({
                                     value: perangkatDaerah,
                                     label: perangkatDaerah,
                                 }))}
@@ -332,14 +349,14 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                             <TextFormField
                                 control={form.control}
                                 errors={form.formState.errors}
-                                name="penggunaBarangTujuanNama"
+                                name="penggunaBarangNama"
                                 label="Nama Pengguna Barang"
                             />
 
                             <SelectFormField
                                 control={form.control}
                                 errors={form.formState.errors}
-                                name="penggunaBarangTujuanPangkat"
+                                name="penggunaBarangPangkat"
                                 label="Jabatan Pengguna Barang"
                                 options={Object.values(PegawaiPangkatGolongan).map((item) => ({
                                     value: item,
@@ -351,7 +368,7 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                             <TextFormField
                                 control={form.control}
                                 errors={form.formState.errors}
-                                name="penggunaBarangTujuanNIP"
+                                name="penggunaBarangNIP"
                                 label="NIP Pengguna Barang"
                                 format="nip"
                             />

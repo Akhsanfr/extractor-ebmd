@@ -154,10 +154,10 @@ export const AlihStatusBASTService = {
         if (permohonan.length === 0) throw new OperationalError("Gagal memuat data Permohonan")
         return {
             tujuan: {
-                nama: spkmb[0].penggunaBarangTujuanNama,
-                pangkat: spkmb[0].penggunaBarangTujuanPangkat,
-                nip: spkmb[0].penggunaBarangTujuanNIP,
-                jabatan: spkmb[0].penggunaBarangTujuanJabatan,
+                nama: spkmb[0].penggunaBarangNama,
+                pangkat: spkmb[0].penggunaBarangPangkat,
+                nip: spkmb[0].penggunaBarangNIP,
+                jabatan: spkmb[0].penggunaBarangJabatan,
             },
             asal: {
                 nama: permohonan[0].penggunaBarangAsalNama,

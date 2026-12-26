@@ -12,7 +12,7 @@ export const generateSPKMB = (value: AlihStatusPermohonanContract.SelectWithDeta
     const filteredSpkmb = spkmb.find(s => s.id === id)
     if (filteredData.length === 0) throw new Error("Data belum tersedia");
     if (!filteredSpkmb) throw new Error("SPKMB belum tersedia");
-    generateDocument("/template/alih-status/spkmb.docx", `SPKMB - ${permohonan.perangkatDaerahAsal} ke ${filteredSpkmb.perangkatDaerahTujuan}`, {
+    generateDocument("/template/alih-status/spkmb.docx", `SPKMB - ${permohonan.perangkatDaerahAsal} ke ${filteredSpkmb.perangkatDaerah}`, {
         "spkmb-nomor": filteredSpkmb.suratNomor,
         "spkmb-tanggal": filteredSpkmb.suratTanggal
             ? new Date(`${filteredSpkmb.suratTanggal}T00:00:00`).toLocaleDateString("id-ID", {
@@ -23,7 +23,7 @@ export const generateSPKMB = (value: AlihStatusPermohonanContract.SelectWithDeta
             : `               ${new Date().getFullYear()}`,
         "perangkat-daerah-asal": permohonan.perangkatDaerahAsal,
         "perangkat-daerah-asal-c": permohonan.perangkatDaerahAsal?.toUpperCase(),
-        "perangkat-daerah-tujuan-c": filteredSpkmb.perangkatDaerahTujuan.toUpperCase(),
+        "perangkat-daerah-tujuan-c": filteredSpkmb.perangkatDaerah.toUpperCase(),
         "data": filteredData.map((item, index) => (replaceNullWithDash({
             ...item,
             no: index + 1,
@@ -31,11 +31,11 @@ export const generateSPKMB = (value: AlihStatusPermohonanContract.SelectWithDeta
             akumulasiPenyusutan: formatRupiah(item.akumulasiPenyusutan),
             nilaiBuku: formatRupiah(item.nilaiBuku),
         }))),
-        "pengguna-barang-tujuan-nama": filteredSpkmb.penggunaBarangTujuanNama,
-        "pengguna-barang-tujuan-nip": filteredSpkmb.penggunaBarangTujuanNIP,
-        "pengguna-barang-tujuan-pangkat": filteredSpkmb.penggunaBarangTujuanPangkat,
-        "pengguna-barang-tujuan-jabatan": getPerangkatDaerahJabatan(filteredSpkmb.perangkatDaerahTujuan),
-        "pengguna-barang-tujuan-jabatan-c": getPerangkatDaerahJabatan(filteredSpkmb.perangkatDaerahTujuan).toUpperCase(),
+        "pengguna-barang-tujuan-nama": filteredSpkmb.penggunaBarangNama,
+        "pengguna-barang-tujuan-nip": filteredSpkmb.penggunaBarangNIP,
+        "pengguna-barang-tujuan-pangkat": filteredSpkmb.penggunaBarangPangkat,
+        "pengguna-barang-tujuan-jabatan": getPerangkatDaerahJabatan(filteredSpkmb.perangkatDaerah),
+        "pengguna-barang-tujuan-jabatan-c": getPerangkatDaerahJabatan(filteredSpkmb.perangkatDaerah).toUpperCase(),
         "total-data": filteredData.length,
         "total-perolehan": formatRupiah(sumDecimal(filteredData.map(d => d.nilaiPerolehan))),
         "total-penyusutan": formatRupiah(sumDecimal(filteredData.map(d => d.akumulasiPenyusutan))),

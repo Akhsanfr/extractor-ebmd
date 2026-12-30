@@ -9,7 +9,7 @@ import { actionGetListAlihStatusBAPenelitianForAvailablePersetujuanBupati } from
 import { AlihStatusNodinContract } from "@/action/alih-status/nodin/contract";
 
 type Props = {
-    onChange: (nodins: AlihStatusNodinContract.SelectDTO[]) => void;
+    onChange: (ids: number[]) => void;
     tahun: number;
 };
 
@@ -33,7 +33,7 @@ export default memo(function ListAvailableNodin({ onChange, tahun }: Props) {
 
     const handleSelectionChange = (keys: Selection) => {
         setSelectedKeys(keys);
-        onChange(keys === "all" ? data : data.filter((row) => keys.has(row.id)));
+        onChange(keys === "all" ? data.map(d => d.id) : data.filter((row) => keys.has(row.id)).map(d => d.id));
     };
 
     // reset seleksi di child dan parent kalau tahun berganti

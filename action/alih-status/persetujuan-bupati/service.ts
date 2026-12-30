@@ -7,9 +7,13 @@ import { AlihStatusPermohonanRepository } from "../permohonan/repository";
 import { AlihStatusBAPenelitianRepository } from "../ba-penelitian/repository";
 import { AlihStatusNodinRepository } from "../nodin/repository";
 import { AlihStatusTrackingRepository } from "../tracking/repository";
-import { AlihStatusTrackingSourceType } from "@/enum/alihStatus";
+import { AlihStatusTrackingSourceType, AlihStatusType } from "@/enum/alihStatus";
 import { BerkasService } from "@/action/berkas/berkas.service";
 import { AlihStatusTrackingContract } from "../tracking/contract";
+import { OperationalError } from "@/action/actionResponse";
+import { AlihStatusSpkmbRepository } from "../spkmb/repository";
+import { AlihStatusSPKMBContract } from "../spkmb/contract";
+import { AlihStatusPermohonanContract } from "../permohonan/contract";
 const persetujuanBupatiBerkasScope = (id: number) =>
     ["alih-status", "persetujuan-bupati", id] as const;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -31,8 +35,19 @@ export const AlihStatusPersetujuanBupatiService = {
 
         const data = await AlihStatusDataRepository.find(db, { persetujuanBupatiId: [id] });
 
+
+        // Pilih salah satu
+        // Penyerahan : SPKMB
+        // ALih Status : Permohonan
+        let spkmb: AlihStatusSPKMBContract.SelectDTO[] = [];
+        if (persetujuanBupati.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA) {
+            const spkmbIds = [...new Set(data.map(e => e.spkmbId))].filter((id): id is number => id !== null && id !== undefined);
+            spkmb = await AlihStatusSpkmbRepository.findByIds(db, spkmbIds);
+        }
         const permohonanIds = [...new Set(data.map(e => e.permohonanId))].filter((id): id is number => id !== null && id !== undefined);
         const permohonan = await AlihStatusPermohonanRepository.findByIds(db, permohonanIds);
+
+
 
         const BAPenelitianIds = [...new Set(data.map(e => e.BAPenelitianId))].filter((id): id is number => id !== null && id !== undefined);
         const BAPenelitian = await AlihStatusBAPenelitianRepository.findByIds(db, BAPenelitianIds);
@@ -44,13 +59,16 @@ export const AlihStatusPersetujuanBupatiService = {
             sourceId: id,
             sourceType: AlihStatusTrackingSourceType.ALIH_STATUS_PERSETUJUAN_BUPATI
         })
+
+
         return {
             tracking,
             persetujuanBupati,
             permohonan,
             data,
             BAPenelitian,
-            nodin
+            nodin,
+            spkmb
         };
     },
     async getForAvailableBAST(userId: string, tahun: number): Promise<AlihStatusPersetujuanBupatiContract.SelectDTO[]> {
@@ -84,6 +102,31 @@ export const AlihStatusPersetujuanBupatiService = {
             "alih-status": ["update"]
         });
         return await AlihStatusPersetujuanBupatiRepository.update(db, { ...data, updatedAt: new Date(), updatedBy: userId });
+    },
+
+    async attachData(data: AlihStatusPersetujuanBupatiContract.AttachDTO, userId: string) {
+        await verifyPermissions(userId, {
+            "alih-status": ["update"]
+        });
+        return await db.transaction(async tx => {
+            const updatedDataIds = await AlihStatusDataRepository.link(tx, data.dataIds, { persetujuanBupatiId: data.persetujuanId })
+            if (updatedDataIds.length < data.dataIds.length) {
+                console.error(`Attach Data Failed :: Gagal menambahkan Persetujuan Bupati :: Data ID:${data.dataIds.filter(id => !updatedDataIds.includes(id))}`)
+                throw new OperationalError("Gagal memperbarui data, beberapa data mungkin sudah terhapus atau sedang dalam proses lain")
+            }
+        })
+    },
+    async detachData(data: AlihStatusPersetujuanBupatiContract.DetachDTO, userId: string) {
+        await verifyPermissions(userId, {
+            "alih-status": ["update"]
+        });
+        return await db.transaction(async tx => {
+            const updatedDataIds = await AlihStatusDataRepository.unlink(tx, data.dataIds, { persetujuanBupatiId: data.persetujuanId })
+            if (updatedDataIds.length < data.dataIds.length) {
+                console.error(`Detach Data Failed :: Gagal melepas Persetujuan Bupati :: Data ID:${data.dataIds.filter(id => !updatedDataIds.includes(id))}`)
+                throw new OperationalError("Gagal memperbarui data, beberapa data mungkin sudah terhapus atau sedang dalam proses lain")
+            }
+        })
     },
 
     async remove(

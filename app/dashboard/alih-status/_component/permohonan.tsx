@@ -13,6 +13,7 @@ import {
     Chip,
     Pagination,
     Link,
+    linkVariants,
 } from "@heroui/react";
 import {
     createColumnHelper,
@@ -37,6 +38,7 @@ import Loading from "@/component/loading";
 import { AlihStatusPermohonanContract } from "@/action/alih-status/permohonan/contract";
 import { PerangkatDaerah } from "@/enum/perangkatDaerah";
 import { AlihStatusType } from "@/enum/alihStatus";
+import NextLink from "next/link";
 
 const features = tableFeatures({
     columnSizingFeature,
@@ -66,7 +68,7 @@ export default function DetailPermohonan({
     rowAction?: (row: AlihStatusPermohonanContract.SelectDTO) => void;
     shouldTable?: boolean
 }) {
-
+    const slots = linkVariants();
     const isJamak = (data?.length ?? 0) > 1;
     // Pada mode tabel, data kosong (mis. hasil filter) tetap ditampilkan sebagai tabel
     // dengan baris "Tidak ada data", bukan alert "belum ada dokumen".
@@ -96,7 +98,13 @@ export default function DetailPermohonan({
                     ) : (
                         <Description
                             items={[[
-                                { label: "ID", value: `# ${data![0].id}` },
+                                {
+                                    label: "ID", value: <NextLink
+                                        className={slots.base()}
+                                        href={`/dashboard/alih-status/permohonan/${data![0].id}`}
+
+                                    ># {data![0].id}<Link.Icon className={slots.icon()} /></NextLink>
+                                },
                                 { label: "Tahun", value: data![0].tahun }
                             ], [
                                 { label: "Jenis Alih Status", value: data![0].alihStatusType },
@@ -377,7 +385,7 @@ function RenderTable({
             columnHelper.accessor("id", {
                 header: (ctx) => <ColumnHeaderFilter title="ID" column={ctx.column} />,
                 size: 25,
-                cell: (ctx) => <Link  href={`/dashboard/alih-status/permohonan/${ctx.row.original.id}`}>
+                cell: (ctx) => <Link href={`/dashboard/alih-status/permohonan/${ctx.row.original.id}`}>
                     # {ctx.row.original.id}
                 </Link>,
                 filterFn: "includesString",

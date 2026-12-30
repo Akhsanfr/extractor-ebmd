@@ -2,7 +2,7 @@ import { generateDocument } from "..";
 import { formatRupiah, sumDecimal } from "@/lib/number";
 import { replaceNullWithDash } from "@/lib/array";
 import { AlihStatusBASTContract } from "@/action/alih-status/bast/contract";
-import { formatTanggalSurat } from "@/lib/date";
+import { formatTanggalSurat, parseTanggalSuratKeKata } from "@/lib/date";
 import { getPerangkatDaerahJabatan } from "@/enum/perangkatDaerah";
 
 export const generateBAST = ({
@@ -11,7 +11,7 @@ export const generateBAST = ({
     data,
 }: AlihStatusBASTContract.SelectWithDetailDTO) => {
 
-    const tanggalBast = bast.suratTanggal !== null ? formatTanggalSurat(bast.suratTanggal) : null;
+    const tanggalBast = bast.suratTanggal !== null ? parseTanggalSuratKeKata(bast.suratTanggal) : null;
 
     const persetujuan = persetujuanBupati.sort((a, b) => {
         if (!a.suratTanggal && !b.suratTanggal) return 0;
@@ -35,15 +35,6 @@ export const generateBAST = ({
     const isJamak = persetujuan.length > 1;
     const tunggal = isTunggal ? persetujuan[0] : null;
 
-    const formatTanggal = (tanggal: string | null) =>
-        tanggal
-            ? new Intl.DateTimeFormat("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-            }).format(new Date(tanggal))
-            : "TANGGAL SURAT BAST";
-
     const perangkatDaerahAsalIsPengelola = bast.perangkatDaerahAsal === "Pengelola Barang Milik Daerah";
     const perangkatDaerahTujuanIsPengelola = bast.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah";
 
@@ -58,7 +49,7 @@ export const generateBAST = ({
             "bast-bulan": tanggalBast?.bulan ?? "BULAN",
             "bast-tahun": tanggalBast?.tahun ?? `TAHUN (Maksimal 30 hari sejak ${persetujuan[0].suratTanggal})`,
 
-            "bast-tanggal": formatTanggal(bast.suratTanggal),
+            "bast-tanggal": formatTanggalSurat(bast.suratTanggal, "TANGGAL BAST"),
 
             // Perangkat daerah
             "perangkat-daerah-asal": bast.perangkatDaerahAsal,

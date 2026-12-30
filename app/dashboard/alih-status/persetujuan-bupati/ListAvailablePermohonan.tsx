@@ -5,11 +5,10 @@ import type { Selection } from "@heroui/react";
 import { Checkbox, Table } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useState } from "react";
-import { AlihStatusNodinContract } from "@/action/alih-status/nodin/contract";
 import { actionGetListAlihStatusPermohonanForAvailablePersetujuanBupati } from "@/action/alih-status/permohonan/action.read";
 
 type Props = {
-    onChange: (nodins: AlihStatusNodinContract.SelectDTO[]) => void;
+    onChange: (ids: number[]) => void;
     tahun: number;
 };
 
@@ -33,7 +32,7 @@ export default memo(function ListAvailablePermohonan({ onChange, tahun }: Props)
 
     const handleSelectionChange = (keys: Selection) => {
         setSelectedKeys(keys);
-        onChange(keys === "all" ? data : data.filter((row) => keys.has(row.id)));
+        onChange(keys === "all" ? data.map((item) => item.id) : data.filter((row) => keys.has(row.id)).map((item) => item.id));
     };
 
     // reset seleksi di child dan parent kalau tahun berganti

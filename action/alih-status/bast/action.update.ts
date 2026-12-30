@@ -18,7 +18,7 @@ export async function actionEditAlihStatusBAST(
         return {
             success: true,
             data: await AlihStatusBASTService.update(validated, session.user.id),
-            message: "Persetujuan BAST alih status berhasil diperbarui.",
+            message: "BAST alih status berhasil diperbarui.",
         };
     } catch (err) {
         return handleActionError(err, "actionEditAlihStatusBAST");
@@ -36,7 +36,7 @@ export async function actionEditIsDoneAlihStatusBAST(
         return {
             success: true,
             data: undefined,
-            message: "Persetujuan BAST alih status berhasil diperbarui.",
+            message: "BAST alih status berhasil diperbarui.",
         };
     } catch (err) {
         return handleActionError(err, "actionEditIsDoneAlihStatusBAST");

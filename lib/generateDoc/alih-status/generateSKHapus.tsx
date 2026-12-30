@@ -34,6 +34,8 @@ export const generateSKHapus = ({
 
     const byTanggal = <T extends SuratBerTanggal>(a: T, b: T) =>
         new Date(a.suratTanggal!).getTime() - new Date(b.suratTanggal!).getTime();
+    const byPerangkatDaerahAsal = <T extends { perangkatDaerahAsal: string | null }>(a: T, b: T) =>
+        a.perangkatDaerahAsal?.localeCompare(b.perangkatDaerahAsal ?? "") ?? 0;
 
     const persetujuanPenyerahan = persetujuanBupati.filter(
         (s) => s.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA,
@@ -68,6 +70,7 @@ export const generateSKHapus = ({
             .map((p) => `Surat Persetujuan Bupati Nomor ${p.suratNomor} Tanggal ${formatTanggal(p.suratTanggal!)} Perihal ${p.suratHal}`),
         ...[...bast]
             .sort(byTanggal)
+            .sort(byPerangkatDaerahAsal)
             .map((b) => `Berita Acara Serah Terima antara ${b.perangkatDaerahAsal} dengan ${b.perangkatDaerahTujuan} Nomor ${b.suratNomor} Tanggal ${formatTanggal(b.suratTanggal!)}`),
     ];
 

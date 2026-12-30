@@ -55,7 +55,7 @@ export const AlihStatusDataService = {
         await db.transaction(async (tx) => {
             for (let i = 0; i < validated.length; i += CHUNK_SIZE) {
                 const chunk = validated.slice(i, i + CHUNK_SIZE);
-                await AlihStatusDataRepository.insert(tx, chunk.map((c) => ({ ...c, permohonanId: data.permohonanId, createdAt: new Date(), createdBy: userId })));
+                await AlihStatusDataRepository.insert(tx, chunk.map((c) => ({ ...c, tahun: data.tahun, permohonanId: data.permohonanId, createdAt: new Date(), createdBy: userId })));
             }
         })
     },

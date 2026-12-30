@@ -44,3 +44,32 @@ export async function actionEditIsDoneAlihStatusPersetujuanBupati(
         return handleActionError(err, "actionEditIsDoneAlihStatusPersetujuanBupati");
     }
 }
+
+export async function actionEditAlihStatusPersetujuanBupatiAttachData(data: AlihStatusPersetujuanBupatiContract.AttachDTO): Promise<ActionResponse<undefined>> {
+    try {
+        const session = await auth.api.getSession({ headers: await headers() });
+        if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+        await AlihStatusPersetujuanBupatiService.attachData(data, session.user.id)
+        return {
+            success: true,
+            data: undefined,
+            message: "Permohonan berhasil ditambahkan ke persetujuan bupati alih status.",
+        };
+    } catch (error) {
+        return handleActionError(error, "actionEditAlihStatusPersetujuanBupatiAttachData");
+    }
+}
+export async function actionEditAlihStatusPersetujuanBupatiDetachData(data: AlihStatusPersetujuanBupatiContract.DetachDTO): Promise<ActionResponse<undefined>> {
+    try {
+        const session = await auth.api.getSession({ headers: await headers() });
+        if (!session) throw new OperationalError("Maaf, Kamu harus login dahulu.");
+        await AlihStatusPersetujuanBupatiService.detachData(data, session.user.id)
+        return {
+            success: true,
+            data: undefined,
+            message: "Permohonan berhasil dihapus dari persetujuan bupati alih status.",
+        };
+    } catch (error) {
+        return handleActionError(error, "actionEditAlihStatusPersetujuanBupatiDetachData");
+    }
+}

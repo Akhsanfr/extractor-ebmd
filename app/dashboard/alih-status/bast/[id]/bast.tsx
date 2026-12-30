@@ -107,7 +107,7 @@ export default function AlihStatusBAST({ query, queryKey }: { query: UseQueryRes
                 schema={AlihStatusBASTContract.create}
                 createAction={actionCreateAlihStatusBAST}
                 editAction={actionEditAlihStatusBAST}
-                label="Persetujuan Bupati"
+                label="BAST"
                 onClose={async () => {
                     setFormTarget(undefined);
                 }}

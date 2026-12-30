@@ -7,6 +7,7 @@ import { AlihStatusBAPenelitianContract } from "../ba-penelitian/contract";
 import { AlihStatusPermohonanContract } from "../permohonan/contract";
 import { AlihStatusNodinContract } from "../nodin/contract";
 import { AlihStatusTrackingContract } from "../tracking/contract";
+import { AlihStatusSPKMBContract } from "../spkmb/contract";
 
 export const AlihStatusPersetujuanBupatiContract = {
     query: z.object({
@@ -21,6 +22,7 @@ export const AlihStatusPersetujuanBupatiContract = {
         data: AlihStatusDataContract.select.array(),
         BAPenelitian: AlihStatusBAPenelitianContract.select.array(),
         permohonan: AlihStatusPermohonanContract.select.array(),
+        spkmb: AlihStatusSPKMBContract.select.array(),
         tracking: AlihStatusTrackingContract.select.array()
     }),
 
@@ -58,7 +60,15 @@ export const AlihStatusPersetujuanBupatiContract = {
     resultAddBerkas: z.object({
         tracking: AlihStatusTrackingContract.select,
         isDone: z.boolean()
-    })
+    }),
+    attach: z.object({
+        persetujuanId: z.number().int().positive(),
+        dataIds: z.number().int().positive().array(),
+    }),
+    detach: z.object({
+        persetujuanId: z.number().int().positive(),
+        dataIds: z.number().int().positive().array(),
+    }),
 };
 
 export namespace AlihStatusPersetujuanBupatiContract {
@@ -72,4 +82,6 @@ export namespace AlihStatusPersetujuanBupatiContract {
     export type DeleteDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.delete>;
     export type RemoveDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.remove>;
     export type ResultAddBerkasDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.resultAddBerkas>;
+    export type AttachDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.attach>;
+    export type DetachDTO = z.infer<typeof AlihStatusPersetujuanBupatiContract.detach>;
 }

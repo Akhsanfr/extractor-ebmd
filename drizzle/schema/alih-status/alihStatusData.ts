@@ -41,7 +41,7 @@ export const alihStatusDataTable = snakeCase.table(
 
         keterangan: text(),
 
-        perangkatDaerahAsal: text(),
+        perangkatDaerahAsal: text().notNull(),
         perangkatDaerahTujuan: text("perangkat_daerah_tujuan").notNull(),
 
         spkmbId: integer()
@@ -84,7 +84,7 @@ export const alihStatusDataTable = snakeCase.table(
                 onDelete: "set null",
             }),
 
-        tahun: integer(),
+        tahun: integer().notNull(),
         createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
         createdBy: text("created_by").references(() => userTable.id),
         updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),

@@ -336,18 +336,16 @@ export default function PersetujuanBupati() {
                                             <ListAvailableNodin
                                                 tahun={Number(tahun)}
                                                 key="nodin"
-                                                onChange={(nodins) =>
-                                                    setSelectedNodinIds(nodins.map((e) => e.id))
+                                                onChange={(ids) =>
+                                                    setSelectedNodinIds(ids)
                                                 }
                                             />
                                         ) : (
                                             <ListAvailablePermohonan
                                                 tahun={Number(tahun)}
                                                 key="permohonan"
-                                                onChange={(permohonans) =>
-                                                    setSelectedPermohonanIds(
-                                                        permohonans.map((e) => e.id),
-                                                    )
+                                                onChange={(ids) =>
+                                                    setSelectedPermohonanIds(ids)
                                                 }
                                             />
                                         )

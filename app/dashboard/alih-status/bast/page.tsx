@@ -202,16 +202,10 @@ export default function BAST() {
     const fillPenggunaBarang = async (row: AlihStatusDataContract.SelectDTO | undefined) => {
         if (!row) return;
 
-        console.log("fillPenggunaBarang", selectedPerangkatDaerahPair?.perangkatDaerahTujuan);
         const isTujuanPengelola =
             selectedPerangkatDaerahPair?.perangkatDaerahTujuan === "Pengelola Barang Milik Daerah";
-
-        if (isTujuanPengelola) {
-            form.setValue("penggunaBarangTujuanNama", PEJABAT_PENGELOLA.nama);
-            form.setValue("penggunaBarangTujuanNIP", PEJABAT_PENGELOLA.nip);
-            form.setValue("penggunaBarangTujuanPangkat", PEJABAT_PENGELOLA.pangkat);
-            form.setValue("penggunaBarangTujuanJabatan", ""); // bersihkan nilai lama
-        }
+        const isDariPengelola =
+            selectedPerangkatDaerahPair?.perangkatDaerahAsal === "Pengelola Barang Milik Daerah";
 
         const { permohonanId, spkmbId } = row;
         if (permohonanId == null || spkmbId == null) {
@@ -228,12 +222,21 @@ export default function BAST() {
 
             const { asal, tujuan } = res.data;
 
-            form.setValue("penggunaBarangAsalNama", asal.nama ?? "");
-            form.setValue("penggunaBarangAsalNIP", asal.nip ?? "");
-            form.setValue("penggunaBarangAsalPangkat", asal.pangkat ?? "");
-            form.setValue("penggunaBarangAsalJabatan", asal.jabatan ?? "");
+            if (isDariPengelola) {
+                form.setValue("penggunaBarangAsalNama", PEJABAT_PENGELOLA.nama);
+                form.setValue("penggunaBarangAsalNIP", PEJABAT_PENGELOLA.nip);
+                form.setValue("penggunaBarangAsalPangkat", PEJABAT_PENGELOLA.pangkat);
+            } else {
+                form.setValue("penggunaBarangAsalNama", asal.nama ?? "");
+                form.setValue("penggunaBarangAsalNIP", asal.nip ?? "");
+                form.setValue("penggunaBarangAsalPangkat", asal.pangkat ?? "");
+            }
 
-            if (!isTujuanPengelola) {
+            if (isTujuanPengelola) {
+                form.setValue("penggunaBarangTujuanNama", PEJABAT_PENGELOLA.nama);
+                form.setValue("penggunaBarangTujuanNIP", PEJABAT_PENGELOLA.nip);
+                form.setValue("penggunaBarangTujuanPangkat", PEJABAT_PENGELOLA.pangkat);
+            } else {
                 form.setValue("penggunaBarangTujuanNama", tujuan.nama);
                 form.setValue("penggunaBarangTujuanNIP", tujuan.nip);
                 form.setValue("penggunaBarangTujuanPangkat", tujuan.pangkat);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import {
     Button,
     toast,
@@ -14,7 +14,7 @@ import { actionDeleteAlihStatusPermohonan } from "@/action/alih-status/permohona
 import { actionGetListAlihStatusPermohonan } from "@/action/alih-status/permohonan/action.read";
 import { actionCreateAlihStatusPermohonan } from "@/action/alih-status/permohonan/action.create";
 import { actionEditAlihStatusPermohonan } from "@/action/alih-status/permohonan/action.update";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { EntityFormModal } from "../_component/entityFormModal";
 import { AutocompleteFormField, SelectFormField, TextFormField } from "../_component/formField";
@@ -25,6 +25,15 @@ import { PegawaiPangkatGolongan } from "@/enum/user";
 import DetailPermohonan from "../_component/permohonan";
 import { PerangkatDaerah } from "@/enum/perangkatDaerah";
 
+
+const DEFAULT_TYPE = AlihStatusType.PENGALIHAN_STATUS_PENGGUNAAN;
+const DEFAULT_STATUS: StatusFilter = "all";
+
+const parseType = (value: string | null): AlihStatusType =>
+    Object.values(AlihStatusType).find((t) => t === value) ?? DEFAULT_TYPE;
+
+const parseStatus = (value: string | null): StatusFilter =>
+    STATUS_OPTIONS.find((o) => o.id === value)?.id ?? DEFAULT_STATUS;
 type StatusFilter = "all" | "done" | "pending";
 
 const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
@@ -33,12 +42,31 @@ const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
     { id: "pending", label: "Belum Selesai" },
 ];
 
-export default function PageGroupAlihStatus() {
+function PageGroupAlihStatusContent() {
     const tahun = useStore($year);
     const queryClient = useQueryClient();
     const router = useRouter();
-    const [alihStatusType, setAlihStatusType] = useState<AlihStatusType>(AlihStatusType.PENGALIHAN_STATUS_PENGGUNAAN)
-    const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+
+    const alihStatusType = parseType(searchParams.get("jenis"));
+    const statusFilter = parseStatus(searchParams.get("status"));
+
+    const setParam = (key: string, value: string, defaultValue: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        if (value === defaultValue) params.delete(key);
+        else params.set(key, value);
+
+        const qs = params.toString();
+        // Update URL tanpa request ke server; useSearchParams tetap ikut berubah
+        window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
+    };
+
+    const setAlihStatusType = (value: AlihStatusType) =>
+        setParam("jenis", value, DEFAULT_TYPE);
+
+    const setStatusFilter = (value: StatusFilter) =>
+        setParam("status", value, DEFAULT_STATUS);
 
     const queryKey = ["alih-status", "permohonan", tahun, alihStatusType];
 
@@ -289,5 +317,12 @@ export default function PageGroupAlihStatus() {
             </EntityFormModal>
         )}
     </>
+    );
+}
+export default function PageGroupAlihStatus() {
+    return (
+        <Suspense fallback={null}>
+            <PageGroupAlihStatusContent />
+        </Suspense>
     );
 }

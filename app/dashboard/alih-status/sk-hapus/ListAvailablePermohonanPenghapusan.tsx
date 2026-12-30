@@ -55,7 +55,7 @@ async function fetchRows(source: SKHapusSource, tahun: number): Promise<Availabl
         perangkatDaerahAsal: d.perangkatDaerahAsal ?? null,
         suratNomor: d.suratNomor ?? null,
         suratTanggal: d.suratTanggal ?? null,
-    }));
+    })).sort((a, b) => a.perangkatDaerahAsal.localeCompare(b.perangkatDaerahAsal));
 }
 
 const SourceTable = memo(function SourceTable({

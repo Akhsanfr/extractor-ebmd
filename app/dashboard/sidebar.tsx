@@ -82,6 +82,8 @@ interface MenuItem {
     allowedRoles?: UserRole[];
     disAllowRoles?: UserRole[];
     children?: MenuItem[];
+    /** Tampilkan garis pemisah di atas item ini (level 1 maupun level 2). */
+    separatorBefore?: boolean;
 }
 
 // Setiap item punya ikon yang berbeda, supaya di mode minimise (icon only)
@@ -100,6 +102,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
         label: "Penetapan Status Penggunaan",
         icon: FileCheck2,
         allowedRoles: [UserRole.ADMIN],
+        separatorBefore: true,
         children: [
             {
                 label: "Permohonan",
@@ -115,12 +118,12 @@ const ALL_MENU_ITEMS: MenuItem[] = [
         allowedRoles: [UserRole.ADMIN],
         children: [
             { label: "Rekap Data", path: "/dashboard/alih-status/data", icon: Database, allowedRoles: [UserRole.ADMIN] },
-            { label: "Permohonan", path: "/dashboard/alih-status/permohonan", icon: FileText, allowedRoles: [UserRole.ADMIN] },
+            { label: "Permohonan", path: "/dashboard/alih-status/permohonan", icon: FileText, allowedRoles: [UserRole.ADMIN], separatorBefore: true },
             { label: "BA Penelitian", path: "/dashboard/alih-status/ba-penelitian", icon: ClipboardCheck, allowedRoles: [UserRole.ADMIN] },
             { label: "Nota Dinas", path: "/dashboard/alih-status/nota-dinas", icon: FileSignature, allowedRoles: [UserRole.ADMIN] },
             { label: "Persetujuan Bupati", path: "/dashboard/alih-status/persetujuan-bupati", icon: BadgeCheck, allowedRoles: [UserRole.ADMIN] },
             { label: "BAST", path: "/dashboard/alih-status/bast", icon: PackageCheck, allowedRoles: [UserRole.ADMIN] },
-            { label: "Permohonan Penghapusan", path: "/dashboard/alih-status/permohonan-penghapusan", icon: FileX, allowedRoles: [UserRole.ADMIN] },
+            { label: "Permohonan Penghapusan", path: "/dashboard/alih-status/permohonan-penghapusan", icon: FileX, allowedRoles: [UserRole.ADMIN], separatorBefore: true },
             { label: "SK Hapus", path: "/dashboard/alih-status/sk-hapus", icon: Trash2, allowedRoles: [UserRole.ADMIN] },
         ],
     },
@@ -165,14 +168,22 @@ function canAccessMenuItem(item: Pick<MenuItem, "allowedRoles" | "disAllowRoles"
 /**
  * Filter seluruh tree berdasarkan role, sekali saja di awal.
  * Grup yang semua anaknya terfilter ikut dibuang, jadi tidak ada grup kosong.
+ * Separator milik item yang tersembunyi diteruskan ke item terlihat berikutnya.
  */
 function filterMenu(items: MenuItem[], roles: UserRole[]): MenuItem[] {
-    return items.flatMap((item) => {
-        if (!canAccessMenuItem(item, roles)) return [];
-        if (!item.children) return [item];
+    let pendingSeparator = false;
 
-        const children = filterMenu(item.children, roles);
-        return children.length > 0 ? [{ ...item, children }] : [];
+    return items.flatMap((item) => {
+        pendingSeparator ||= !!item.separatorBefore;
+
+        if (!canAccessMenuItem(item, roles)) return [];
+
+        const children = item.children && filterMenu(item.children, roles);
+        if (children && children.length === 0) return [];
+
+        const result: MenuItem = { ...item, children, separatorBefore: pendingSeparator };
+        pendingSeparator = false;
+        return [result];
     });
 }
 
@@ -299,17 +310,23 @@ export default function SideBar({ user, isCollapsed, onCloseMobile, onToggleColl
                             <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-muted">Menu</p>
                         )}
 
-                        {menu.map((item) =>
-                            isCollapsed ? (
-                                item.children ? (
-                                    <RailGroup key={item.label} item={item} isActive={isActive} onNavigate={navigate} />
+                        {menu.map((item, index) => (
+                            <React.Fragment key={item.label}>
+                                {item.separatorBefore && index > 0 && (
+                                    <Separator className={cn("shrink-0", isCollapsed ? "w-8" : "my-1")} />
+                                )}
+
+                                {isCollapsed ? (
+                                    item.children ? (
+                                        <RailGroup item={item} isActive={isActive} onNavigate={navigate} />
+                                    ) : (
+                                        <RailButton item={item} active={isActive(item.path)} onNavigate={navigate} />
+                                    )
                                 ) : (
-                                    <RailButton key={item.label} item={item} active={isActive(item.path)} onNavigate={navigate} />
-                                )
-                            ) : (
-                                <ExpandedItem key={item.label} item={item} isActive={isActive} onNavigate={navigate} />
-                            ),
-                        )}
+                                    <ExpandedItem item={item} isActive={isActive} onNavigate={navigate} />
+                                )}
+                            </React.Fragment>
+                        ))}
                     </nav>
 
                     <Separator className="shrink-0" />
@@ -430,14 +447,16 @@ function ExpandedItem({ item, isActive, onNavigate, depth = 0 }: ItemProps & { d
                     {/* inert: anak yang tertutup tidak bisa difokus lewat keyboard */}
                     <div className="overflow-hidden" inert={!open}>
                         <div className="ml-[1.375rem] mt-1 flex flex-col gap-0.5 border-l border-separator pl-2">
-                            {item.children!.map((child) => (
-                                <ExpandedItem
-                                    key={child.label}
-                                    item={child}
-                                    isActive={isActive}
-                                    onNavigate={onNavigate}
-                                    depth={depth + 1}
-                                />
+                            {item.children!.map((child, index) => (
+                                <React.Fragment key={child.label}>
+                                    {child.separatorBefore && index > 0 && <Separator className="my-1 shrink-0" />}
+                                    <ExpandedItem
+                                        item={child}
+                                        isActive={isActive}
+                                        onNavigate={onNavigate}
+                                        depth={depth + 1}
+                                    />
+                                </React.Fragment>
                             ))}
                         </div>
                     </div>
@@ -519,8 +538,11 @@ function RailGroup({ item, isActive, onNavigate }: ItemProps) {
             </Tooltip>
 
             <div className="flex shrink-0 flex-col items-center gap-1 rounded-2xl bg-default/40 p-1.5">
-                {leaves.map((leaf) => (
-                    <RailButton key={leaf.label} item={leaf} small active={isActive(leaf.path)} onNavigate={onNavigate} />
+                {leaves.map((leaf, index) => (
+                    <React.Fragment key={leaf.label}>
+                        {leaf.separatorBefore && index > 0 && <Separator className="w-6 shrink-0" />}
+                        <RailButton item={leaf} small active={isActive(leaf.path)} onNavigate={onNavigate} />
+                    </React.Fragment>
                 ))}
             </div>
         </div>

@@ -3,21 +3,9 @@ import { angkaKeKata, formatRupiah, sumDecimal } from "@/lib/number";
 import { replaceNullWithDash } from "@/lib/array";
 import { AlihStatusPersetujuanBupatiContract } from "@/action/alih-status/persetujuan-bupati/contract";
 import { AlihStatusType } from "@/enum/alihStatus";
-import { formatTanggalSurat } from "@/lib/date";
 import { joinDenganDan } from "@/lib/text";
 import { PerangkatDaerah, PerangkatDaerahJabatan } from "@/enum/perangkatDaerah";
-type SuratBerTanggal = {
-    id: number | string;
-    suratTanggal: Date | string | null | undefined;
-};
-const formatTanggal = (tanggal: string | null, fallback: string) =>
-    tanggal
-        ? new Intl.DateTimeFormat("id-ID", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-        }).format(new Date(`${tanggal}T00:00:00`))
-        : fallback;
+import { formatTanggalSurat } from "@/lib/date";
 
 export const generatePersetujuanBupati = ({
     persetujuanBupati,
@@ -57,7 +45,7 @@ export const generatePersetujuanBupati = ({
         })
         .map((n) => ({
             "nodin-nomor": n.suratNomor,
-            "nodin-tanggal": formatTanggal(n.suratTanggal, "TANGGAL NOTA DINAS"),
+            "nodin-tanggal": formatTanggalSurat(n.suratTanggal, "TANGGAL NOTA DINAS"),
             "nodin-hal": n.suratHal,
         }));
 
@@ -83,7 +71,7 @@ export const generatePersetujuanBupati = ({
             {
                 "persetujuan-nomor": persetujuanNomor,
 
-                "persetujuan-tanggal": formatTanggal(persetujuanBupati.suratTanggal, `                    ${new Date().getFullYear()}`),
+                "persetujuan-tanggal": formatTanggalSurat(persetujuanBupati.suratTanggal, `                    ${new Date().getFullYear()}`),
 
                 "persetujuan-hal":
                     persetujuanBupati.suratHal !== ""
@@ -171,7 +159,7 @@ export const generatePersetujuanBupati = ({
         const items: string[] = [
             ...permohonanBertanggal
                 .sort(byTanggal)
-                .map((p) => `Surat Permohonan Nomor ${p.suratNomor} Tanggal ${formatTanggalSurat(p.suratTanggal)} Perihal ${p.suratHal}`),
+                .map((p) => `Surat Permohonan Nomor ${p.suratNomor} Tanggal ${formatTanggalSurat(p.suratTanggal, `TANGGAL SURAT PERMOHONAN`)} Perihal ${p.suratHal}`),
         ];
 
         const memperhatikan: string[] = items.map((text, i) =>
@@ -185,7 +173,7 @@ export const generatePersetujuanBupati = ({
 
                 "objek": jenisAset,
 
-                "sk-penyerahan-tanggal": formatTanggal(persetujuanBupati.suratTanggal, `                    ${new Date().getFullYear()}`),
+                "sk-penyerahan-tanggal": formatTanggalSurat(persetujuanBupati.suratTanggal, `                    ${new Date().getFullYear()}`),
 
                 "sk-penyerahan-hal": persetujuanBupati.suratHal,
                 "sk-penyerahan-hal-c": persetujuanBupati.suratHal?.toUpperCase(),

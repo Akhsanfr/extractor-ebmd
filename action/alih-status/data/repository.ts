@@ -1,7 +1,7 @@
 import { and, asc, Column, count, eq, getColumns, getColumnTable, inArray, isNotNull, isNull, SQL, sql } from "drizzle-orm";
 import { AlihStatusDataContract } from "./contract";
 import { DbOrTx } from "../../baseDbOrTx";
-import { alihStatusBAPenelitianTable, alihStatusDataTable, alihStatusPermohonanTable } from "@/drizzle/schema";
+import { alihStatusBAPenelitianTable, alihStatusBASTTable, alihStatusDataTable, alihStatusNodinTable, alihStatusPermohonanPenghapusanTable, alihStatusPermohonanTable, alihStatusPersetujuanBupatiTable, alihStatusSKHapusTable } from "@/drizzle/schema";
 
 
 const { createdAt, createdBy, updatedAt, updatedBy, ...bmdColumns } = getColumns(alihStatusDataTable);
@@ -26,7 +26,16 @@ const baseFrom = (db: DbOrTx) => ({
     join: <T extends { leftJoin: Function }>(qb: T) => qb, // placeholder, lihat query di bawah
 });
 
-
+const RELATION_KEYS = [
+    "spkmbId",
+    "permohonanId",
+    "BAPenelitianId",
+    "nodinId",
+    "persetujuanBupatiId",
+    "bastId",
+    "permohonanPenghapusanId",
+    "SKHapusId",
+] as const;
 
 
 
@@ -179,151 +188,62 @@ export const AlihStatusDataRepository = {
         db: DbOrTx,
         ids: number[],
         data: AlihStatusDataContract.LinkDTO,
-    ): Promise<void> {
-        if (ids.length === 0) {
-            return;
+    ): Promise<number[]> {
+        const keys = RELATION_KEYS.filter((key) => data[key] !== undefined);
+        if (ids.length === 0 || keys.length === 0) return [];
+
+        const updateData: Partial<AlihStatusDataContract.SelectDTO> = {};
+        for (const key of keys) {
+            updateData[key] = data[key];
         }
 
-        const conditions = [
-            inArray(alihStatusDataTable.id, ids),
-        ];
-
-        if (data.spkmbId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.spkmbId),
-            );
-        }
-
-        if (data.permohonanId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.permohonanId),
-            );
-        }
-
-        if (data.BAPenelitianId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.BAPenelitianId),
-            );
-        }
-
-        if (data.nodinId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.nodinId),
-            );
-        }
-
-        if (data.persetujuanBupatiId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.persetujuanBupatiId),
-            );
-        }
-
-        if (data.bastId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.bastId),
-            );
-        }
-
-        if (data.permohonanPenghapusanId !== undefined) {
-            conditions.push(
-                isNull(
-                    alihStatusDataTable.permohonanPenghapusanId,
-                ),
-            );
-        }
-
-        if (data.SKHapusId !== undefined) {
-            conditions.push(
-                isNull(alihStatusDataTable.SKHapusId),
-            );
-        }
-
-        await db
+        const rows = await db
             .update(alihStatusDataTable)
-            .set(data)
-            .where(and(...conditions));
+            .set(updateData)
+            .where(
+                and(
+                    inArray(alihStatusDataTable.id, ids),
+                    ...keys.map((key) => isNull(alihStatusDataTable[key])),
+                ),
+            )
+            .returning({ id: alihStatusDataTable.id });
+
+        return rows.map((row) => row.id);
     },
+
     async unlink(
         db: DbOrTx,
         ids: number[],
         data: AlihStatusDataContract.UnlinkDTO,
-    ): Promise<void> {
-        if (ids.length === 0) {
-            return;
-        }
-
-        const conditions = [
-            inArray(alihStatusDataTable.id, ids),
-        ];
+    ): Promise<number[]> {
+        console.log("ids", ids, data)
+        const keys = RELATION_KEYS.filter((key) => data[key] !== undefined);
+        if (ids.length === 0 || keys.length === 0) return [];
 
         const updateData: Partial<AlihStatusDataContract.SelectDTO> = {};
-
-        if (data.spkmbId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.spkmbId),
-            );
-            updateData.spkmbId = null;
+        for (const key of keys) {
+            updateData[key] = null;
         }
 
-        if (data.permohonanId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.permohonanId),
-            );
-            updateData.permohonanId = null;
-        }
-
-        if (data.BAPenelitianId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.BAPenelitianId),
-            );
-            updateData.BAPenelitianId = null;
-        }
-
-        if (data.nodinId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.nodinId),
-            );
-            updateData.nodinId = null;
-        }
-
-        if (data.persetujuanBupatiId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.persetujuanBupatiId),
-            );
-            updateData.persetujuanBupatiId = null;
-        }
-
-        if (data.bastId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.bastId),
-            );
-            updateData.bastId = null;
-        }
-
-        if (data.permohonanPenghapusanId !== undefined) {
-            conditions.push(
-                isNotNull(
-                    alihStatusDataTable.permohonanPenghapusanId,
-                ),
-            );
-            updateData.permohonanPenghapusanId = null;
-        }
-
-        if (data.SKHapusId !== undefined) {
-            conditions.push(
-                isNotNull(alihStatusDataTable.SKHapusId),
-            );
-            updateData.SKHapusId = null;
-        }
-
-        if (Object.keys(updateData).length === 0) {
-            return;
-        }
-
-        await db
+        const rows = await db
             .update(alihStatusDataTable)
             .set(updateData)
-            .where(and(...conditions));
+            .where(
+                and(
+                    inArray(alihStatusDataTable.id, ids),
+                    ...keys.map((key) => {
+                        const value = data[key];
+                        return typeof value === "number"
+                            ? eq(alihStatusDataTable[key], value)
+                            : isNotNull(alihStatusDataTable[key]);
+                    }),
+                ),
+            )
+            .returning({ id: alihStatusDataTable.id });
+
+        console.log("rows", rows)
+
+        return rows.map((row) => row.id);
     },
     async remove(db: DbOrTx, data: AlihStatusDataContract.RemoveDTO): Promise<void> {
         const { id } = data;
@@ -368,10 +288,35 @@ export const AlihStatusDataRepository = {
                     nomor: alihStatusBAPenelitianTable.suratNomor,
                     tanggal: alihStatusBAPenelitianTable.suratTanggal,
                 },
+                nodin: {
+                    nomor: alihStatusNodinTable.suratNomor,
+                    tanggal: alihStatusNodinTable.suratTanggal,
+                },
+                persetujuanBupati: {
+                    nomor: alihStatusPersetujuanBupatiTable.suratNomor,
+                    tanggal: alihStatusPersetujuanBupatiTable.suratTanggal,
+                },
+                bast: {
+                    nomor: alihStatusBASTTable.suratNomor,
+                    tanggal: alihStatusBASTTable.suratTanggal,
+                },
+                permohonanPenghapusan: {
+                    nomor: alihStatusPermohonanPenghapusanTable.suratNomor,
+                    tanggal: alihStatusPermohonanPenghapusanTable.suratTanggal,
+                },
+                SKHapus: {
+                    nomor: alihStatusSKHapusTable.suratNomor,
+                    tanggal: alihStatusSKHapusTable.suratTanggal,
+                },
             })
             .from(alihStatusDataTable)
             .leftJoin(alihStatusPermohonanTable, eq(alihStatusPermohonanTable.id, alihStatusDataTable.permohonanId))
             .leftJoin(alihStatusBAPenelitianTable, eq(alihStatusBAPenelitianTable.id, alihStatusDataTable.BAPenelitianId))
+            .leftJoin(alihStatusNodinTable, eq(alihStatusNodinTable.id, alihStatusDataTable.nodinId))
+            .leftJoin(alihStatusPersetujuanBupatiTable, eq(alihStatusPersetujuanBupatiTable.id, alihStatusDataTable.persetujuanBupatiId))
+            .leftJoin(alihStatusBASTTable, eq(alihStatusBASTTable.id, alihStatusDataTable.bastId))
+            .leftJoin(alihStatusPermohonanPenghapusanTable, eq(alihStatusPermohonanPenghapusanTable.id, alihStatusDataTable.permohonanPenghapusanId))
+            .leftJoin(alihStatusSKHapusTable, eq(alihStatusSKHapusTable.id, alihStatusDataTable.SKHapusId))
             .where(buildWhere(q))
             .orderBy(asc(alihStatusDataTable.id))
             .limit(q.pageSize)
@@ -410,13 +355,13 @@ export const AlihStatusDataRepository = {
             .groupBy(alihStatusBAPenelitianTable.suratNomor)
             .orderBy(asc(alihStatusBAPenelitianTable.suratNomor));
     },
-    async unlinkBySPKMB(db: DbOrTx, permohonanId: number): Promise<void> {
+    async unlinkByPermohonan(db: DbOrTx, permohonanId: number): Promise<void> {
         await db
             .update(alihStatusDataTable)
             .set({ SKHapusId: null })
             .where(eq(alihStatusDataTable.permohonanId, permohonanId));
     },
-    async unlinkByPermohonan(db: DbOrTx, permohonanId: number): Promise<void> {
+    async unlinkBySPKMB(db: DbOrTx, permohonanId: number): Promise<void> {
         await db
             .update(alihStatusDataTable)
             .set({ SKHapusId: null })

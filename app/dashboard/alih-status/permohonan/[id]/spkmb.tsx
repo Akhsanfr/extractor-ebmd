@@ -30,6 +30,7 @@ import DetailSPKMB from "../../_component/spkmb";
 import { generateSPKMB } from "@/lib/generateDoc/alih-status/generateSPKMB";
 import { actionDeleteAlihStatusSpkmb } from "@/action/alih-status/spkmb/action.delete";
 import { AlihStatusType } from "@/enum/alihStatus";
+import { BerkasSPKMB } from "./berkasSpkmb";
 
 
 export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryResult<AlihStatusPermohonanContract.SelectWithDetailDTO>, queryKey: unknown[] }
@@ -145,7 +146,7 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
         dataIds: data
             .filter((item) => item.spkmbId === formTarget?.id)
             .map((item) => item.id),
-        isComplete: formTarget?.isComplete ?? false,
+        isDone: formTarget?.isDone ?? false,
         suratNomor: formTarget?.suratNomor ?? `000.2.3.2/     /     /${new Date().getFullYear()}`,
         suratTanggal: formTarget?.suratTanggal ?? null,
         perangkatDaerah: formTarget?.perangkatDaerah ?? "",
@@ -199,9 +200,40 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
         }
     }, [queryClient, queryKey]);
 
+
+
+    // Get Data ID BMD yang dirujuk
+    // Untuk Penyerahan : Data yang akan diserahkan (perangkatDaerahAsal)
+    // Untuk Pemindahtanganan : Data yang akan dipindahtangankan (perangkatDaerahTujuan)
+    const getDataIds = useCallback((perangkatDaerah: string) => {
+        const isPengelola =
+            query.data?.permohonan.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA;
+
+        return data
+            .filter((item) =>
+                (isPengelola ? item.perangkatDaerahAsal : item.perangkatDaerahTujuan) === perangkatDaerah
+            )
+            .map((item) => item.id);
+    }, [data, query.data]);
+    const handleBerkasChange = useCallback((spkmbId: number, berkas: string | null) => {
+        queryClient.setQueryData(
+            queryKey,
+            (old: AlihStatusPermohonanContract.SelectWithDetailDTO | undefined) =>
+                old && {
+                    ...old,
+                    spkmb: old.spkmb.map((item) =>
+                        item.id === spkmbId ? { ...item, berkas } : item,
+                    ),
+                },
+        );
+    }, [queryClient, queryKey]);
     return (
         <>
-            <DetailSPKMB data={query.data?.spkmb ?? []}
+            <DetailSPKMB
+                data={query.data?.spkmb ?? []}
+                renderBerkas={(row) => (
+                    <BerkasSPKMB key={row.id} row={row} queryKey={queryKey} />
+                )}
                 rowAction={(row) => (
                     <ButtonGroup>
                         <Button variant="secondary" size="sm" onPress={() => handlePrint(row.id)}>
@@ -210,7 +242,7 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                         <Button variant="secondary" size="sm" onPress={() => handleEdit(row)}>
                             <Edit />
                         </Button>
-                        {!row.isComplete && (
+                        {!row.isDone && (
                             <Button variant="danger-soft" size="sm" onPress={() => handleDelete(row.id)}>
                                 <Trash />
                             </Button>
@@ -307,7 +339,10 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                         <>
                             <AutocompleteFormField
                                 onChange={(value) => {
-                                    form.setValue("dataIds", data.filter((item) => item.perangkatDaerahTujuan === value).map((item) => item.id))
+                                    form.setValue("dataIds", getDataIds(value as string), {
+                                        shouldDirty: true,
+                                        shouldValidate: true,
+                                    });
                                 }}
                                 control={form.control}
                                 errors={form.formState.errors}
@@ -332,7 +367,7 @@ export default function AlihStatusSpkmb({ query, queryKey }: { query: UseQueryRe
                                 type="date"
                             />
                             <Controller
-                                name="isComplete"
+                                name="isDone"
                                 control={form.control}
                                 render={({ field }) => (
                                     <Checkbox name={field.name} isSelected={field.value} onChange={field.onChange}>

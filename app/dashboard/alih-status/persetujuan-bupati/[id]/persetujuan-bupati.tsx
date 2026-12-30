@@ -6,10 +6,11 @@ import { useCallback, useState } from "react";
 import { EntityFormModal } from "../../_component/entityFormModal";
 import { actionCreateAlihStatusPersetujuanBupati } from "@/action/alih-status/persetujuan-bupati/action.create";
 import { actionEditAlihStatusPersetujuanBupati } from "@/action/alih-status/persetujuan-bupati/action.update";
-import { SelectFormField, TextFormField } from "../../_component/formField";
+import { SelectFormField, TextAreaFormField, TextFormField } from "../../_component/formField";
 import { AlihStatusType } from "@/enum/alihStatus";
-import { Delete, Edit, Printer, RefreshCw } from "lucide-react";
+import { Edit, Printer, RefreshCw } from "lucide-react";
 import { generatePersetujuanBupati } from "@/lib/generateDoc/alih-status/generatePersetujuanBupati";
+import { generateSkPenyerahan } from "@/lib/generateDoc/alih-status/generateSkPenyerahan";
 export default function AlihStatusPersetujuanBupati({ query, queryKey }: { query: UseQueryResult<AlihStatusPersetujuanBupatiContract.SelectWithDetailDTO>, queryKey: unknown[] }) {
     const [formTarget, setFormTarget] = useState<
         AlihStatusPersetujuanBupatiContract.SelectDTO | null | undefined
@@ -35,7 +36,13 @@ export default function AlihStatusPersetujuanBupati({ query, queryKey }: { query
     const print = useCallback(() => {
         try {
             if (!query.data) throw new Error("Data belum tersedia")
-            generatePersetujuanBupati(query.data)
+            if (query.data.persetujuanBupati.alihStatusType === AlihStatusType.PENYERAHAN_KEPADA_PENGELOLA) {
+                generateSkPenyerahan(query.data)
+
+            } else {
+
+                generatePersetujuanBupati(query.data)
+            }
         } catch (error: any) {
             toast.danger("Gagal mencetak draft dokumen Persetujuan Bupati", {
                 description: error.message
@@ -119,7 +126,7 @@ export default function AlihStatusPersetujuanBupati({ query, queryKey }: { query
                             name="suratNomor"
                             label="Nomor Surat"
                         />
-                        <TextFormField
+                        <TextAreaFormField
                             control={form.control}
                             errors={form.formState.errors}
                             name="suratHal"

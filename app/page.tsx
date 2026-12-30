@@ -23,6 +23,8 @@ import {
     Wallet,
     type LucideIcon,
 } from "lucide-react";
+import Footer from "@/component/layout/footer";
+import Header, { NavLink } from "@/component/layout/header";
 
 /* -------------------------------------------------------------------------- */
 /*  Data                                                                      */
@@ -34,6 +36,12 @@ type Feature = {
     desc: string;
     tag: string;
 };
+
+const NAV_LINKS: NavLink[] = [
+    { href: "#fitur", label: "Fitur" },
+    { href: "#modul", label: "Modul" },
+    { href: "#faq", label: "FAQ" },
+];
 
 const FEATURES: Feature[] = [
     {
@@ -288,60 +296,6 @@ function ThemeToggle() {
 /*  Sections                                                                  */
 /* -------------------------------------------------------------------------- */
 
-function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 24);
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    const links = [
-        { href: "#fitur", label: "Fitur" },
-        { href: "#modul", label: "Modul" },
-        { href: "#faq", label: "FAQ" },
-    ];
-
-    return (
-        <header
-            className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
-                ? "border-b border-border bg-background/80 backdrop-blur-xl"
-                : "bg-transparent"
-                }`}
-        >
-            <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-                <a href="#top" className="flex items-center gap-2.5 font-semibold">
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/30">
-                        <Building2 size={18} />
-                    </span>
-                    <span className="tracking-tight">SI PANDU</span>
-                </a>
-
-                <div className="hidden items-center gap-8 md:flex">
-                    {links.map((l) => (
-                        <a
-                            key={l.href}
-                            href={l.href}
-                            className="group relative text-sm text-muted transition-colors hover:text-foreground"
-                        >
-                            {l.label}
-                            <span className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-accent transition-all duration-300 group-hover:w-full" />
-                        </a>
-                    ))}
-                </div>
-
-                <div className="flex items-center gap-1">
-                    <ThemeToggle />
-                    <Button variant="primary" className="hidden sm:inline-flex">
-                        Masuk
-                    </Button>
-                </div>
-            </nav>
-        </header>
-    );
-}
 
 function Hero() {
     const ref = useRef<HTMLElement>(null);
@@ -733,16 +687,7 @@ function Cta() {
     );
 }
 
-function Footer() {
-    return (
-        <footer className="border-t border-border">
-            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row">
-                <p>© {new Date().getFullYear()} SI PANDU — Sistem Pendukung Pengelolaan BMD Terpadu</p>
-                <p>BKAD Kabupaten Pasuruan</p>
-            </div>
-        </footer>
-    );
-}
+
 
 /* -------------------------------------------------------------------------- */
 /*  Page                                                                      */
@@ -766,7 +711,15 @@ export default function LandingPage() {
           .animate-float, .animate-float-slow, .animate-grow, .animate-swap, .animate-scroll-dot { animation: none }
         }
       `}</style>
-            <Navbar />
+            <Header
+                brand={{ name: "SI PANDU", icon: <Building2 size={18} /> }}
+                links={NAV_LINKS}
+                actions={
+                    <Button variant="primary" className="hidden sm:inline-flex">
+                        Masuk
+                    </Button>
+                }
+            />
             <Hero />
             <Stats />
             <Features />

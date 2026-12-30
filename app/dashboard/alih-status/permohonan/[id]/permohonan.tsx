@@ -7,7 +7,7 @@ import { useCallback, useState } from "react";
 import { EntityFormModal } from "../../_component/entityFormModal";
 import { actionCreateAlihStatusPermohonan } from "@/action/alih-status/permohonan/action.create";
 import { actionEditAlihStatusPermohonan } from "@/action/alih-status/permohonan/action.update";
-import { SelectFormField, TextFormField } from "../../_component/formField";
+import { SelectFormField, TextAreaFormField, TextFormField } from "../../_component/formField";
 import { AlihStatusType } from "@/enum/alihStatus";
 import { useStore } from "@nanostores/react";
 import { $year } from "@/state/year.store";
@@ -160,7 +160,7 @@ export default function AlihStatusPermohonan({ query, queryKey }: { query: UseQu
                                 name="suratHal"
                                 label="Hal Surat"
                             />
-                            <TextFormField
+                            <TextAreaFormField
                                 className="col-span-2"
                                 control={form.control}
                                 errors={form.formState.errors}

@@ -42,7 +42,7 @@ export default function Content({ permohonanId }: { permohonanId: number }) {
             </div>
             <div className="flex flex-col gap-4">
                 <PreviewBerkas
-                    title="Berkas SPKMB"
+                    title="Berkas Permohonan"
                     fileKey={query.data?.permohonan.keyBerkas}
                     isLoading={query.isLoading}
                     isError={query.isError}

@@ -1,7 +1,5 @@
 import { AlihStatusBAPenelitianContract } from "@/action/alih-status/ba-penelitian/contract";
-import { AlihStatusDataContract } from "@/action/alih-status/data/contract";
-import { AlihStatusPermohonanContract } from "@/action/alih-status/permohonan/contract";
-import { formatTanggalSurat } from "@/lib/date";
+import { parseTanggalSuratKeKata } from "@/lib/date";
 import { generateDocument } from "..";
 import { angkaKeKata, formatRupiah } from "@/lib/number";
 import { sumDecimal } from "@/lib/number";
@@ -21,7 +19,7 @@ export const generateBAPenelitian = ({ permohonan, BAPenelitian, data }: AlihSta
     console.log("permohonan", permohonan)
     // return;
 
-    const tanggalBAPenelitian = BAPenelitian.suratTanggal !== null ? formatTanggalSurat(BAPenelitian.suratTanggal) : { hari: "HARI", tanggal: "TANGGAL", bulan: "BULAN", tahun: "TAHUN" };
+    const tanggalBAPenelitian = BAPenelitian.suratTanggal !== null ? parseTanggalSuratKeKata(BAPenelitian.suratTanggal) : { hari: "HARI", tanggal: "TANGGAL", bulan: "BULAN", tahun: "TAHUN" };
 
     const perangkatDaerahUnik = new Set(data.map((item) => item.perangkatDaerahTujuan));
     const perangkatDaerahTujuan =

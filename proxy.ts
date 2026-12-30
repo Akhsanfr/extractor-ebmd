@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/auth";
 
-const PUBLIC_PATHS = ["/", "/auth", "/generate/alih-status"];
+const EXACT_PUBLIC_PATHS = ["/", "/auth", "/generate/alih-status"];
+const PUBLIC_PREFIXES = ["/share"];
 const DEFAULT_REDIRECT = "/dashboard"; // sesuaikan
 
 function safeLastUrl(raw: string | null): string {
@@ -12,25 +13,35 @@ function safeLastUrl(raw: string | null): string {
     return raw;
 }
 
+function isPublicPath(pathname: string): boolean {
+    if (EXACT_PUBLIC_PATHS.includes(pathname)) {
+        return true;
+    }
+
+    return PUBLIC_PREFIXES.some(
+        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
+}
+
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
     const fullPath = pathname + search;
 
-    const session = await auth.api.getSession({ headers: request.headers });
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-pathname", fullPath);
 
-    // Sudah login tapi buka /auth -> arahkan ke last-url atau dashboard
-    if (pathname === "/auth") {
-        if (session) {
-            const target = safeLastUrl(request.nextUrl.searchParams.get("last-url"));
-            return NextResponse.redirect(new URL(target, request.url));
+    if (isPublicPath(pathname)) {
+        if (pathname === "/auth") {
+            const session = await auth.api.getSession({ headers: request.headers });
+            if (session) {
+                const target = safeLastUrl(request.nextUrl.searchParams.get("last-url"));
+                return NextResponse.redirect(new URL(target, request.url));
+            }
         }
-        return NextResponse.next();
+        return NextResponse.next({ request: { headers: requestHeaders } });
     }
 
-    // Halaman publik lain (landing)
-    if (PUBLIC_PATHS.includes(pathname)) {
-        return NextResponse.next();
-    }
+    const session = await auth.api.getSession({ headers: request.headers });
 
     // Selebihnya wajib login
     if (!session) {
@@ -38,9 +49,6 @@ export async function proxy(request: NextRequest) {
         url.searchParams.set("last-url", fullPath);
         return NextResponse.redirect(url);
     }
-
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-pathname", fullPath);
 
     return NextResponse.next({ request: { headers: requestHeaders } });
 }
